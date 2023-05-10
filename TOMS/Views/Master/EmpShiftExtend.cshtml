@@ -1,0 +1,120 @@
+﻿<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Employee ID <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="empshiftextend_txtEmpid" placeholder="Enter the Employee Id" autofocus>
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Shift Extend Date <label style="color:red">*</label></label>
+    <div class="input-group col-sm-6">
+        <input type="text" class="form-control daterangepicker_Single Reqrd" maxlength="100" tabindex="2" id="empshiftextend_txtIntShiftExtendDate" placeholder="Enter the Shift Extend Date" autofocus>
+        <label id="lblNextDate" class="nodisp"></label>
+        <div class="input-group-append">
+            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+        </div>
+    </div>
+    
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Shift Rotate <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <select id="empshiftextend_sltIntShiftRotate" class="form-control Reqrd" tabindex="3">
+            <option value="0">--Select--</option>
+            <option value="true">Y</option>
+            <option value="false">N</option>
+        </select>
+           </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Shift Rotate Date <label style="color:red">*</label></label>
+
+    <div class="input-group col-sm-6">
+        <input type="text" class="form-control daterangepicker_Single Reqrd" maxlength="100" tabindex="4" id="empshiftextend_txtIntRotateDate" placeholder="Enter the Shift Rotate Date" autofocus>
+        <div class="input-group-append">
+            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <label for="IsActive" class="col-sm-4 control-label">Active</label>
+    <div class="col-sm-6">
+        <select id="empshiftextend_sltIsActive" class="form-control Reqrd" tabindex="5">
+            <option value="1">True</option>
+            <option value="0">False</option>
+        </select>
+    </div>
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script>
+    $('#empshiftextend_txtEmpid').on('change', function (e) {
+        if ($('#empshiftextend_txtEmpid').val() != '') {
+            
+            $.ajax({
+                type: 'POST',
+                url: window.location.origin + "/Attendance/GetEmpNextWeekRotation",
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ empid: $('#empshiftextend_txtEmpid').val() }),
+                dataType: "json",
+                async: false,
+                success: function (msg) {
+                    $app.CheckSessionExpired(msg);
+                    var out1 = JSON.parse(msg.result);
+                    if (out1.length > 0) {
+                        $('#empshiftextend_txtIntShiftExtendDate').val(out1[0].ChangeDate);
+                        $('#lblNextDate').text(out1[0].NextDate);
+                        $('#empshiftextend_txtIntRotateDate').val(out1[0].NextDate);
+                        $('#empshiftextend_txtIntShiftExtendDate').prop("disabled", true);
+                        $('#empshiftextend_txtIntShiftExtendDate').parent().find('.input-group-append').hide();
+                        $('#txtEmpShiftExtendEmpid').val($('#empshiftextend_txtEmpid').val());
+                        $($app.fileName + ' .btnGobtn').click();
+                        $("#empshiftextend_sltIntShiftRotate").val('0');
+                    }
+                },
+                error: function (msg) {
+                }
+            });
+        }
+    });
+    $('#empshiftextend_sltIntShiftRotate').on('change', function (e) {
+
+        var RowsDateCheck = $("#tblMasterGirdEmpShiftExtend").dataTable().fnGetNodes();
+        for (i = 0; i < RowsDateCheck.length; i++) {
+            if ($(RowsDateCheck[i]).find("td:nth-child(3)").html().trim().toLowerCase() == $("#empshiftextend_txtIntShiftExtendDate").val().trim().toLowerCase()) {
+                $app.showAlert("Already requested for this Employee " + $("#empshiftextend_txtIntShiftExtendDate").val(), 4);
+                $("#empshiftextend_txtEmpid").val('');
+                $("#empshiftextend_txtEmpid").focus();
+                $("#empshiftextend_txtIntShiftExtendDate").val('');
+                $("#empshiftextend_sltIntShiftRotate").val('0');
+                return false;
+            }
+        }
+
+
+
+        
+        if ($('#empshiftextend_sltIntShiftRotate').val()=="true") {
+            $('#empshiftextend_txtIntRotateDate').parent().find('.input-group-append').show();
+            $('#empshiftextend_txtIntRotateDate').prop("disabled", false);           
+        } else {
+            $('#empshiftextend_txtIntRotateDate').parent().find('.input-group-append').hide();
+            $('#empshiftextend_txtIntRotateDate').val($('#empshiftextend_txtIntShiftExtendDate').val());
+            $('#empshiftextend_txtIntRotateDate').prop("disabled", true);           
+        }
+        $('#empshiftextend_txtIntRotateDate').val($('#lblNextDate').text());
+    });
+    $('#empshiftextend_txtIntRotateDate').on('change', function (e) {
+        
+        if ($('#empshiftextend_sltIntShiftRotate').val() == "true") {
+            if(new Date($('#empshiftextend_txtIntRotateDate').val()) > new Date($('#lblNextDate').text()))
+            {
+                $app.showAlert('Shift Rotate Date Should Not Greater than ' + $('#lblNextDate').text(), 4);
+                $('#empshiftextend_txtIntRotateDate').val($('#lblNextDate').text());
+            }
+            else if (new Date($('#empshiftextend_txtIntRotateDate').val()) < new Date($('#empshiftextend_txtIntShiftExtendDate').val())) {
+                $app.showAlert('Shift Rotate Date Should Not Lesser than Shift ExtendDate ' + $('#empshiftextend_txtIntShiftExtendDate').val(), 4);
+                $('#empshiftextend_txtIntRotateDate').val($('#lblNextDate').text());
+            }
+          
+        } 
+    });
+</script>

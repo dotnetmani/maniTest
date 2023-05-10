@@ -1,0 +1,930 @@
+﻿
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#shiftaccordion" href="#P_PersonalInfo">
+                                    Personal Information
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_PersonalInfo" class="panel-collapse collapse">
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Employee ID</label>
+                                    <div class="input-group">
+                                        <input class="form-control Reqrd" id="empprofile_txtempid" disabled type="text" placeholder="Enter Employee ID">
+                                        <div class="input-group-prepend newEmp">
+                                            <span class="input-group-text"><i class="fa fa-user-md"></i></span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Employee Name <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtemployeename" type="text" placeholder="Enter Employee Name">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Date of Birth <label class="mandatory">*</label></label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single Reqrd" maxlength="100" id="empprofile_txtdob" placeholder="Enter the Date of Birth">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Gender <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltgender" class="form-control Reqrd">
+                                        <option value="0">--Select--</option>
+                                        <option value="M">Male</option>
+                                        <option value="F">Female</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Contact No <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtcontactno" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="10" placeholder="Enter Personal Contact No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>EmailID <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtpersonalemailid" onchange="return $validator.checkEmail(this.id);" type="text" placeholder="Enter Personal EmailID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Education <label class="mandatory">*</label></label>
+                                    <select id="empprofile_slteducationid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Father Name <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtfathername" type="text" placeholder="Enter Father Name">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Mother Name <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtmothername" type="text" placeholder="Enter Mother Name">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Emergency Contact No <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtemergencycontactno" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="10" placeholder="Enter Emergency Contact No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Contact Person <label class="mandatory">*</label> </label>
+                                    <input class="form-control Reqrd" id="empprofile_txtemergencycontactperson" type="text" placeholder="Enter Emergency Contact Person">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>BloodGroup <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltbloodgroupid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Community <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltcommunityid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Religion <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltreligionid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Nationality <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltnationalityid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Recruited Area <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltrecruitedareaid" class="form-control Reqrd"></select>
+                                </div>
+
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblPersonalInfo" class="box-body table-responsive left50padding">
+                                <button id="btnPersonalInfo" class="btn btn-block btn-success EmpProfile">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#shiftaccordion" href="#P_AddressInfo">
+                                    Address Information
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_AddressInfo" class="panel-collapse collapse">
+                            <div class="box-header">
+                                <div class="form-group col-xs-6 left_right_2padding">
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Present Address <label class="mandatory">*</label></label>
+                                        <textarea id="empprofile_txtpresentaddress" class="form-control Reqrd" rows="4" placeholder="Enter Present Address"> </textarea>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Present Country <label class="mandatory">*</label></label>
+                                        <select id="empprofile_sltpresentcountryid" class="form-control Reqrd"></select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Present State <label class="mandatory">*</label></label>
+                                        <select id="empprofile_sltpresentstateid" class="form-control Reqrd"></select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Present District <label class="mandatory">*</label></label>
+                                        <select id="empprofile_sltpresentdistrictid" class="form-control Reqrd"></select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Present City <label class="mandatory">*</label></label>
+                                        <select id="empprofile_sltpresentcityid" class="form-control Reqrd"></select>
+                                    </div>
+
+                                </div>
+                                <div class="form-group col-xs-6 left_right_2padding">
+
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Permanent Address <label class="mandatory">*</label></label>
+                                        <textarea id="empprofile_txtpermanentaddress" class="form-control Reqrd" rows="4" placeholder="Enter Permanent Address"> </textarea>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Permanent Country <label class="mandatory">*</label></label>
+                                        <select id="empprofile_sltpermanentcountryid" class="form-control Reqrd"></select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Permanent State <label class="mandatory">*</label></label>
+                                        <select id="empprofile_sltpermanentstateid" class="form-control Reqrd"></select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Permanent District <label class="mandatory">*</label></label>
+                                        <select id="empprofile_sltpermanentdistrictid" class="form-control Reqrd"></select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Permanent City <label class="mandatory">*</label></label>
+                                        <select id="empprofile_sltpermanentcityid" class="form-control Reqrd"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblAddressInfo" class="box-body table-responsive left50padding">
+                                <button id="btnAddressInfo" class="btn btn-block btn-success EmpProfile">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#shiftaccordion" href="#P_BasicInfo">
+                                    Management Information
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_BasicInfo" class="panel-collapse collapse">
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Date of Joining <label class="mandatory">*</label></label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single Reqrd" maxlength="100" id="empprofile_txtdoj" placeholder="Enter the Date of Joining">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Email ID</label>
+                                    <input class="form-control" id="empprofile_txtemailid" onchange="return $validator.checkEmail(this.id);" type="text" placeholder="Enter Email ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Site <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltsiteid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Group <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltgroupid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Division <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltdivisionid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Department <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltdeptid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Section <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltsectionid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Plant</label>
+                                    <select id="empprofile_sltplantid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Line</label>
+                                    <select id="empprofile_sltlineid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Project</label>
+                                    <select id="empprofile_sltprojectid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Labour Type <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltlabourtypeid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Labour Category <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltlabourcategoryid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Legal Entity</label>
+                                    <select id="empprofile_sltlegalentityid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Management Title</label>
+                                    <select id="empprofile_sltmanagementtitleid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Salary Grade <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltsalarygradeid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Domain</label>
+                                    <select id="empprofile_sltdomainid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Designation <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltdesignationid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Position</label>
+                                    <select id="empprofile_sltpositionid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>RouteName <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltroutenameid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>BoardingPoint <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltboardingpointid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Direct Supervisor <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltdirectsupervisorid" class="form-control Reqrd"></select>
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblBasicInfo" class="box-body table-responsive left50padding">
+                                <button id="btnBasicInfo" class="btn btn-block btn-success EmpProfile">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#shiftaccordion" href="#P_AccountInfo">
+                                    Account
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_AccountInfo" class="panel-collapse collapse">
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Bank Name <label class="mandatory">*</label></label>
+                                    <select id="empprofile_sltbankid" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Acccount No <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtaccountno" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="20" placeholder="Enter the Acccount No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Branch <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtbranch" type="text" onkeypress="return $validator.alphanumericonly(event, this.id);" maxlength="40" placeholder="Enter the Branch">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>IFSC Code <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtifsccode" type="text" onkeypress="return $validator.alphanumericonly(event, this.id);" maxlength="20" placeholder="Enter the IFSC Code">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>PAN No </label>
+                                    <input class="form-control Reqrd" id="empprofile_txtpanno" type="text" onkeypress="return $validator.alphanumericonly(event, this.id);" maxlength="30" placeholder="Enter the ESI No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>ESI No </label>
+                                    <input class="form-control Reqrd" id="empprofile_txtesino" type="text" onkeypress="return $validator.alphanumericonly(event, this.id);" maxlength="30" placeholder="Enter the ESI No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>PF No<label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtpfno" type="text" onkeypress="return $validator.alphanumericonly(event, this.id);" maxlength="50" placeholder="Enter the PF No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>UAN No <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtuanno" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="20" placeholder="Enter the UAN No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Aadhar No <label class="mandatory">*</label></label>
+                                    <input class="form-control Reqrd" id="empprofile_txtaadharno" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="12" placeholder="Enter the Aadhar No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Father Aadhar No <label class="mandatory">*</label></label>
+                                    <input class="form-control" id="empprofile_txtfatheraadharno" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="12" placeholder="Enter the Father Aadhar No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Mother Aadhar No <label class="mandatory">*</label></label>
+                                    <input class="form-control" id="empprofile_txtmotheraadharno" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="12" placeholder="Enter the Mother Aadhar No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Spouse Aadhar No </label>
+                                    <input class="form-control" id="empprofile_txtspouseaadharno" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="12" placeholder="Enter the Spouse Aadhar No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Child1 Aadhar No </label>
+                                    <input class="form-control" id="empprofile_txtchild1aadharno" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="12" placeholder="Enter the Child1 Aadhar No">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Child2 Aadhar No </label>
+                                    <input class="form-control" id="empprofile_txtchild2aadharno" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="12" placeholder="Enter the Child2 Aadhar No">
+                                </div>
+                            </div>
+                            <div id="tblAccountInfo" class="box-body table-responsive" style="padding-left: 45%;">
+                                <button id="btnAccountInfo" class="btn btn-block btn-success EmpProfile">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                            <div class="box-header with-border box-info bg17a2b8color">
+                                <h4 class="box-title">
+                                    <a data-toggle="collapse" data-parent="#shiftaccordion" href="#P_EducationInfo">
+                                        Education
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="P_EducationInfo" class="panel-collapse collapse">
+                                <div class="box-header">
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <button id="btnEducationInfo" class="btn btn-block btn-success btnGobtn">View</button>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <input type="button" value="Add" class="btn btn-block btn-success" id="btnAddEducationInfo" data-toggle="modal" onclick="$masterGrid.AddInitialize();" />
+                                    </div>
+                                </div>
+                                <div id="tblEducationInfo" class="box-body table-responsive">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel box box-primary">
+                            <div class="box-header with-border box-info bg17a2b8color">
+                                <h4 class="box-title">
+                                    <a data-toggle="collapse" data-parent="#shiftaccordion" href="#P_ExperienceInfo">
+                                        Experience
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="P_ExperienceInfo" class="panel-collapse collapse">
+                                <div class="box-header">
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <button id="btnExperienceInfo" class="btn btn-block btn-success btnGobtn">View</button>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <input type="button" value="Add" class="btn btn-block btn-success" id="btnAddExperienceInfo" data-toggle="modal" onclick="$masterGrid.AddInitialize();" />
+                                    </div>
+                                </div>
+                                <div id="tblExperienceInfo" class="box-body table-responsive">
+
+                                </div>
+                            </div>
+                        </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#shiftaccordion" href="#P_DocumentInfo">
+                                    Document Upload
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_DocumentInfo" class="panel-collapse collapse">
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Document Name  <label class="mandatory">*</label></label>
+                                    <select id="DocumentInfo_sltDocumentName" class="form-control Reqrd">
+                                        <option value="0">--Select--</option>
+                                        <option value="profile">Profile Image</option>
+                                        <option value="appointment">Appointment Letter</option>
+                                        <option value="offer">Offer Letter</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label class="control-label">Choose File <label class="mandatory">*</label></label>
+                                    <div class="uploadcnt">
+                                        <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                            <div class="form-control" style="width: 65%;" data-trigger="fileinput"><i class="glyphicon glyphicon-file fileinput-exists"></i><span class="fileinput-filename responsive"></span></div>
+                                            <span class="input-group-addon btn btn-default btn-file">
+                                                <span class="fileinput-new" style="color:black;">Select file</span><span class="fileinput-exists" id="btnChangefile" style="color:black;">Change</span>
+                                                <input type="file" id="fileData" name="...">
+                                            </span> <a href="#" class="input-group-addon btn btn-default fileinput-exists" id="btnRemovefile" data-dismiss="fileinput" style="color:black;">Remove</a>
+                                        </div>
+
+                                    </div>
+                                    </div>
+                                <div class="form-group col-xs-3 left_right_50padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnDocUpload" class="btn btn-block btn-success EmpProfile">Upload</button>
+                                </div>
+                                <br />
+                                <br />
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div id="dvDocTable" style="overflow: hidden;">
+                                        <div class="col-md-6">
+
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            <div id="tblDocumentInfo" class="box-body table-responsive">
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+
+<div id="Progress" class="modal fade" role="dialog" data-toggle="modal" aria-hidden="true" data-backdrop="static"
+     data-keyboard="false">
+    <div class="loader"></div>
+    <div class="" style="margin: 0 auto;width: 50px;">Loading...</div>
+    @*<div class="" style="margin: 0 auto;width: 50px;">
+            <div class="spinner">
+                Loading
+                <div class="rect1"></div>
+                <div class="rect2"></div>
+                <div class="rect3"></div>
+                <div class="rect4"></div>
+                <div class="rect5"></div>
+            </div>
+        </div>*@
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script>
+    var value = $app.Luser;
+    $('#empprofile_txtempid').val(value);
+
+    $common.loadDropdown({ id: 'empprofile_slteducationid', Field: 'Education', DispKey: 'ID', DispCol: 'Education' });
+    $common.loadDropdown({ id: 'empprofile_sltbloodgroupid', Field: 'BloodGroup', DispKey: 'ID', DispCol: 'BloodGroup' });
+    $common.loadDropdown({ id: 'empprofile_sltcommunityid', Field: 'Community', DispKey: 'ID', DispCol: 'Community' });
+    $common.loadDropdown({ id: 'empprofile_sltreligionid', Field: 'Religion', DispKey: 'ID', DispCol: 'Religion' });
+    $common.loadDropdown({ id: 'empprofile_sltnationalityid', Field: 'Nationality', DispKey: 'ID', DispCol: 'Nationality' });
+    $common.loadDropdown({ id: 'empprofile_sltrecruitedareaid', Field: 'RecruitedArea', DispKey: 'ID', DispCol: 'RecruitedArea' });
+
+    $common.loadDropdown({ id: 'empprofile_sltpresentcountryid', Field: 'Country', DispKey: 'CountryID', DispCol: 'Country' });
+    $common.loadDropdown({ id: 'empprofile_sltpermanentcountryid', Field: 'Country', DispKey: 'CountryID', DispCol: 'Country' });
+
+    $('#empprofile_sltpresentcountryid').on('change', function (e) {
+        if ($('#empprofile_sltpresentcountryid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltpresentstateid', Field: 'State', DispKey: 'StateID', DispCol: 'State', Filterkey: 'CountryID', Filterval: $('#empprofile_sltpresentcountryid').val() });
+        }
+    });
+    $('#empprofile_sltpermanentcountryid').on('change', function (e) {
+        if ($('#empprofile_sltpermanentcountryid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltpermanentstateid', Field: 'State', DispKey: 'StateID', DispCol: 'State', Filterkey: 'CountryID', Filterval: $('#empprofile_sltpermanentcountryid').val() });
+        }
+    });
+    $('#empprofile_sltpresentstateid').on('change', function (e) {
+        if ($('#empprofile_sltpresentstateid').val() != '' && $('#empprofile_sltpresentcountryid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltpresentdistrictid', Field: 'District', DispKey: 'DistrictID', DispCol: 'District', Filterkey: 'StateID', Filterval: $('#empprofile_sltpresentstateid').val() });
+        }
+    });
+    $('#empprofile_sltpermanentstateid').on('change', function (e) {
+        if ($('#empprofile_sltpermanentstateid').val() != '' && $('#empprofile_sltpermanentcountryid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltpermanentdistrictid', Field: 'District', DispKey: 'DistrictID', DispCol: 'District', Filterkey: 'StateID', Filterval: $('#empprofile_sltpermanentstateid').val() });
+        }
+    });
+
+    $('#empprofile_sltpresentdistrictid').on('change', function (e) {
+        if ($('#empprofile_sltpresentdistrictid').val() != '' && $('#empprofile_sltpresentstateid').val() != '' && $('#empprofile_sltpresentcountryid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltpresentcityid', Field: 'City', DispKey: 'CityID', DispCol: 'City', Filterkey: 'DistrictID', Filterval: $('#empprofile_sltpresentdistrictid').val() });
+        }
+    });
+    $('#empprofile_sltpermanentdistrictid').on('change', function (e) {
+        if ($('#empprofile_sltpermanentdistrictid').val() != '' && $('#empprofile_sltpermanentstateid').val() != '' && $('#empprofile_sltpermanentcountryid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltpermanentcityid', Field: 'City', DispKey: 'CityID', DispCol: 'City', Filterkey: 'DistrictID', Filterval: $('#empprofile_sltpermanentdistrictid').val() });
+        }
+    });
+
+
+
+    $common.loadDropdown({ id: 'empprofile_sltsiteid', Field: 'Site', DispKey: 'SiteID', DispCol: 'Name' });
+    $('#empprofile_sltsiteid').on('change', function (e) {
+        if ($('#empprofile_sltsiteid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltgroupid', Field: 'Group', DispKey: 'GroupID', DispCol: 'Name', Filterkey: 'SiteID', Filterval: $('#empprofile_sltsiteid').val() });
+            $common.loadDropdown({ id: 'empprofile_sltroutenameid', Field: 'RouteName', DispKey: 'ID', DispCol: 'RouteName', Filterkey: 'SiteID', Filterval: $('#empprofile_sltsiteid').val() });
+        }
+    });
+
+    $('#empprofile_sltgroupid').on('change', function (e) {
+        if ($('#empprofile_sltgroupid').val() != '' && $('#empprofile_sltsiteid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltdivisionid', Field: 'Division', DispKey: 'DivisionID', DispCol: 'Name', Filterkey: 'GroupID', Filterval: $('#empprofile_sltgroupid').val() });
+        }
+    });
+
+    $('#empprofile_sltdivisionid').on('change', function (e) {
+        if ($('#empprofile_sltdivisionid').val() != '' && $('#empprofile_sltgroupid').val() != '' && $('#empprofile_sltsiteid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltdeptid', Field: 'DeptMaster', DispKey: 'DeptID', DispCol: 'Name', Filterkey: 'DivisionID', Filterval: $('#empprofile_sltdivisionid').val() });
+        }
+    });
+
+    $('#empprofile_sltdeptid').on('change', function (e) {
+        if ($('#empprofile_sltdeptid').val() != '' && $('#empprofile_sltdivisionid').val() != '' && $('#empprofile_sltgroupid').val() != '' && $('#empprofile_sltsiteid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltsectionid', Field: 'Section', DispKey: 'SectionID', DispCol: 'Name', Filterkey: 'DeptID', Filterval: $('#empprofile_sltdeptid').val() });
+        }
+    });
+
+    $common.loadDropdown({ id: 'empprofile_sltplantid', Field: 'Plant', DispKey: 'PlantID', DispCol: 'Name' });
+    $('#empprofile_sltplantid').on('change', function (e) {
+        if ($('#empprofile_sltplantid').val() != '' && $('#empprofile_sltlineid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltlineid', Field: 'Line', DispKey: 'LineID', DispCol: 'Name', Filterkey: 'PlantID', Filterval: $('#empprofile_sltplantid').val() });
+        }
+    });
+    $common.loadDropdown({ id: 'empprofile_sltsalarygradeid', Field: 'SalaryGrade', DispKey: 'ID', DispCol: 'SalaryGrade' });
+    $common.loadDropdown({ id: 'empprofile_sltdomainid', Field: 'Domain', DispKey: 'ID', DispCol: 'Domain' });
+    $common.loadDropdown({ id: 'empprofile_sltprojectid', Field: 'Project', DispKey: 'ID', DispCol: 'Project' });
+    $common.loadDropdown({ id: 'empprofile_sltlabourtypeid', Field: 'LabourType', DispKey: 'ID', DispCol: 'LabourType' });
+    $common.loadDropdown({ id: 'empprofile_sltlabourcategoryid', Field: 'LabourCategory', DispKey: 'ID', DispCol: 'LabourCategory' });
+    $common.loadDropdown({ id: 'empprofile_sltlegalentityid', Field: 'LegalEntity', DispKey: 'ID', DispCol: 'LegalEntity' });
+    $common.loadDropdown({ id: 'empprofile_sltmanagementtitleid', Field: 'ManagementTitle', DispKey: 'ID', DispCol: 'ManagementTitle' });
+    $common.loadDropdown({ id: 'empprofile_sltdesignationid', Field: 'Designation', DispKey: 'ID', DispCol: 'Designation' });
+    $common.loadDropdown({ id: 'empprofile_sltpositionid', Field: 'Position', DispKey: 'ID', DispCol: 'Position' });
+
+    $('#empprofile_sltroutenameid').on('change', function (e) {
+        if ($('#empprofile_sltboardingpointid').val() != '' && $('#empprofile_sltroutenameid').val() != '') {
+            $common.loadDropdown({ id: 'empprofile_sltboardingpointid', Field: 'BoardingPoint', DispKey: 'ID', DispCol: 'BoardingPoint', Filterkey: 'RouteID', Filterval: $('#empprofile_sltroutenameid').val() });
+        }
+    });
+
+    $common.loadDropdown({ id: 'empprofile_sltdirectsupervisorid', Field: 'DirectSupervisor', DispKey: 'ID', DispCol: 'DirectSupervisor' });
+    $common.loadDropdown({ id: 'empprofile_sltbankid', Field: 'Bank', DispKey: 'ID', DispCol: 'BankName' });
+
+    $('.EmpProfile').on('click', function (e) {
+        
+        var err = 0;
+        $('#' + $(this).attr('id').replace('btn', 'P_')).find('.Reqrd').each(function () {
+            
+            if (this.id.indexOf("_slt") >= 0) {
+                if ($("#" + this.id).val() == "0") {
+                    $app.showAlert("Please Select the " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 'danger');
+                    err = 1;
+                    return false;
+                }
+            }
+            else if (document.getElementById(this.id).value.trim() == "") {
+                $app.showAlert('Please ' + $(this).attr('placeholder'), 'danger');
+                err = 1;
+                return false;
+            }
+        });
+
+        if (err == 1) {
+            return false;
+        }
+
+
+
+        
+
+        var sqlQuery = ''
+        $('#' + $(this).attr('id').replace('btn', 'P_') + ' *').filter(':input').each(function () {
+
+            if (this.id == '' || this.id == 'empprofile_txtempid') {
+
+            }
+            else {
+                if (this.id.indexOf("_txt") >= 0) {
+                    if (this.id.indexOf('personalemailid') >= 0) {
+                        sqlQuery = sqlQuery + $(this).attr('id').replace('empprofile_txtpersonal', '') + "='" + $("#" + this.id).val() + "',";
+                    }
+                    else {
+                        sqlQuery = sqlQuery + $(this).attr('id').replace('empprofile_txt', '') + "='" + $("#" + this.id).val() + "',";
+                    }
+
+
+
+                }
+                else if (this.id.indexOf("_slt") >= 0) {
+                    if ($("#" + this.id).val() != '' && $("#" + this.id).val() != 0 && $("#" + this.id).val() != null) {
+                        sqlQuery = sqlQuery + $(this).attr('id').replace('empprofile_slt', '').replace('directsupervisorid', 'directsupervisor') + "='" + $("#" + this.id).val() + "',";
+                        if (this.id.indexOf("communityid") >= 0) {
+                            sqlQuery = sqlQuery + "casteid='" + $("#" + this.id).val() + "',";
+                        }
+                    }
+                }
+
+
+            }
+
+        });
+        $.ajax({
+            url: window.location.origin + '/Master/SaveEmpProfile',
+            data: JSON.stringify({ Tab: $(this).attr('id').replace('btn', ''), Query: sqlQuery }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.success) {
+                    case true:
+                        $app.showAlert('Profile Update Successfully', 2);
+                        break;
+                    case false:
+                        $app.showAlert('Error in Saving..', 4);
+                        break;
+                }
+            },
+            complete: function () {
+
+            },
+            error: function () {
+
+            }
+        });
+    });
+    $('.newEmp').on('click', function (e) {
+
+        
+        if ($(this).find('.fa-user-md').is('.fa-user-md')) {
+            $(this).find('.fa-user-md').removeClass('fa-user-md').addClass('fa-chevron-circle-right');
+            $('#empprofile_txtempid').prop("disabled", false);
+        } else {
+            $(".overlay").show();
+            setTimeout(function () {
+                $.ajax({
+                    url: window.location.origin + '/Master/GetSelectedEmpProfile',
+                    data: JSON.stringify({ empid: $('#empprofile_txtempid').val() }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    type: "POST",
+                    async: false,
+                    success: function (jsonResult) {
+                        $app.CheckSessionExpired(jsonResult);
+                        switch (jsonResult.Status) {
+                            case true:
+                                var out = JSON.parse(jsonResult.result);
+                                $.each(out, function (index, Master) {
+                                    for (var key in Master) {
+                                        if ((key.toLowerCase().substr(-6) != "gender") && (key.toLowerCase().substr(-2) != "id" || key.toLowerCase().substr(-7) == "emailid")) {
+                                            $('#empprofile_txt' + key.toLowerCase()).val(Master[key]);
+                                        } else {
+                                            $('#empprofile_slt' + key.toLowerCase()).val(Master[key]);
+                                            $('#empprofile_slt' + key.toLowerCase()).change();
+                                        }
+                                    }
+                                    $('#dvTitle').html('<h4>' + $('#empprofile_txtempid').val() + '</h4>');
+                                });
+                                break;
+                            case false:
+                                $app.showAlert("Employee ID is Invalid", 4);
+                                $('#empprofile_txtempid').val(jsonResult.Message);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        $(".overlay").hide();
+                    },
+                    error: function () {
+                        $(".overlay").hide();
+                    }
+                });
+            }, 10);
+        }
+    });
+    $(".overlay").show();
+    $.ajax({
+        url: window.location.origin + '/Master/GetEmpProfile',
+        data: null,
+        dataType: "json",
+        contentType: "application/json",
+        type: "POST",
+        async: false,
+        success: function (jsonResult) {
+            $app.CheckSessionExpired(jsonResult);
+            switch (jsonResult.Status) {
+                case true:
+                    var out = JSON.parse(jsonResult.result);
+                    $.each(out, function (index, Master) {
+                        for (var key in Master) {
+                            if ((key.toLowerCase().substr(-6) != "gender") && (key.toLowerCase().substr(-2) != "id" || key.toLowerCase().substr(-7) == "emailid")) {
+                                $('#empprofile_txt' + key.toLowerCase()).val(Master[key]);
+                            } else {
+                                $('#empprofile_slt' + key.toLowerCase()).val(Master[key]);
+                                $('#empprofile_slt' + key.toLowerCase()).change();
+                            }
+                        }
+                    });
+                    break;
+                case false:
+                    $app.showAlert("Error in Fetching Profile", 4);
+                    break;
+            }
+        },
+        complete: function () {
+            $(".overlay").hide();
+        },
+        error: function () {
+            $(".overlay").hide();
+        }
+    });
+
+
+    ///Document upload
+
+    $.ajax({
+        type: "POST",
+        url: window.location.origin + '/Master/GetDocumentList',
+        dataType: "json",
+        contentType: "application/json",
+        data: JSON.stringify({ EmpID: $('#empprofile_txtempid').val() }),
+        success: function (result) {
+            $app.CheckSessionExpired(result);
+            $('#dvDocTable').html('');
+            $('#dvDocTable').html(result.result);
+        },
+        complete: function () {
+            $('.Docfile').on("click", function () {
+                var fileid = $(this).attr("id");
+                $.ajax({
+                    type: 'GET',
+                    url: window.location.origin + '/Master/DownloadProfileData',
+                    data: { "EmpID": $('#empprofile_txtempid').val(), FileId: fileid },
+                    success: function (data) {
+                        $app.CheckSessionExpired(data);
+                        window.location = window.location.origin + '/Master/DownloadProfileData'
+                    }
+                });
+                
+            })
+            $('.DocDeletefile').on("click", function () {
+                if (confirm('Are you sure ,do you want to Remove?')) {
+                    var fileid = $(this).attr("id");
+                    $.ajax({
+                        type: 'POST',
+                        url: window.location.origin + '/Master/RemoveProfileData',
+                        dataType: "json",
+                        contentType: "application/json",
+                        data: JSON.stringify({ "EmpID": $('#empprofile_txtempid').val(), FileId: fileid }),
+                        success: function (data) {
+                            $app.CheckSessionExpired(data);
+                            $('#empprofile_txtempid').change();
+                        }
+                    });
+
+                }
+                return false;
+            })
+        },
+        error: function (xhr, status, p3, p4) {
+            var err = "Error " + " " + status + " " + p3 + " " + p4;
+            if (xhr.responseText && xhr.responseText[0] == "{")
+                err = JSON.parse(xhr.responseText).Message;
+            console.log(err);
+        }
+    });
+
+
+    $('#fileData').on('change', function (e) {
+        
+        var files = e.target.files;
+        if (files.length > 0) {
+            var file = this.files[0];
+            fileName = file.name;
+            var re = /\..+$/;
+            var ext = fileName.match(re);
+            size = file.size;
+            if ($('#DocumentInfo_sltDocumentName').val() == "0") {
+                $app.showAlert('Please choose Document Name, Before uploading file', 4);
+                $('#fileData').val('');
+                return false;
+            }
+
+            if (($('#DocumentInfo_sltDocumentName').val() == "profile" && ext[0] == '.jpg') || $('#DocumentInfo_sltDocumentName').val() != "profile" && ext[0] == '.pdf') {
+                if (size > 5242880) {
+                    $('#fileData').val('');
+                    $app.showAlert('Invalid file size, the maximum file size is 5 MB', 3);
+                    $Doc.fileData = null;
+                    return false;
+                }
+                if (window.FormData !== undefined) {
+                    var data = new FormData();
+                    for (var x = 0; x < files.length; x++) {
+                        data.append(files[x].name, files[x]);
+                    }
+                    data.append("EmpID", $('#empprofile_txtempid').val());
+                    data.append("DocType", $('#DocumentInfo_sltDocumentName').val());
+                    DocfileData = data;
+                }
+                else {
+                    $('#fileData').val('');
+                    $app.showAlert("This browser doesn't support HTML5 file uploads!", 4);
+                    DocfileData = null;
+                    return false;
+                }
+            }
+            else {
+                $('#fileData').val('');
+                $app.showAlert('Invalid file, Format [Profile - jpg, Other - pdf]', 4);
+                $DocfileData = null;
+                return false;
+            }
+        }
+
+    });
+
+    $('#btnDocUpload').on('click', function (e) {
+        if ($('#empprofile_txtempid').val() != "0" && $('#DocumentInfo_sltDocumentName').val() != "0" && $('#fileData').val() != "") {
+            
+            $.ajax({
+                type: "POST",
+                url: window.location.origin + '/Master/DocumentUploadFile',
+                contentType: false,
+                processData: false,
+                data: DocfileData,
+                success: function (result) {
+                    $app.CheckSessionExpired(result);
+                    $app.showAlert('Upload File Successfully', 2);
+                    $('#DocumentInfo_sltDocumentName').val("0")
+                    $('#fileData').val('');
+                    $('#btnRemovefile').click();
+                    $('#empprofile_txtempid').change();
+                },
+                error: function (xhr, status, p3, p4) {
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                }
+            });
+        } else {
+            $app.showAlert('Please Provide All Values', 4);
+        }
+    });
+
+    $("#empprofile_txtempid").on('change', function (event) {
+        $.ajax({
+            type: "POST",
+            url: window.location.origin + '/Master/GetDocumentList',
+            dataType: "json",
+            contentType: "application/json",
+            data: JSON.stringify({ EmpID: $('#empprofile_txtempid').val() }),
+            success: function (result) {
+                $app.CheckSessionExpired(result);
+                $('#dvDocTable').html('');
+                $('#dvDocTable').html(result.result);
+            },
+            complete: function () {
+                $('.Docfile').on("click", function () {
+                    var fileid = $(this).attr("id");
+                    $.ajax({
+                        type: 'GET',
+                        url: window.location.origin + '/Master/DownloadProfileData',
+                        data: { "EmpID": $('#empprofile_txtempid').val(), FileId: fileid },
+                        success: function (data) {
+                            $app.CheckSessionExpired(data);
+                            window.location = window.location.origin + '/Master/DownloadProfileData'
+                        }
+                    });
+                    
+                })
+                $('.DocDeletefile').on("click", function () {
+                    if (confirm('Are you sure ,do you want to Remove?')) {
+                        var fileid = $(this).attr("id");
+                        $.ajax({
+                            type: 'POST',
+                            url: window.location.origin + '/Master/RemoveProfileData',
+                            dataType: "json",
+                            contentType: "application/json",
+                            data: JSON.stringify({ "EmpID": $('#empprofile_txtempid').val(), FileId: fileid }),
+                            success: function (data) {
+                                $app.CheckSessionExpired(data);
+                                $('#empprofile_txtempid').change();
+                            }
+                        });
+
+                    }
+                    return false;
+                })
+            },
+            error: function (xhr, status, p3, p4) {
+                var err = "Error " + " " + status + " " + p3 + " " + p4;
+                if (xhr.responseText && xhr.responseText[0] == "{")
+                    err = JSON.parse(xhr.responseText).Message;
+                console.log(err);
+            }
+        });
+
+    });
+
+</script>

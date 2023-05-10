@@ -1,0 +1,305 @@
+﻿@*<script src="~/Js/excelimport.js"></script>*@
+<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_AODR_WF">
+                                    AOD Report
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_AODR_WF" class="panel-collapse collapse ">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+
+                                <div class="col-sm-12 col-md-12 HeaderData">
+
+                                    <div class="row inputrow">
+                                        <div class="form-group col-sm-12 col-md-2 left_right_2padding hide">
+                                            <label>Emp ID</label>
+                                            <input class="form-control" id="Empid" type="text" placeholder="Emp ID">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Site<label style="color:red">*</label></label>
+                                            <select id="ddlSite" class="form-control S2Opt Reqrd"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Project<label style="color:red">*</label></label>
+                                            <select id="ddlProject" class="form-control S2Opt Reqrd"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Plant<label style="color:red">*</label></label>
+                                            <select id="ddlPlant" class="form-control S2Opt Reqrd"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Department<label style="color:red">*</label></label>
+                                            <select id="ddlDepartment" class="form-control S2Opt Reqrd"></select>
+                                        </div>
+
+
+                                    </div>
+
+                                    <div class="row inputrow">
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <label>External Provider<label style="color:red">*</label></label>
+                                            <select id="ddlExternalProvider" class="form-control S2Opt Reqrd"></select>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>ApplyDate: From<label style="color: white">*</label></label>
+
+                                            <div class="input-group">
+                                                <input id="txtFromDate" type="text" class="form-control daterangepicker_Single " data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>To<label style="color:white">*</label></label>
+
+                                            <div class="input-group">
+                                                <input id="txtToDate" type="text" class="form-control daterangepicker_Single " data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row inputrow">
+
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>PID No.<label style="color: white">*</label></label>
+                                            <input id="txtPID" class="form-control" type="text" placeholder="PID No">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>AOD No<label style="color: white">*</label></label>
+                                            <input id="txtAODNo" class="form-control " type="text" placeholder="AOD No">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Status<label style="color: white">*</label></label>
+                                            <select id="ddlStatus" class="form-control S2Opt"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Filter By<label style="color:red">*</label></label>
+                                            <select id="ddlFilter" class="form-control S2Opt Reqrd"></select>
+                                        </div>
+                                    </div>
+                                    <div class="row inputrow">
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Report For<label style="color:red">*</label></label>
+                                            <select id="ddlReportTypes" style="background-color : green" class="form-control S2Opt Reqrd"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Search&nbsp;<label style="color:white">*</label></label>
+                                            <button id="btnApprovalReport" class="btn btn-primary btnSend btnApprovalReport" type="button">GET</button>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                                <div id="tblAODReport" class="box-body table-responsive left25padding">
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+    var Empid = $app.Luser;
+    $(function () {
+        //$($app.fileName + ' .btnPRSearch').hide();
+        $common.loadPRDropdown({ id: 'ddlFilter', Field: 'GetFilter', DispKey: 'Accesspoint', DispCol: 'Accesspoint' });
+        $common.loadWFReportTypes({ id: 'ddlReportTypes', value: "AOD" });
+        $common.loadPRDropdown({ id: 'ddlPlant', Field: 'GetPMSPlant', DispKey: 'Name', DispCol: 'Name' });
+        $common.loadAODMasterData({ id: 'ddlDepartment', value: "Department" });
+        $common.loadEDCSMasterData({ id: 'ddlProject', value: "Project" });
+        $common.loadEDCSMasterData({ id: 'ddlSite', value: "Site" });
+        $common.loadPRDropdown({ id: 'ddlStatus', Field: 'GetePRStatus', DispKey: 'Status', DispCol: 'Status' });
+        $("#ddlExternalProvider").val('0');
+        $("#ddlProject").change(function () {
+            $("#ddlExternalProvider").val('0');
+            $common.loadEDCSMasterData({ id: 'ddlExternalProvider', value: $("#ddlProject").val() + '|' + $("#ddlSite").val() });
+
+        });
+    });
+
+    $('.btnApprovalReport').click(function () {
+        
+
+
+        //$('#Progress').modal('toggle');  //Show Progress
+        var Panel = $(this).attr('id').replace("btn", "");
+        var btn = $app.fileName;
+        var Filter = typeof $('#ddlFilter').val() == "undefined" ? "0" : $('#ddlFilter').val();
+        var ReportTypes = typeof $('#ddlReportTypes').val() == "undefined" ? "0" : $('#ddlReportTypes').val();
+        var Project = typeof $('#ddlProject').val() == "undefined" ? "0" : $('#ddlProject').val();
+        var Site = typeof $('#ddlSite').val() == "undefined" ? "0" : $('#ddlSite').val();
+        var Plant = typeof $('#ddlPlant').val() == "undefined" ? "0" : $('#ddlPlant').val();
+        var Department = typeof $('#ddlDepartment').val() == "undefined" ? "0" : $('#ddlDepartment').val();
+        var ExternalProvider = typeof $('#ddlExternalProvider').val() == "undefined" ? "0" : $('#ddlExternalProvider').val();
+        var Status = typeof $('#ddlStatus').val() == "undefined" ? "0" : $('#ddlStatus').val();
+        var FromDate = typeof $('#txtFromDate').val() == "undefined" ? "" : $('#txtFromDate').val();
+        var ToDate = typeof $('#txtToDate').val() == "undefined" ? "" : $('#txtToDate').val();
+        var AODNo = typeof $('#txtAODNo').val() == "undefined" ? "" : $('#txtAODNo').val();
+        var PID = typeof $('#txtPID').val() == "undefined" ? "" : $('#txtPID').val();
+
+        if (ReportTypes == "0") {
+            $app.showAlert('Please select Report Type', 4);
+            $('#ddlReportTypes').focus();
+            return false;
+        }
+
+        if (Site == "0") {
+            $app.showAlert('Please select site', 4);
+            $('#ddlSite').focus();
+            return false;
+        }
+
+        if (Project == "0") {
+            $app.showAlert('Please select project', 4);
+            $('#ddlProject').focus();
+            return false;
+        }
+
+        if (Filter == "0") {
+            $app.showAlert('Please select Filter By', 4);
+            $('#ddlFilter').focus();
+            return false;
+        }
+        $(".overlay").show();
+        $.ajax({
+            url: window.location.origin + "/Application/GetAODReport",
+            data: JSON.stringify({
+                Filter: Filter, ReportTypes: ReportTypes, Site: Site, Project: Project, Plant: Plant, Department: Department, ExternalProvider: ExternalProvider, Status: Status, FromDate: FromDate, ToDate: ToDate,
+                AODNo: AODNo, PID: PID
+            }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                
+                switch (jsonResult.Status) {
+                    case true:
+                        var gridObject = [];
+                        var results = JSON.parse(jsonResult.result);
+                        if (results.length > 0) {
+                            var columnsIn = results[0];
+                            for (var key in columnsIn) {
+                                if ($(window).width() < 600) {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'Downonly' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'Empid' ? 'nodisp' : ''
+                                    });
+                                }
+                                else {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'Downonly' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'EligibleAccess' ? 'nodisp' : ''
+                                    });
+
+                                }
+                            }
+                            $masterGrid.gridObject = gridObject;
+                            $masterGrid.gridData = JSON.parse(jsonResult.result);
+                            var modelContent = $masterGrid.createTable($masterGrid.gridObject, "tblAODReport");
+                            $('#tblAODReport').html('');
+                            $('#tblAODReport').html(modelContent);
+                            $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                        } else {
+                            $('#tblAODReport').html('');
+                            $('#tblAODReport').html('<i>No Records</i>');
+                        }
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (msg) {
+                
+                // $('#Progress').modal('toggle');  //Hide Progress
+            },
+            complete: function () {
+                //  $('#Progress').modal('toggle');  //Hide Progress
+                if ($(window).width() < 600) {
+                    $('.dataTables_filter').addClass('nodisp');
+
+                } else {
+                    $('.dataTables_filter').removeClass('nodisp');
+                }
+                $(".overlay").hide();
+            }
+
+        });
+
+    });
+
+
+</script>
+
+

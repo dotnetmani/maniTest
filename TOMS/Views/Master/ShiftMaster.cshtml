@@ -1,0 +1,147 @@
+﻿<div class="row">
+    <div class="bootstrap-timepicker w50p">
+        <div class="form-group col-xs-3 left_right_2padding">
+            <label>Shift Code</label>
+            <input class="form-control " id="shiftmaster_txtIntShiftCode" type="text" placeholder="Shift Code">
+        </div>
+    </div>
+    <div class="bootstrap-timepicker w50p">
+        <div class="form-group col-xs-3 left_right_2padding">
+            <label>Shift Name</label>
+            <input class="form-control " type="text" id="shiftmaster_txtShiftName" placeholder="Shift Name">
+        </div>
+    </div>
+    <div class="bootstrap-timepicker">
+        <div class="form-group col-xs-3 left_right_2padding">
+            <label>First Session Time IN</label>
+            <div class="input-group">
+                <input type="text" id="shiftmaster_txtIntFirstSession_In" class="form-control timepicker">
+                <div class="input-group-append tpicon">
+                    <span class="input-group-text"><i class="fa fa-clock-o"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bootstrap-timepicker">
+        <div class="form-group col-xs-3 left_right_2padding">
+            <label>OUT</label>
+            <div class="input-group">
+                <input type="text" id="shiftmaster_txtIntFirstSession_Out" class="form-control timepicker">
+                <div class="input-group-append tpicon">
+                    <span class="input-group-text"><i class="fa fa-clock-o"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bootstrap-timepicker">
+        <div class="form-group col-xs-3 left_right_2padding">
+            <label>Second Session Time IN</label>
+            <div class="input-group">
+                <input type="text" id="shiftmaster_txtIntSecondSession_In" class="form-control timepicker">
+                <div class="input-group-append tpicon">
+                    <span class="input-group-text"><i class="fa fa-clock-o"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bootstrap-timepicker">
+        <div class="form-group col-xs-3 left_right_2padding">
+            <label>OUT</label>
+            <div class="input-group">
+                <input type="text" id="shiftmaster_txtIntSecondSession_Out" class="form-control timepicker">
+                <div class="input-group-append tpicon">
+                    <span class="input-group-text"><i class="fa fa-clock-o"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bootstrap-timepicker w25p">
+        <div class="form-group col-xs-3 left_right_2padding">
+            <label>Late in mins</label>
+            <div class="input-group">
+                <input type="number" id="shiftmaster_txtIntLateAllowed" class="form-control">
+            </div>
+        </div>
+    </div>
+    <div class="bootstrap-timepicker w25p">
+        <div class="form-group col-xs-3 left_right_2padding">
+            <label>Early in mins</label>
+            <div class="input-group">
+                <input type="number" id="shiftmaster_txtIntLeaveEarlyAllowed" class="form-control">
+            </div>
+        </div>
+    </div>
+    <div class="bootstrap-timepicker w25p">
+        <div class="form-group col-xs-3 left_right_2padding">
+            <label>IsNight Shift</label>
+            <div class="input-group">
+                <select id="shiftmaster_sltIntIsNightShift" class="form-control Reqrd" tabindex="3">
+                    <option value="0">--Select--</option>
+                    <option value="true">Y</option>
+                    <option value="false">N</option>
+                </select>                
+            </div>
+        </div>
+    </div>
+
+    @*<div class="bootstrap-timepicker">
+            <div class="form-group col-xs-3 left_right_2padding">
+                <label>Overtime Time IN</label>
+                <div class="input-group">
+                    <input type="text" class="form-control timepicker">
+                    <div class="input-group-append">
+                        <span class="input-group-text"><i class="fa fa-clock-o"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bootstrap-timepicker">
+            <div class="form-group col-xs-3 left_right_2padding">
+                <label>Overtime Time OUT</label>
+                <div class="input-group">
+                    <input type="text" class="form-control timepicker">
+                    <div class="input-group-append">
+                        <span class="input-group-text"><i class="fa fa-clock-o"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bootstrap-timepicker">
+            <div class="form-group col-xs-3 left_right_2padding">
+                <label>&nbsp;</label>
+                <div class="input-group">
+                    <button class="btn btn-block  btn-success submit">Submit</button>
+                </div>
+            </div>
+        </div>*@
+
+
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+@Scripts.Render("~/admin-lte/plugins/timepicker/bootstrap-timepicker.min.js")
+@Styles.Render("~/admin-lte/plugins/timepicker/bootstrap-timepicker.min.css")
+<script>
+    $("#shiftmaster_txtIntShiftCode").change(function () {
+        var RowsDateCheck = $("#tblMasterGirdShiftMaster").dataTable().fnGetNodes();
+        for (i = 0; i < RowsDateCheck.length; i++) {
+            if ($(RowsDateCheck[i]).find("td:nth-child(2)").html().trim().toLowerCase() == $("#shiftmaster_txtIntShiftCode").val().trim().toLowerCase()) {
+                $app.showAlert("Already Exist " + $("#shiftmaster_txtIntShiftCode").val(), 4);
+                $("#shiftmaster_txtIntShiftCode").val('');
+                $("#shiftmaster_txtIntShiftCode").focus();
+                return false;
+            }
+        }
+    });
+    $("#shiftmaster_txtShiftName").change(function () {
+        var RowsDateCheck = $("#tblMasterGirdShiftMaster").dataTable().fnGetNodes();
+        for (i = 0; i < RowsDateCheck.length; i++) {
+            if ($(RowsDateCheck[i]).find("td:nth-child(3)").html().trim().toLowerCase() == $("#shiftmaster_txtShiftName").val().trim().toLowerCase()) {
+                $app.showAlert("Already Exist " + $("#shiftmaster_txtShiftName").val(), 4);
+                $("#shiftmaster_txtShiftName").val('');
+                $("#shiftmaster_txtShiftName").focus();
+                return false;
+            }
+        }
+    });
+</script>
+

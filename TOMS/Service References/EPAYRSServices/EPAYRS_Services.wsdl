@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="SaveErrorLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ex" type="tns:LogError" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LogError">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TargetSite" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveErrorLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SaveErrorLogResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonImport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dt">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="SP_Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strModifiedby" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonImportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonImportResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDTImport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dt">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="SP_Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strModifiedby" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDTImportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDTImportResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SP_Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="empid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonDataResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonReportData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="empid" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="month" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="year" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="siteId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="LabourCatId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="GroupId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DivisionId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DepartId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Fromdate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Todate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Report" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="LoginID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonReportDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonReportDataResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveJsonData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="empid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Action" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Query" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveJsonDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SaveJsonDataResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRequestTypeDetails">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetRequestTypeDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRequestTypeDetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDocumentType">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetDocumentTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDocumentTypeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPaymentType">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetPaymentTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPaymentTypeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPaymentMethodType">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetPaymentMethodTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPaymentMethodTypeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSiteName">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetSiteNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSiteNameResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPRVendorDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="site" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPRVendorDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPRVendorDetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SaveErrorLogSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveErrorLog" />
+  </wsdl:message>
+  <wsdl:message name="SaveErrorLogSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveErrorLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonImportSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonImport" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonImportSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonImportResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDTImportSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDTImport" />
+  </wsdl:message>
+  <wsdl:message name="GetDTImportSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDTImportResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonData" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonReportDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonReportData" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonReportDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonReportDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveJsonDataSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveJsonData" />
+  </wsdl:message>
+  <wsdl:message name="SaveJsonDataSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveJsonDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRequestTypeDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRequestTypeDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetRequestTypeDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRequestTypeDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDocumentTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDocumentType" />
+  </wsdl:message>
+  <wsdl:message name="GetDocumentTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDocumentTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPaymentType" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPaymentTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentMethodTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPaymentMethodType" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentMethodTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPaymentMethodTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSiteNameSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSiteName" />
+  </wsdl:message>
+  <wsdl:message name="GetSiteNameSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSiteNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPRVendorDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPRVendorDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetPRVendorDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPRVendorDetailsResponse" />
+  </wsdl:message>
+  <wsdl:portType name="EPAYRS_ServicesSoap">
+    <wsdl:operation name="SaveErrorLog">
+      <wsdl:input message="tns:SaveErrorLogSoapIn" />
+      <wsdl:output message="tns:SaveErrorLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonImport">
+      <wsdl:input message="tns:GetJsonImportSoapIn" />
+      <wsdl:output message="tns:GetJsonImportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDTImport">
+      <wsdl:input message="tns:GetDTImportSoapIn" />
+      <wsdl:output message="tns:GetDTImportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonData">
+      <wsdl:input message="tns:GetJsonDataSoapIn" />
+      <wsdl:output message="tns:GetJsonDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonReportData">
+      <wsdl:input message="tns:GetJsonReportDataSoapIn" />
+      <wsdl:output message="tns:GetJsonReportDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveJsonData">
+      <wsdl:input message="tns:SaveJsonDataSoapIn" />
+      <wsdl:output message="tns:SaveJsonDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRequestTypeDetails">
+      <wsdl:input message="tns:GetRequestTypeDetailsSoapIn" />
+      <wsdl:output message="tns:GetRequestTypeDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentType">
+      <wsdl:input message="tns:GetDocumentTypeSoapIn" />
+      <wsdl:output message="tns:GetDocumentTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentType">
+      <wsdl:input message="tns:GetPaymentTypeSoapIn" />
+      <wsdl:output message="tns:GetPaymentTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentMethodType">
+      <wsdl:input message="tns:GetPaymentMethodTypeSoapIn" />
+      <wsdl:output message="tns:GetPaymentMethodTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSiteName">
+      <wsdl:input message="tns:GetSiteNameSoapIn" />
+      <wsdl:output message="tns:GetSiteNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPRVendorDetails">
+      <wsdl:input message="tns:GetPRVendorDetailsSoapIn" />
+      <wsdl:output message="tns:GetPRVendorDetailsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="EPAYRS_ServicesSoap" type="tns:EPAYRS_ServicesSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SaveErrorLog">
+      <soap:operation soapAction="http://tempuri.org/SaveErrorLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonImport">
+      <soap:operation soapAction="http://tempuri.org/GetJsonImport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDTImport">
+      <soap:operation soapAction="http://tempuri.org/GetDTImport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonData">
+      <soap:operation soapAction="http://tempuri.org/GetJsonData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonReportData">
+      <soap:operation soapAction="http://tempuri.org/GetJsonReportData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveJsonData">
+      <soap:operation soapAction="http://tempuri.org/SaveJsonData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRequestTypeDetails">
+      <soap:operation soapAction="http://tempuri.org/GetRequestTypeDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentType">
+      <soap:operation soapAction="http://tempuri.org/GetDocumentType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentType">
+      <soap:operation soapAction="http://tempuri.org/GetPaymentType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentMethodType">
+      <soap:operation soapAction="http://tempuri.org/GetPaymentMethodType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSiteName">
+      <soap:operation soapAction="http://tempuri.org/GetSiteName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPRVendorDetails">
+      <soap:operation soapAction="http://tempuri.org/GetPRVendorDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="EPAYRS_ServicesSoap12" type="tns:EPAYRS_ServicesSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SaveErrorLog">
+      <soap12:operation soapAction="http://tempuri.org/SaveErrorLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonImport">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonImport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDTImport">
+      <soap12:operation soapAction="http://tempuri.org/GetDTImport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonData">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonReportData">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonReportData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveJsonData">
+      <soap12:operation soapAction="http://tempuri.org/SaveJsonData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRequestTypeDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetRequestTypeDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentType">
+      <soap12:operation soapAction="http://tempuri.org/GetDocumentType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentType">
+      <soap12:operation soapAction="http://tempuri.org/GetPaymentType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentMethodType">
+      <soap12:operation soapAction="http://tempuri.org/GetPaymentMethodType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSiteName">
+      <soap12:operation soapAction="http://tempuri.org/GetSiteName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPRVendorDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetPRVendorDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="EPAYRS_Services">
+    <wsdl:port name="EPAYRS_ServicesSoap" binding="tns:EPAYRS_ServicesSoap">
+      <soap:address location="http://10.208.38.157:8026/EPAYRS_Services.asmx" />
+    </wsdl:port>
+    <wsdl:port name="EPAYRS_ServicesSoap12" binding="tns:EPAYRS_ServicesSoap12">
+      <soap12:address location="http://10.208.38.157:8026/EPAYRS_Services.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

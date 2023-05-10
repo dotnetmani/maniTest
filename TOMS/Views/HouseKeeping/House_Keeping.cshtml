@@ -1,0 +1,950 @@
+﻿<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color active">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_EmpHouseKeeping">
+                                    Single Entry
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_EmpHouseKeeping" class="panel-collapse collapse">
+                            <div id="RequestPage">
+                                <div class="row">
+                                    <div class="col-sm-12 col-md-12 EmpInfo">
+                                        <div class="row">
+                                            <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                                <label>Emp ID</label>
+                                                <input class="form-control" id="Empid" type="text" placeholder="Emp ID">
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                                <label>&nbsp;</label>
+                                                <button id="btnGo" class="btn btn-block  btn-success">Go</button>
+                                            </div>
+                                            <div class="row">
+                                                @*<div class="row">*@
+                                                <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                                    <label class="fnt17">Name : &nbsp;</label>
+                                                    <label id="lblEmployeeName">Employee Name</label>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                                    <label class="fnt17">Site : &nbsp;</label>
+                                                    <label id="lblSiteName">TN</label>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-md-4 enbborder ">
+                                                    <label class="fnt17">Group : &nbsp;</label>
+                                                    <label id="lblGroupname">GMO</label>
+                                                </div>
+                                                @*</div>*@
+                                                @*<div class="row">*@
+                                                <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                                    <label class="fnt17">Dept : &nbsp;</label>
+                                                    <label id="lblDeptName">Information Technology</label>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-md-6 enbborder">
+                                                    <label class="fnt17">Section : &nbsp;</label>
+                                                    <label id="lblSectionName">Software Developer</label>
+                                                </div>
+                                                @*</div>*@
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ConTbl" class="col-sm-12 col-md-6">
+
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="form-group col-sm-12 col-md-2 ">
+                                        <label>From Date<label style="color:red">*</label></label>
+                                        <input autocomplete="off" id="HouseKeeping_txtIntFromDate" type="text" placeholder="Enter From Date" class="form-control   daterangepicker_Single_from Reqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                        @*<div class="input-group-append">
+                                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                            </div>*@
+
+                                    </div>
+                                    <div class="form-group col-sm-12 col-md-2 ">
+                                        <label>To Date<label style="color:red">*</label></label>
+
+                                        <input autocomplete="off" id="HouseKeeping_txtIntToDate" type="text" placeholder="Enter To Date" class="form-control   daterangepicker_Single_To Reqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                        @*<div class="input-group-append">
+                                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                            </div>*@
+
+
+                                    </div>
+                                    <div class="form-group col-sm-12 col-md-2">
+                                        <label>No Of Days<label style="color:red">*</label></label>
+                                        <select id="HouseKeeping_sltNoofdays" class="form-control Reqrd">
+                                            <option value="0">--Select--</option>
+                                            <option value="0.25">0.25</option>
+                                            <option value="0.5">0.5</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7</option>
+                                            <option value="8">8</option>
+                                            <option value="9">9</option>
+                                            <option value="10">10</option>
+
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                        <label>Site Name <label style="color:red">*</label></label>
+                                        <select id="ddlSite" class="form-control Reqrd"></select>
+                                    </div>
+
+                                    <div class="form-group col-sm-12 col-md-2">
+                                        <label>No Of Manpower Required<label style="color:red">*</label></label>
+                                        <select id="HouseKeeping_sltNoofmanpower" class="form-control Reqrd">
+                                            <option value="0">--Select--</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7</option>
+                                            <option value="8">8</option>
+                                            <option value="9">9</option>
+                                            <option value="10">10</option>
+
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-12 col-md-12 EmpInfo">
+                                        <div class="row">
+                                            @*<div class="form-group col-xs-3 left_right_2padding">*@
+                                            <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                                <label>Request Category<label style="color:red">*</label></label>
+                                                <select id="HouseKeeping_sltRequestCategory" class="form-control Reqrd">
+                                                    @*<option value="0">Select</option>
+                                                        <option value="1">Files Movement</option>
+                                                        <option value="2">Stationery Movement</option>
+                                                        <option value="3">Assets Movement</option>
+                                                        <option value="4">Unwanted Materials/Scrap Movement</option>
+                                                        <option value="5">Box Movements</option>
+                                                        <option value="6">Other than Cleaning Activities</option>*@
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                                <label>Request Type<label style="color:red">*</label></label>
+                                                <select id="HouseKeeping_sltRequestType" class="form-control Reqrd">
+                                                    <option value="0">Select</option>
+                                                    <option value="1">Internal</option>
+                                                    <option value="2">External</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-sm-12 col-md-2">
+
+                                                <label>Cost (INR)<label style="color:red">*</label></label>
+                                                <input class="form-control Reqrd" id="HouseKeeping_txtIntcost" onkeypress="return $validator.IsNumeric(event, this.id);" type="text" maxlength="6" placeholder="Enter cost ">
+                                            </div>
+                                            <div class="form-group col-xs-3 left_right_2padding">
+                                                <label>Remarks<label style="color:red">&nbsp;&nbsp;</label></label>
+                                                <input autocomplete="off" class="form-control " id="HouseKeeping_txtIntremarks" type="text" placeholder="Enter Remarks ">
+                                            </div>
+                                        </div>
+                                        <div id="DivApporver" class="DivApporver">
+                                            @Html.Partial("~/Views/Workflow/ApproverLevel.cshtml")
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group text-center">
+
+                                                <button id="btnValidateHouseKeeping" class="btn btn-block  btn-success submit">Validate</button>
+                                                @*<button class="btn btn-block  btn-success submit" onclick="$APPmasterGrid.save();">Submit  onclick="$FormMasterGrid.save();"</button>*@
+                                            </div>
+                                        </div>
+                                        <div class="row table-responsive">
+                                            <div id="dvRecord" class="dvRecord nodisp">
+                                                <h4 style="float: left!important;">Validated HouseKeeping Request</h4>
+                                                <div style="float: left!important; font-style: italic; font-size: small;" id="dvInfo">
+                                                    <span><b>Total No.of Records :</b><label id="lbltot"></label></span>
+                                                    <span>Ready to Submit :<label id="lblcorrect" style="color:green;"></label></span>
+                                                    <span>Error Record(s) :<label id="lblerror" style="color:Red;"></label></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-12 dvTable" style="overflow: hidden;">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group text-center">
+                                            <div class="row">
+                                                <button class="btn btn-primary" id="btnHouseKeepingSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- /.box-header -->
+                                <div id="tblHouseKeeping" class="box-body table-responsive left25padding">
+
+                                </div>
+
+                            </div>
+
+                            <div id="ApprovePage" class="nodisp">
+                                <h5 class="box-title text-center">Approve Details</h5>
+                                <div id="DataShow">
+                                    <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
+
+                                    </div>
+                                </div>
+                                <h5 class="box-title text-center">Approve History</h5>
+                                <div id="HistoryData">
+                                    @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
+                                </div>
+                                <div class="ApproverUC">
+                                    @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
+                                </div>
+                                <br />
+                                <br />
+                                <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                                <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                            </div>
+                        </div>
+                        <div class="row nodisp">
+                            <div class="box box-success col-md-12">
+                                <div class="box box-solid">
+                                    <div class="box-header with-border">
+                                        @*<h3 class="box-title">Reports</h3>*@
+                                    </div>
+                                    <!-- /.box-header -->
+                                    <div class="box-body">
+                                        <div class="box-group" id="accordion">
+                                            <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+                                            <div class="panel box box-primary card-title">
+                                                <div class="box-header with-border box-info bg17a2b8color active">
+                                                    <h4 class="box-title">
+                                                        <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#P_EmpHouseKeeping_TOS">
+                                                            Bulk Entry
+                                                        </a>
+
+                                                    </h4>
+                                                </div>
+                                                <div id="P_EmpHouseKeeping_TOS" class="panel-collapse collapse">
+                                                    <div class="col-sm-12 col-md-12">
+                                                        <div class="box-header">
+                                                            @*<label for="exampleInputFile">Choose File</label>*@
+                                                            @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                    <!-- /.box-body -->
+                                </div>
+                                <!-- /.box -->
+                            </div>
+                            <!-- /.col -->
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="htnAppID" value="8027" />
+
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+
+    //$APPmasterGrid.CheckApporvelIncharge();
+    var value = $app.Luser;
+    $('#Empid').val(value);
+    $('#btnHouseKeepingSubmit').hide();
+    setTimeout(function () {
+
+        var value = $app.Lrole;
+        $('#btnGo').click();
+        if (value == "USER") {
+            $('#btnGo').remove();
+        }
+    }, 50);
+
+    $('#btnGo').click(function () {
+        $('#DivApporver').hide();
+
+
+        // GetAppID_Dynamic();
+
+        $(".overlay").show();
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Attendance/HouseKeepingRequestLoad',
+            data: { "Empid": $("#Empid").val() },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+
+                        var info = JSON.parse(jsonResult.result[0]);
+                        $.each(info, function (index, Master) {
+                            for (var key in Master) {
+                                $('#lbl' + key).text(Master[key]);
+                            }
+                        });
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                $(".overlay").hide();
+            },
+            complete: function () {
+                LoadFrom();
+
+                //Workflow
+                // $APPmasterGrid.CheckApporvelIncharge();
+                //$APPmasterGrid.loadApporvelLevel();
+                $APPmasterGrid.loadSiteList({ id: 'ddlSite' });
+                // $common.loadIncharge();
+                //clear
+                $('#ConTbl').html('');
+                $('#HouseKeeping_txtIntFromDate').val('');
+                $('#HouseKeeping_txtIntToDate').val('');
+
+                $('#HouseKeeping_sltNoofdays').val('0');
+                $('#ddlSite').val('0');
+                $('#HouseKeeping_sltNoofmanpower').val('0');
+                $('#HouseKeeping_sltRequestCategory').val('0');
+                $('#HouseKeeping_sltRequestType').val('0');
+                $('#HouseKeeping_txtIntcost').val('');
+                $('#btnHouseKeepingSubmit').hide();
+                $($app.fileName + ' .dvTable').html('');
+                $(".overlay").hide();
+
+            }
+        });
+    });
+
+
+
+    $common.loadHouseKeeping({ id: 'HouseKeeping_sltRequestCategory' });
+
+
+    setTimeout(function () {
+        $('#HouseKeeping_sltRequestCategory').val(0);
+        $common.loadIncharge();
+    }, 50)
+
+
+
+    $('#btnBack').click(function () {
+        $('.SideBarDisp').addClass('content-wrapper');
+        $('.content-wrapper').removeClass('SideBarDisp');
+        $('.main-sidebar').show();
+
+        $('#WorkFlow').click();
+        $('#Outbox').click();
+        setTimeout(function () {
+
+            $("#ddloutboxApplication").val($app.WFAppId);
+            $("#txtoutboxFromDate").val($app.Fromdt);
+            $("#txtoutboxToDate").val($app.Todt);
+            $('#dvTitle').html('<h4>' + 'Finished Tasks - ' + $("#ddloutboxApplication option:selected").text().replace('<p>', '').replace('</p>', '') + '</h4>');
+            $('.btnGobtn').click();
+            $('.WFSingle').click();
+        }, 400);
+    });
+
+    $('#btnInboxBack').click(function () {
+        $('.SideBarDisp').addClass('content-wrapper');
+        $('.content-wrapper').removeClass('SideBarDisp');
+        $('.main-sidebar').show();
+        $('#WorkFlow').click();
+        $('#Inbox').click();
+        setTimeout(function () {
+
+
+            $("#ddlInboxApplication").val($app.WFAppId);
+            $("#txtInboxFromDate").val($app.Fromdt);
+            $("#txtoutboxToDate").val($app.Todt);
+
+            $("#ddlBInboxApplication").val($app.WFAppId);
+            $("#txtInboxFromDate").val($app.Fromdt);
+            $("#txtoutboxToDate").val($app.Todt);
+
+            $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+            $('.btnGobtn').click();
+            $('.WFSingle').click();
+        }, 400);
+    });
+    $("#HouseKeeping_sltRequestType").change(function () {
+        //debugger;
+        if ($(this).val() == "1") {
+            $("#HouseKeeping_txtIntcost").val("0");
+
+            $("#HouseKeeping_txtIntcost").attr("disabled", true);
+        }
+        else {
+            $("#HouseKeeping_txtIntcost").val("");
+            $("#HouseKeeping_txtIntcost").removeAttr("disabled");
+        }
+
+
+        setTimeout(function () {
+            if ($("#HouseKeeping_sltRequestCategory").val() != "0" && $("#HouseKeeping_sltRequestType").val() != "0" && $("#ddlSite").val() != "0") {
+
+                value = "";
+                value = $app.Luser + "~" + $("#HouseKeeping_sltRequestCategory").val() + '~' + $("#HouseKeeping_sltRequestType").val() + '~' + $("#ddlSite").val();
+
+                GetAppID_Dynamic();
+                $('#DivApporver').show();
+
+            }
+            else {
+                $app.showAlert('Please Select RequestCategory and Request_Type', 4)
+                $("#HouseKeeping_sltRequestType").val(0)
+                $("#HouseKeeping_sltRequestCategory").val(0)
+                err = 1;
+            }
+        }, 60);
+
+
+        setTimeout(function () {
+
+            $app.getAppID();
+            //  $APPmasterGrid.CheckApporvelIncharge();
+            $APPmasterGrid.loadApporvelLevel();
+            //  $common.loadIncharge();
+
+
+        }, 140);
+    });
+    //addition change event added
+    $("#HouseKeeping_sltRequestCategory").change(function () {
+        //debugger;
+        if ($("#HouseKeeping_sltRequestType").val() != "0" && $("#ddlSite").val() != "0") {
+            $("#HouseKeeping_sltRequestType").val(0);
+            value = "";
+            value = $app.Luser + "~" + $("#HouseKeeping_sltRequestCategory").val() + '~' + $("#HouseKeeping_sltRequestType").val() + '~' + $("#ddlSite").val();
+
+            GetAppID_Dynamic();
+            $('#DivApporver').hide();
+        }
+        else {
+            $app.showAlert('Please Select RequestCategory and Request_Type', 4)
+            $('#DivApporver').hide();
+            err = 1;
+        }
+
+        setTimeout(function () {
+
+            $app.getAppID();
+            //  $APPmasterGrid.CheckApporvelIncharge();
+            $APPmasterGrid.loadApporvelLevel();
+            //  $common.loadIncharge();
+
+
+        }, 140);
+    });
+
+    $("#ddlSite").change(function () {
+        if ($("#HouseKeeping_sltRequestType").val() != "0" && $("#HouseKeeping_sltRequestCategory").val() != "0") {
+            $("#HouseKeeping_sltRequestType").val(0);
+            $("#HouseKeeping_sltRequestCategory").val(0);
+            value = "";
+            value = $app.Luser + "~" + $("#HouseKeeping_sltRequestCategory").val() + '~' + $("#HouseKeeping_sltRequestType").val() + '~' + $("#ddlSite").val();
+
+            GetAppID_Dynamic();
+            $('#DivApporver').hide();
+        }
+        else {
+            //$app.showAlert('Please Select RequestCategory and Request_Type and Site Name', 4)
+            $('#DivApporver').hide();
+            err = 1;
+        }
+        setTimeout(function () {
+
+            $app.getAppID();
+            //  $APPmasterGrid.CheckApporvelIncharge();
+            $APPmasterGrid.loadApporvelLevel();
+            //  $common.loadIncharge();
+
+
+        }, 140);
+    });
+    //end
+
+
+
+    $(document).on('change', "#HouseKeeping_txtIntToDate", function () {
+
+        if ($("#HouseKeeping_txtIntFromDate").val() == $("#HouseKeeping_txtIntToDate").val()) {
+
+            $("#HouseKeeping_sltNoofdays").val(1);
+
+            $("#HouseKeeping_sltNoofdays").removeAttr("disabled", false);
+        }
+        else {
+
+
+            var days = daysdifference($("#HouseKeeping_txtIntFromDate").val(), $("#HouseKeeping_txtIntToDate").val());
+
+
+            $("#HouseKeeping_sltNoofdays").val(days + 1);
+            $("#HouseKeeping_sltNoofdays").attr("disabled", true);
+        }
+    });
+    $(document).on('change', "#HouseKeeping_txtIntFromDate", function () {
+        LoadTo();
+
+    });
+
+    $(document).on('change', "#HouseKeeping_sltNoofdays", function () {
+        if ($("#HouseKeeping_txtIntFromDate").val() == $("#HouseKeeping_txtIntToDate").val()) {
+
+            if (parseInt($("#HouseKeeping_sltNoofdays").val()) >= 2) {
+                $app.showAlert('Please Select No Of Days Less than 2', 4);
+                $("#HouseKeeping_sltNoofdays").val(1);
+            }
+        }
+    });
+
+
+
+
+
+    $('#btnValidateHouseKeeping').click(function () {
+        $(".overlay").show();
+        //debugger;
+        var data = [];
+        var row = '';
+        var err = 0;
+        var Selectedmenu = $app.fileName.replace("#P_", "");
+
+        //debugger
+
+        row = "From_Date~" + $('#HouseKeeping_txtIntFromDate').val() + "$To_Date~" + $('#HouseKeeping_txtIntToDate').val() + "$No_Of_Days~" + $('#HouseKeeping_sltNoofdays').val() + "$Site~" + $('#ddlSite').val() + "$No_Of_ManPower_Required~" + $('#HouseKeeping_sltNoofmanpower').val() +
+            "$RequestCategory_Type~" + $('#HouseKeeping_sltRequestCategory').val()
+           + "$Request_Type~" + $('#HouseKeeping_sltRequestType').val() + "$Cost~" + $('#HouseKeeping_txtIntcost').val() + "$Remarks~" + $('#HouseKeeping_txtIntremarks').val()
+        data.push(row);
+        $($app.fileName + " .Reqrd").each(function () {
+
+            if (this.id.indexOf("_slt") >= 0) {
+
+                if ($('#' + this.id).val() == 0) {
+                    $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+
+                }
+            }
+            if (this.id.indexOf("_Appsel") >= 0) {
+                if ($('#' + this.id).val() == 0) {
+                    $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+                }
+            }
+            if (this.id.indexOf("_txt") >= 0) {
+                if ($('#' + this.id).val().trim() == "") {
+                    $app.showAlert("Please Enter " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+
+                }
+            }
+            if (this.id.indexOf("ddlSite") >= 0) {
+                if ($('#' + this.id).val() == "0") {
+                    $app.showAlert("Please Select " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+
+                }
+            }
+
+
+        });
+        if (err == 1) {
+            return false;
+        }
+        else {
+            $(".overlay").hide();
+            $('#btnHouseKeepingSubmit').show();
+            $('#btnValidateHouseKeeping').hide();
+        }
+
+
+        var data1 = [];
+        var data3 = [];
+        $($app.fileName + " .DivApporver *").filter('select').each(function () {
+
+
+            if (this.id != '') {
+
+                if (this.name.indexOf("_Appsel") >= 0) {
+                    data1.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                }
+            }
+
+        });
+        data3 = moveArrayItemToNewIndex(data1, 0, 1)
+
+        data1 = data3;
+
+        $.ajax({
+            type: 'POST',
+            url: window.location.origin + '/Master/SingleEntryCheckData_Common',
+            data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_EmpHouseKeeping_TOS", Lst: data, aprvLst: data1, AppID: $app.getAppID() }),
+            dataType: "json",
+            contentType: "application/json",
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+
+
+                        if (jsonResult.result.length > 0) {
+
+
+                            $masterGrid.gridObject = jsonResult.result[0];
+                            $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                            var modelContent = $masterGrid.createTable($masterGrid.gridObject, Selectedmenu);
+                            $($app.fileName + ' .dvTable').html('');
+                            $($app.fileName + ' .dvTable').html(modelContent);
+                            $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                            if (jsonResult.result[2] == "Yes") {
+                                $('#btnHouseKeepingSubmit').show();
+                                $('#btnValidateHouseKeeping').hide();
+                            }
+                            else {
+                                $('#btnHouseKeepingSubmit').hide();
+                                $('#btnValidateHouseKeeping').show();
+                            }
+                        }
+                        else {
+                            $app.showAlert('There is some error while importing the Excel File.', 3);
+                        }
+
+                        break;
+                    case false:
+                        $app.showAlert(jsonResult.Message, 4);
+                        break;
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                $(".overlay").hide();
+            },
+            complete: function () {
+
+                $('#tblMasterGird' + Selectedmenu).DataTable().page.len(-1).draw();
+                $('#tblMasterGird' + Selectedmenu + '_length').hide();
+                var Err = 0;
+                $('#tblMasterGird' + Selectedmenu + ' lable.error').each(function () {
+                    if ($(this).text() == "Error") { Err = Err + 1; }
+                });
+                $('#lblerror').text(Err);
+                var Corrt = 0;
+                $('#tblMasterGird' + Selectedmenu + ' label.impok').each(function () {
+                    if ($(this).text() == "Ready to Import") { Corrt = Corrt + 1; }
+                });
+                $('#lblcorrect').text(Corrt);
+                $('#lbltot').text(Err + Corrt);
+                $('#tblMasterGird' + Selectedmenu + '_filter').html($('.dvRecord').html()); //+ $('#tblMasterGird' + Selectedmenu + '_filter').html('')
+
+                //Update Table Header
+                $('#tblMasterGird' + Selectedmenu + ' th').each(function () {
+                    if ($(this).text() == "Field_to be Updated") {
+                        $(this).text($('input[name=field]:checked').val());
+                    }
+                });
+                $('#tblMasterGird' + Selectedmenu + '_wrapper').css('overflow', 'auto');
+                //Hide Pagenation
+                $('.dataTables_paginate').hide();
+                $('#tblMasterGirdsingleentry_filter input[type=search]').parent().html('');
+                $(".overlay").hide();
+            }
+        });
+
+
+    });
+    $('#btnHouseKeepingSubmit').click(function () {
+
+        $(".overlay").show();
+        //debugger;
+        var data = [];
+        var row = '';
+        var err = 0;
+        var Selectedmenu = $app.fileName.replace("#P_", "");
+        row = "From_Date~" + $('#HouseKeeping_txtIntFromDate').val() + "$To_Date~" + $('#HouseKeeping_txtIntToDate').val() + "$No_Of_Days~" + $('#HouseKeeping_sltNoofdays').val() + "$Site~" + $('#ddlSite').val() + "$No_Of_ManPower_Required~" + $('#HouseKeeping_sltNoofmanpower').val() +
+       "$RequestCategory_Type~" + $('#HouseKeeping_sltRequestCategory').val()
+      + "$Request_Type~" + $('#HouseKeeping_sltRequestType').val() + "$cost~" + $('#HouseKeeping_txtIntcost').val() + "$Remarks~" + $('#HouseKeeping_txtIntremarks').val()
+        data.push(row);
+
+
+        if (row == "") {
+            err = 1;
+            $app.showAlert('Select aleast one Date', 4);
+            $(".overlay").hide();
+        }
+
+        $($app.fileName + " .Reqrd").each(function () {
+
+            if (this.id.indexOf("_slt") >= 0) {
+
+                if ($('#' + this.id).val() == 0) {
+                    $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+
+                }
+            }
+
+            if (this.id.indexOf("_Appsel") >= 0) {
+                if ($('#' + this.id).val() == 0) {
+                    $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+                }
+            }
+            if (this.id.indexOf("txt") >= 0) {
+                if ($('#' + this.id).val().trim() == "") {
+                    $app.showAlert("Please Enter " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+
+                }
+            }
+            if (this.id.indexOf("ddlSite") >= 0) {
+                if ($('#' + this.id).val() == "0") {
+                    $app.showAlert("Please Select  " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+
+                }
+            }
+
+        });
+        var data4 = [];
+        //var data2 = [];
+        var data5 = [];
+        $($app.fileName + " .DivApporver *").filter('select').each(function () {
+
+
+            if (this.id != '') {
+
+                if (this.name.indexOf("_Appsel") >= 0) {
+                    data4.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                }
+            }
+
+        });
+
+        if (err == 1) {
+            return false;
+        }
+
+        data5 = moveArrayItemToNewIndex(data4, 0, 1)
+
+        data4 = data5;
+        $.ajax({
+            url: window.location.origin + '/Master/SingleEntryUpload_Common',
+            data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_EmpHouseKeeping_TOS", Lst: data, aprvLst: data4, AppID: $app.getAppID() }),
+            dataType: "json",
+            contentType: "application/json",
+            async: false,
+            type: "POST",
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+
+
+                        if (jsonResult.result.length > 0) {
+
+
+                            $masterGrid.gridObject = jsonResult.result[0];
+                            $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                            var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                            $($app.fileName + ' .dvTable').html('');
+                            $($app.fileName + ' .dvTable').html(modelContent);
+                            $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                            if (jsonResult.result[2] == "Yes")
+                                $('#btnHouseKeepingSubmit').show();
+                            else
+                                $('#btnHouseKeepingSubmit').hide();
+
+                            $masterGrid.SPID = jsonResult.result[3];
+                            $app.showAlert('HouseKeeping Request created successfully PID - ' + $masterGrid.SPID, 2);
+
+                        }
+                        else {
+                            $app.showAlert('There is some error while importing the Excel File.', 3);
+                        }
+
+                        break;
+                    case false:
+                        $app.showAlert(jsonResult.Message, 4);
+                        break;
+                }
+            },
+            complete: function () {
+
+
+
+                // $('#Progress').modal('toggle');  //Hide Progress
+                $('#tblMasterGird').DataTable().page.len(-1).draw();
+                $('#tblMasterGird_length').hide();
+                $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                $('.dataTables_filter_label').remove();
+                $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                //Hide Pagenation
+                $('.dataTables_paginate').hide();
+                $(".overlay").hide();
+
+
+
+            },
+            error: function () {
+                //     $('#Progress').modal('toggle');  //Hide Progress
+                $(".overlay").hide();
+            }
+        });
+
+
+
+    });
+
+    if ($app.WFSingle == "Yes") {
+        $masterGrid.HideProcess();
+    }
+    else {
+        $("#divCommands").html('');
+    }
+    function LoadFrom() {
+        var dateToday = new Date();
+        dateToday.setDate(dateToday.getDate());
+
+        var dateTodayEnd = new Date();
+        dateTodayEnd.setDate(dateTodayEnd.getDate() + 30);
+
+        $('.daterangepicker_Single_from').daterangepicker({
+            minDate: true,
+            singleDatePicker: true,
+            showDropdowns: true,
+            autoUpdateInput: true,
+            todayHighlight: true,
+            autoApply: true,
+            minYear: 1901,
+            maxYear: parseInt(moment().format('YYYY'), 1),
+            format: 'DD-MMM-YYYY',
+            minDate: dateToday,
+            maxDate: dateTodayEnd
+        });
+
+        LoadTo();
+
+        $("#HouseKeeping_txtIntFromDate").val($('#HouseKeeping_txtIntToDate').val());
+
+
+    }
+
+    function LoadTo() {
+        //debugger;
+        var dateToday = new Date();
+        dateToday.setDate(dateToday.getDate());
+
+        var dateTodayEnd = new Date($("#HouseKeeping_txtIntFromDate").val());
+        dateTodayEnd.setDate(dateTodayEnd.getDate() + 9);
+
+        $('.daterangepicker_Single_To').daterangepicker({
+            minDate: true,
+            singleDatePicker: true,
+            showDropdowns: true,
+            autoUpdateInput: true,
+            todayHighlight: true,
+            autoApply: true,
+            minYear: 1901,
+            maxYear: parseInt(moment().format('YYYY'), 1),
+            format: 'DD-MMM-YYYY',
+            minDate: new Date($("#HouseKeeping_txtIntFromDate").val()),
+            maxDate: dateTodayEnd
+        });
+
+
+
+
+    }
+    function daysdifference(From_Date, To_Date) {
+
+
+        var startDay = new Date(From_Date);
+        var endDay = new Date(To_Date);
+
+        // Determine the time difference between two dates
+        var millisBetween = startDay.getTime() - endDay.getTime();
+
+        // Determine the number of days between two dates
+        var days = millisBetween / (1000 * 3600 * 24);
+
+        // Show the final number of days between dates
+        return Math.round(Math.abs(days));
+    }
+
+
+
+    function GetAppID_Dynamic() {
+        $app.DynamicAppId = 'HouseKeeping';
+        $app.DynamicValue = value;
+        $app.getDynamicAppID();
+
+    }
+
+    function moveArrayItemToNewIndex(arr, old_index, new_index) {
+        if (new_index >= arr.length) {
+            var k = new_index - arr.length + 1;
+            while (k--) {
+                arr.push(undefined);
+            }
+        }
+        arr.splice(new_index, 0, arr.splice(old_index, 1)[0]);
+        return arr;
+    };
+
+
+</script>
+
+

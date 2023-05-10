@@ -1,0 +1,89 @@
+﻿
+<div class="form-group">
+    <label for="RoleName" class="col-sm-3 control-label">Role Name <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <select id="roledetails_sltRoleName" class="form-control Reqrd S2Opt EditDisable" tabindex="1"></select>
+    </div>
+</div>
+<div class="form-group">
+    <label for="Type" class="col-sm-3 control-label">Type <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <select id="roledetails_sltType" class="form-control Reqrd EditDisable" tabindex="4">
+            <option value="0">--Select--</option>
+            <option value="Menu">Menu</option>
+            <option value="Section">Section</option>
+            <option value="LabourCategory">LabourCategory</option>
+            <option value="Report">Report</option>
+            <option value="EditAccess">EditAccess</option>          
+        </select>
+    </div>
+    </div>
+<div class="form-group">
+    <label for="Access" class="col-sm-3 control-label">Access <label style="color:red">*</label></label>
+    <div class="col-sm-12">        
+        <select id="roledetails_MulsltEligibleAccess" class="form-control Reqrd" multiple='multiple'></select>
+    </div>
+</div>
+
+
+<style>
+    .modal-dialog {
+        width: 85% !Important;
+    }
+    .modal-dialog {
+        max-width: 800px !Important;   
+        margin: 1.75rem auto;
+    }
+</style>
+<script>
+    $common.loadDropdown({ id: 'roledetails_sltRoleName', Field: 'RoleMaster', DispKey: 'ID', DispCol: 'RoleName' });   
+    $("#roledetails_sltType").on('change', function (event) {
+        $('#roledetails_MulsltEligibleAccess').multiSelect('destroy');
+        if ($("#roledetails_sltType").val() != "0") {
+            $common.loadMultiSelect({ id: 'roledetails_MulsltEligibleAccess', type: $("#roledetails_sltType").val() });          
+        } else {
+            $('#roledetails_MulsltEligibleAccess').hide();
+        }
+        
+    });
+
+
+    $("#roledetails_sltType,#roledetails_sltRoleName").on('change', function (event) {     
+        if ($("#roledetails_sltType").val() != "0" && $("#roledetails_sltRoleName").val() != "0") {
+            var RowsDateCheck = $("#tblMasterGird").dataTable().fnGetNodes();
+            for (i = 0; i < RowsDateCheck.length; i++) {
+                if ($(RowsDateCheck[i]).find("td:nth-child(2)").html().trim().toLowerCase() == $("#roledetails_sltRoleName").val().trim().toLowerCase() && $(RowsDateCheck[i]).find("td:nth-child(4)").html().trim().toLowerCase() == $("#roledetails_sltType").val().trim().toLowerCase()) {
+                                       
+                    $("#roledetails_MulsltEligibleAccess").val(JSON.parse($(RowsDateCheck[i]).find("td:nth-child(6)").html().trim()));
+                    $("#roledetails_MulsltEligibleAccess").multiSelect("refresh");
+                    return false;
+                }
+            }
+        }
+    });
+
+    $("#btnAdd").on('click', function (event) {
+        $('.ms-selectable .ms-list li').each(function () {
+            
+            if ($(this).hasClass('selectfld')) {
+                $(this).removeClass('selectfld')
+                $('#roledetails_MulsltEligibleAccess').multiSelect('select', $(this).data('ms-value'), '')
+            }
+        });
+        $app.showAlert("Access Field Added Successfully", 2);
+    });
+    $("#btnRemove").on('click', function (event) {
+        if (confirm('Are you sure ,do you want to Remove?')) {
+            $('.ms-selection .ms-list li').each(function () {
+                
+                if ($(this).hasClass('deselectfld')) {
+                    $(this).removeClass('deselectfld')
+                    $('#roledetails_MulsltEligibleAccess').multiSelect('deselect', $(this).data('ms-value'))
+                }
+            });
+            $app.showAlert("Access Field Removed Successfully", 2);
+        }
+        return false;
+    });
+</script>
+

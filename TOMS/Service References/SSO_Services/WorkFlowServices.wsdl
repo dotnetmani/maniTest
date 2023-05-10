@@ -1,0 +1,830 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="CreateNewAppID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Application" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FormID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ISJsonColumn" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateNewAppIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateNewAppIDResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetToken">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ip" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTokenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTokenResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreatePID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="AppID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Reason" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="WFToken" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PIDType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PIDInfo">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="aprvLst">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreatePIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreatePIDResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreatAgent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AgentList" type="tns:ArrayOfAgentModel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfAgentModel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="AgentModel" nillable="true" type="tns:AgentModel" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AgentModel">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="AppId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="TaskName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Agent" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreatAgentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreatAgentResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreatAgentTable">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AgentList">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreatAgentTableResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreatAgentTableResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetApprovalUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Key" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="AppID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Reason" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PIDS">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="TID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="RegType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReplyID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HistorySPName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="WFToken" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PIDType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ApprovalHistory">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CStatus" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ApprovalTrack">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetApprovalUpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetApprovalUpdateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Test1">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PID_NUMBER" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CURRENT_STATUS" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Test1Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Test1Result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPIDStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PIDS">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="AppID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPIDStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPIDStatusResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDetailsPIDStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PIDS">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="AppID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDetailsPIDStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDetailsPIDStatusResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMultiplePIDStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pidlist" type="tns:PidList" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PidList">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Pids" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetMultiplePIDStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMultiplePIDStatusResult" type="tns:ArrayOfPidInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfPidInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PidInfo" nillable="true" type="tns:PidInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PidInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AppId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TaskName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Applicant" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResponsibleName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Result" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Comment" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ApprovedDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="QueryToApplicant" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="QueryToTID" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDeptCostCenter">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetDeptCostCenterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDeptCostCenterResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDeptCostCenterOwner">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="deptname" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDeptCostCenterOwnerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDeptCostCenterOwnerResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ClientPostRequest">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RequestURI" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ClientPostRequestResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ClientPostRequestResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Client_PostRequest">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RequestURI" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="number" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Client_PostRequestResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Client_PostRequestResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserInfo_Auth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mtdnam" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="json" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserInfo_AuthResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserInfo_AuthResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="CreateNewAppIDSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateNewAppID" />
+  </wsdl:message>
+  <wsdl:message name="CreateNewAppIDSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateNewAppIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTokenSoapIn">
+    <wsdl:part name="parameters" element="tns:GetToken" />
+  </wsdl:message>
+  <wsdl:message name="GetTokenSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreatePIDSoapIn">
+    <wsdl:part name="parameters" element="tns:CreatePID" />
+  </wsdl:message>
+  <wsdl:message name="CreatePIDSoapOut">
+    <wsdl:part name="parameters" element="tns:CreatePIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreatAgentSoapIn">
+    <wsdl:part name="parameters" element="tns:CreatAgent" />
+  </wsdl:message>
+  <wsdl:message name="CreatAgentSoapOut">
+    <wsdl:part name="parameters" element="tns:CreatAgentResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreatAgentTableSoapIn">
+    <wsdl:part name="parameters" element="tns:CreatAgentTable" />
+  </wsdl:message>
+  <wsdl:message name="CreatAgentTableSoapOut">
+    <wsdl:part name="parameters" element="tns:CreatAgentTableResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetApprovalUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetApprovalUpdate" />
+  </wsdl:message>
+  <wsdl:message name="GetApprovalUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetApprovalUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="Test1SoapIn">
+    <wsdl:part name="parameters" element="tns:Test1" />
+  </wsdl:message>
+  <wsdl:message name="Test1SoapOut">
+    <wsdl:part name="parameters" element="tns:Test1Response" />
+  </wsdl:message>
+  <wsdl:message name="GetPIDStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPIDStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetPIDStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPIDStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailsPIDStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDetailsPIDStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailsPIDStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDetailsPIDStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMultiplePIDStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMultiplePIDStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetMultiplePIDStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMultiplePIDStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDeptCostCenterSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDeptCostCenter" />
+  </wsdl:message>
+  <wsdl:message name="GetDeptCostCenterSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDeptCostCenterResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDeptCostCenterOwnerSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDeptCostCenterOwner" />
+  </wsdl:message>
+  <wsdl:message name="GetDeptCostCenterOwnerSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDeptCostCenterOwnerResponse" />
+  </wsdl:message>
+  <wsdl:message name="ClientPostRequestSoapIn">
+    <wsdl:part name="parameters" element="tns:ClientPostRequest" />
+  </wsdl:message>
+  <wsdl:message name="ClientPostRequestSoapOut">
+    <wsdl:part name="parameters" element="tns:ClientPostRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="Client_PostRequestSoapIn">
+    <wsdl:part name="parameters" element="tns:Client_PostRequest" />
+  </wsdl:message>
+  <wsdl:message name="Client_PostRequestSoapOut">
+    <wsdl:part name="parameters" element="tns:Client_PostRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserInfo_AuthSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserInfo_Auth" />
+  </wsdl:message>
+  <wsdl:message name="GetUserInfo_AuthSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserInfo_AuthResponse" />
+  </wsdl:message>
+  <wsdl:portType name="WorkFlowServicesSoap">
+    <wsdl:operation name="CreateNewAppID">
+      <wsdl:input message="tns:CreateNewAppIDSoapIn" />
+      <wsdl:output message="tns:CreateNewAppIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetToken">
+      <wsdl:input message="tns:GetTokenSoapIn" />
+      <wsdl:output message="tns:GetTokenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePID">
+      <wsdl:input message="tns:CreatePIDSoapIn" />
+      <wsdl:output message="tns:CreatePIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatAgent">
+      <wsdl:input message="tns:CreatAgentSoapIn" />
+      <wsdl:output message="tns:CreatAgentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatAgentTable">
+      <wsdl:input message="tns:CreatAgentTableSoapIn" />
+      <wsdl:output message="tns:CreatAgentTableSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApprovalUpdate">
+      <wsdl:input message="tns:GetApprovalUpdateSoapIn" />
+      <wsdl:output message="tns:GetApprovalUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Test1">
+      <wsdl:input message="tns:Test1SoapIn" />
+      <wsdl:output message="tns:Test1SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPIDStatus">
+      <wsdl:input message="tns:GetPIDStatusSoapIn" />
+      <wsdl:output message="tns:GetPIDStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailsPIDStatus">
+      <wsdl:input message="tns:GetDetailsPIDStatusSoapIn" />
+      <wsdl:output message="tns:GetDetailsPIDStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMultiplePIDStatus">
+      <wsdl:input message="tns:GetMultiplePIDStatusSoapIn" />
+      <wsdl:output message="tns:GetMultiplePIDStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDeptCostCenter">
+      <wsdl:input message="tns:GetDeptCostCenterSoapIn" />
+      <wsdl:output message="tns:GetDeptCostCenterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDeptCostCenterOwner">
+      <wsdl:input message="tns:GetDeptCostCenterOwnerSoapIn" />
+      <wsdl:output message="tns:GetDeptCostCenterOwnerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ClientPostRequest">
+      <wsdl:input message="tns:ClientPostRequestSoapIn" />
+      <wsdl:output message="tns:ClientPostRequestSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Client_PostRequest">
+      <wsdl:input message="tns:Client_PostRequestSoapIn" />
+      <wsdl:output message="tns:Client_PostRequestSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfo_Auth">
+      <wsdl:input message="tns:GetUserInfo_AuthSoapIn" />
+      <wsdl:output message="tns:GetUserInfo_AuthSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WorkFlowServicesSoap" type="tns:WorkFlowServicesSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CreateNewAppID">
+      <soap:operation soapAction="http://tempuri.org/CreateNewAppID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetToken">
+      <soap:operation soapAction="http://tempuri.org/GetToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePID">
+      <soap:operation soapAction="http://tempuri.org/CreatePID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatAgent">
+      <soap:operation soapAction="http://tempuri.org/CreatAgent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatAgentTable">
+      <soap:operation soapAction="http://tempuri.org/CreatAgentTable" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApprovalUpdate">
+      <soap:operation soapAction="http://tempuri.org/GetApprovalUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Test1">
+      <soap:operation soapAction="http://tempuri.org/Test1" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPIDStatus">
+      <soap:operation soapAction="http://tempuri.org/GetPIDStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailsPIDStatus">
+      <soap:operation soapAction="http://tempuri.org/GetDetailsPIDStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMultiplePIDStatus">
+      <soap:operation soapAction="http://tempuri.org/GetMultiplePIDStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeptCostCenter">
+      <soap:operation soapAction="http://tempuri.org/GetDeptCostCenter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeptCostCenterOwner">
+      <soap:operation soapAction="http://tempuri.org/GetDeptCostCenterOwner" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ClientPostRequest">
+      <soap:operation soapAction="http://tempuri.org/ClientPostRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Client_PostRequest">
+      <soap:operation soapAction="http://tempuri.org/Client_PostRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfo_Auth">
+      <soap:operation soapAction="http://tempuri.org/GetUserInfo_Auth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WorkFlowServicesSoap12" type="tns:WorkFlowServicesSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CreateNewAppID">
+      <soap12:operation soapAction="http://tempuri.org/CreateNewAppID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetToken">
+      <soap12:operation soapAction="http://tempuri.org/GetToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePID">
+      <soap12:operation soapAction="http://tempuri.org/CreatePID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatAgent">
+      <soap12:operation soapAction="http://tempuri.org/CreatAgent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatAgentTable">
+      <soap12:operation soapAction="http://tempuri.org/CreatAgentTable" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApprovalUpdate">
+      <soap12:operation soapAction="http://tempuri.org/GetApprovalUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Test1">
+      <soap12:operation soapAction="http://tempuri.org/Test1" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPIDStatus">
+      <soap12:operation soapAction="http://tempuri.org/GetPIDStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailsPIDStatus">
+      <soap12:operation soapAction="http://tempuri.org/GetDetailsPIDStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMultiplePIDStatus">
+      <soap12:operation soapAction="http://tempuri.org/GetMultiplePIDStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeptCostCenter">
+      <soap12:operation soapAction="http://tempuri.org/GetDeptCostCenter" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeptCostCenterOwner">
+      <soap12:operation soapAction="http://tempuri.org/GetDeptCostCenterOwner" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ClientPostRequest">
+      <soap12:operation soapAction="http://tempuri.org/ClientPostRequest" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Client_PostRequest">
+      <soap12:operation soapAction="http://tempuri.org/Client_PostRequest" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfo_Auth">
+      <soap12:operation soapAction="http://tempuri.org/GetUserInfo_Auth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WorkFlowServices">
+    <wsdl:port name="WorkFlowServicesSoap" binding="tns:WorkFlowServicesSoap">
+      <soap:address location="http://10.208.38.164:9009/WorkFlowServices.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WorkFlowServicesSoap12" binding="tns:WorkFlowServicesSoap12">
+      <soap12:address location="http://10.208.38.164:9009/WorkFlowServices.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,646 @@
+﻿
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+                    <div class="panel box box-primary ">
+                        <div class="box-header with-border box-info bg17a2b8color active">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#Report">
+                                    <label id="lblReportTitle"></label>
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="Report" class="panel-collapse collapse show">
+                            <!-- <div class="box-body">
+
+
+                            </div> -->
+                            <!-- <div class="box"> -->
+                            <div class="box-header">
+                                <div class="form-group empid col-xs-3 left_right_2padding Empid">
+                                    <label>Employee Id</label>
+                                    <input type="text" id="txtReportEmpid" class="form-control" placeholder="Enter the Employee ID" />
+                                </div>
+                                <div class="form-group month col-xs-3 left_right_2padding Month">
+                                    <label>Month</label>
+                                    <select id="sltReportMonth" class="form-control">
+                                        <option value="1">Jan</option>
+                                        <option value="2">Feb</option>
+                                        <option value="3">Mar</option>
+                                        <option value="4">Apr</option>
+                                        <option value="5">May</option>
+                                        <option value="6">Jun</option>
+                                        <option value="7">Jul</option>
+                                        <option value="8">Aug</option>
+                                        <option value="9">Sep</option>
+                                        <option value="10">Oct</option>
+                                        <option value="11">Nov</option>
+                                        <option value="12">Dec</option>
+                                    </select>
+                                </div>
+                                <div class="form-group year col-xs-3 left_right_2padding Year">
+                                    <label>Year</label>
+                                    <select id="sltReportYear" class="form-control">
+                                        @*<option>2018</option>
+                                        <option>2019</option>
+                                        <option>2020</option>
+                                        <option>2021</option>
+                                        <option>2022</option>*@
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Category">
+                                    <label>Category</label>
+                                    <select id="sltReportlabourcategory" class="form-control"></select>
+                                </div>
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Noofdays">
+                                    <label>No of Days</label>
+                                    <input type="number" id="txtReportNoofDays" min="0" max="150" class="form-control" placeholder="Enter the No of Days" />
+                                    <!-- /.input group -->
+                                </div>
+                                @*<div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Site</label>
+                                        <select id="sltReportSite" class="form-control sltSite"></select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding Group">
+                                        <label>Group</label>
+                                        <select id="sltReportGroup" class="form-control sltGroup"></select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding Division">
+                                        <label>Division</label>
+                                        <select id="sltReportDivision" class="form-control sltDivision"></select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding Department">
+                                        <label>Department</label>
+                                        <select id="sltReportDepart" class="form-control sltDepartment"></select>
+                                    </div>*@
+
+                                <div class="form-group col-xs-3 left_right_2padding FromDate">
+                                    <label>From Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtReportfromdate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding ToDate">
+                                    <label>To Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtReporttodate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+
+                                    @*<button id="btnReport" style="margin-top: 12%;" class="btn btn-block  btn-success btnGobtn">
+                                            Submit
+                                        </button>*@
+                                    <button id="btnReport1" style="margin-top: 12%;" class="btn btn-block  btn-success">
+                                        Submit
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblReport" class="box-body table-responsive left25padding">
+
+                            </div>
+
+
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+<script>
+
+    //var d = new Date();
+    //
+    //if (d.getDate() <= 20) {
+    //    $('[id*="Month"]').val(d.getMonth() + 1);
+    //} else {
+    //    $('[id*="Month"]').val((d.getMonth() + 2) == 13 ? 12 : (d.getMonth() + 2));
+    //}
+
+    $common.loadDropdown({ id: 'sltReportlabourcategory', Field: 'UC_LabourCategory', DispKey: 'ID', DispCol: 'LabourCategory' });
+    $common.loadDropdown({ id: 'sltReportYear', Field: 'UC_Year', DispKey: 'Year', DispCol: 'Year' });
+
+    var d = new Date();
+    if (d.getDate() <= 20) {
+        $('[id*="Month"]').val(d.getMonth() + 1);
+        $('[id*="Year"]').val(d.getFullYear()).select2({
+            dropdownAutoWidth: true,
+            width: '100%'
+        });
+    } else {
+        $('[id*="Month"]').val((d.getMonth() + 2) == 13 ? 1 : d.getMonth() + 2);
+        $('[id*="Year"]').val((d.getMonth() + 2) == 13 ? parseInt(d.getFullYear()) + 1 : d.getFullYear()).select2({
+            dropdownAutoWidth: true,
+            width: '100%'
+        });
+    }
+
+    //$common.loadDropdown({ id: 'sltReportSite', Field: 'Site', DispKey: 'SiteID', DispCol: 'Name' });
+
+    
+
+
+    //$('.Group').hide();
+    //$('.Division').hide();
+    //$('.Department').hide();
+    //$('#sltReportSite').on('change', function (e) {
+    //    if ($('#sltReportSite').val() != '') {
+    //        $common.loadDropdown({ id: 'sltReportGroup', Field: 'Group', DispKey: 'GroupID', DispCol: 'Name', Filterkey: 'SiteID', Filterval: $('#sltReportSite').val() });
+    //        $('.Group').show();
+    //    }
+    //});
+    //$('#sltReportGroup').on('change', function (e) {
+    //    if ($('#sltReportSite').val() != '' && $('#sltReportGroup').val() != '') {
+    //        $common.loadDropdown({ id: 'sltReportDivision', Field: 'Division', DispKey: 'DivisionID', DispCol: 'Name', Filterkey: 'GroupID', Filterval: $('#sltReportGroup').val() });
+    //        $('.Division').show();
+    //    }
+    //});
+    //$('#sltReportDivision').on('change', function (e) {
+    //    if ($('#sltReportSite').val() != '' && $('#sltReportGroup').val() != '' && $('#sltReportDivision').val() != '') {
+    //        $common.loadDropdown({ id: 'sltReportDepart', Field: 'DeptMaster', DispKey: 'DeptID', DispCol: 'Name', Filterkey: 'DivisionID', Filterval: $('#sltReportDivision').val() });
+    //        $('.Department').show();
+    //    }
+    //});
+
+    $app.fileName = "#Report";
+    if ($('.sltSite').hasClass('sltSite')) {
+        $common.loadDropdown({ id: $app.fileName.replace(/^#/g, '') + ' .sltSite', Field: 'UC_Site', DispKey: 'SiteID', DispCol: 'SiteName' });
+
+        $('.sltSite').on('change', function (e) {
+            if ($($app.fileName + ' .sltSite').val() != '') {
+                $common.loadDropdown({ id: $app.fileName.replace(/^#/g, '') + ' .sltGroup', Field: 'UC_Group', DispKey: 'GroupID', DispCol: 'GroupName', Filterkey: 'SiteID', Filterval: $($app.fileName + ' .sltSite').val() });
+                $($app.fileName + ' .sltDivision,' + $app.fileName + ' .sltDepartment,' + $app.fileName + ' .sltSection').find('option').remove();
+            }
+        });
+        $('.sltGroup').on('change', function (e) {
+            if ($($app.fileName + ' .sltSite').val() != '' && $($app.fileName + ' .sltGroup').val() != '') {
+                $common.loadDropdown({ id: $app.fileName.replace(/^#/g, '') + ' .sltDivision', Field: 'UC_Division', DispKey: 'DivisionID', DispCol: 'DivisionName', Filterkey: 'GroupID', Filterval: $($app.fileName + ' .sltGroup').val() });
+                $($app.fileName + ' .sltDepartment,' + $app.fileName + ' .sltSection').find('option').remove();
+            }
+        });
+        $('.sltDivision').on('change', function (e) {
+            if ($($app.fileName + ' .sltSite').val() != '' && $($app.fileName + ' .sltGroup').val() != '' && $($app.fileName + ' .sltDivision').val() != '') {
+                $common.loadDropdown({ id: $app.fileName.replace(/^#/g, '') + ' .sltDepartment', Field: 'UC_Department', DispKey: 'DeptID', DispCol: 'DepartmentName', Filterkey: 'DivisionID', Filterval: $($app.fileName + ' .sltDivision').val() });
+                $($app.fileName + ' .sltSection').find('option').remove();
+            }
+        });
+        $('.sltDepartment').on('change', function (e) {
+            if ($($app.fileName + ' .sltSite').val() != '' && $($app.fileName + ' .sltGroup').val() != '' && $($app.fileName + ' .sltDivision').val() != '' && $($app.fileName + ' .sltDepartment').val() != '') {
+                $common.loadDropdown({ id: $app.fileName.replace(/^#/g, '') + ' .sltSection', Field: 'UC_Section', DispKey: 'SectionID', DispCol: 'SectionName', Filterkey: 'DeptID', Filterval: $($app.fileName + ' .sltDepartment').val() });
+            }
+        });
+    }
+    // $('.sltSection').parent().remove();
+    // $common.loadLockDate({ id: 'txtReportfromdate', tbName: 'From' });
+    // $common.loadLockDate({ id: 'txtReporttodate', tbName: 'To' })
+    setTimeout(function () {
+        
+        if ($('#lblReportTitle').text().indexOf("Paid") >= 0) {
+            $('.empid').remove();
+            $('.month').remove();
+            $('.year,.Noofdays').remove();
+        }
+        else if ($('#lblReportTitle').text().toLowerCase().indexOf("absenteeism") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("muster") >= 0) {
+            $('.FromDate,.Noofdays').remove();
+        }
+        else if ($('#lblReportTitle').text().toLowerCase().indexOf("shift muster") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("current year el") >= 0) {
+            $('.Month,.Year,.Noofdays').remove();
+
+        }
+        else if ($('#lblReportTitle').text().toLowerCase().indexOf("last") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("rawpunch") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("shift present") >= 0) {
+            //$('.Month').remove();
+            //$('.Year').remove();
+            $('.Month,.Year,.Empid,.Noofdays').remove();
+        }
+        else if ($('#lblReportTitle').text().toLowerCase().indexOf("biopunch") >= 0) {
+            //$('.Month').remove();
+            //$('.Year').remove();
+            $('.Month,.Year,.Empid,.Noofdays,.ToDate').remove();
+            $('.FromDate label').text('Punch Date');
+        }
+        else if ($('#lblReportTitle').text().toLowerCase().indexOf("workflow") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("leave details") >= 0) {
+            $('.Month,.Year,.Noofdays').remove();
+        }
+        else if ($('#lblReportTitle').text().toLowerCase().indexOf("terminated employee punch") >= 0) {
+            $('.Month,.Year,.Noofdays').remove();
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("ft costing report") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("cnsbg_hq") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("hr emp record") >= 0) {
+
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.OMISUI,.Category').remove();
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("hq webservice data report") >= 0) {
+
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.Group,.Division,.Department,.Section,.ToDate').remove();
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("shift muster roll") >= 0) {
+
+            $('.Month,.Year,.FromDate,.Noofdays').remove();
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("mss comparison report") >= 0) {
+
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.Group,.Division,.Department,.Section,.Category').remove();
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("employee rejoin report") >= 0) {
+
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.Group,.Division,.Department,.Section,.Category,.ToDate').remove();
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("invalid overtime report") >= 0) {
+
+            $('.Month,.Year,.Empid,.Noofdays,.Group,.Division,.Department,.Section').remove();
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("mss comparison report") >= 0) {
+
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.Group,.Division,.Department,.Section,.Category').remove();
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("mss detailed") >= 0) {
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.Group,.Division,.Department,.Section,.OMISUI').remove();
+            $('.Category label').text('Key');
+            $('#sltReportlabourcategory').html('');
+            $('#sltReportlabourcategory').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(1).html('Present'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(2).html('Total HC'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(3).html('OT Count'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(4).html('OT Hours'));
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("ap dashboard") >= 0) {
+            $('.Empid,.Year,.FromDate,.Noofdays,.Group,.Division,.Department,.Section,.OMISUI').remove();
+            $('.Month label').text('Report Type');
+            $('#sltReportMonth').html('');
+            $('#sltReportMonth').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportMonth').append($("<option></option>").val(1).html('Present Summary'));
+            $('#sltReportMonth').append($("<option></option>").val(2).html('Present Summary Detail'));
+            $('#sltReportMonth').append($("<option></option>").val(3).html('Without New Join Present Summary'));
+            $('#sltReportMonth').append($("<option></option>").val(4).html('Without New Join Present Summary Detail'));
+
+            $('.Category label').text('LabourType');
+            $('#sltReportlabourcategory').html('');
+            $('#sltReportlabourcategory').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(1).html('DL'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(2).html('DL2'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(3).html('IDL'));
+
+
+            $('.ToDate label').text('Date');
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("biodetails") >= 0) {
+            $('.Noofdays,.Group,.Division,.Department,.Section,.OMISUI').remove();
+            $('.Month label').text('Report Type');
+            $('#sltReportMonth').html('');
+            $('#sltReportMonth').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportMonth').append($("<option></option>").val(1).html('BiovsCanteen'));
+            $('#sltReportMonth').append($("<option></option>").val(2).html('BioAccess'));
+            $('#sltReportMonth').append($("<option></option>").val(3).html('BIOAccessTab'));
+            $('#sltReportMonth').append($("<option></option>").val(4).html('All Punches Details'));
+            $('#sltReportMonth').append($("<option></option>").val(5).html('Tab Punches Details'));
+            $('#sltReportMonth').append($("<option></option>").val(6).html('Emp wise All Punches Details'));
+
+            $('.Year label').text('Shift');
+            $('#sltReportYear').html('');
+            $('#sltReportYear').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportYear').append($("<option></option>").val(28).html('A shift'));
+            $('#sltReportYear').append($("<option></option>").val(29).html('B shift'));
+            $('#sltReportYear').append($("<option></option>").val(30).html('C shift'));
+            $('#sltReportYear').append($("<option></option>").val(41).html('G shift'));
+
+            $('.ToDate label').text('Date');
+
+            $('.Empid,.FromDate').hide();
+
+            $('#sltReportMonth').change(function () {
+                if ($('#sltReportMonth').val() == 1 || $('#sltReportMonth').val() == 5) {
+                    $('.Category,.Year,.Empid,.FromDate').hide();
+                    $('.ToDate label').text('Date');
+                }
+                else if ($('#sltReportMonth').val() == 6) {
+                    $('.Category,.Year').hide();
+                    $('.Empid,.FromDate').show();
+                    $('.ToDate label').text(' To Date');
+                }else {
+                    $('.Category,.Year').show();
+                    $('.Empid,.FromDate').hide();
+                    $('.ToDate label').text('Date');
+                }
+
+            });
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("hq attendancedata") >= 0) {
+            $('.Empid,.Year,.FromDate,.Noofdays,.Group,.Division,.Department,.Section').remove();
+            $('.Month label').text('Shift Type');
+            $('#sltReportMonth').html('');
+            $('#sltReportMonth').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportMonth').append($("<option></option>").val(1).html('A'));
+            $('#sltReportMonth').append($("<option></option>").val(2).html('B'));
+            $('#sltReportMonth').append($("<option></option>").val(3).html('C'));
+            $('#sltReportMonth').append($("<option></option>").val(4).html('G'));
+            
+            $('.ToDate label').text('Date');
+        }
+
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("approver") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("leave balance report") >= 0) {
+            $('.FromDate,.ToDate,.Noofdays,.Month,.Year').remove();
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("continous") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("continous absentdays") >= 0) {
+            $('.Month,.Year').remove();
+        }
+        $common.loadLockDate({ id: 'txtReportfromdate', tbName: 'From' });
+
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("rawpunch") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("shift present") >= 0) {
+            $('#txtReporttodate').val($('#txtReportfromdate').val());
+            $('#txtReporttodate').prop("disabled", true);
+        } else {
+            $common.loadLockDate({ id: 'txtReporttodate', tbName: 'To' });
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("daily hc") >= 0) {
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.Group,.Division,.Department,.Section,.OMISUI').remove();
+            $('.Category label').text('Report Type');
+            $('#sltReportlabourcategory').html('');
+            $('#sltReportlabourcategory').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(1).html('Overall HC Summary'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(2).html('Abs & Attrition HC'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(3).html('HQ Deptpartment wise HC'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(4).html('Detail HQ Deptpartment wise HC'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(5).html('Attendance Tracker_TN'));
+
+
+            $today = new Date();
+            $y = new Date($today);
+            $y.setDate($today.getDate() - 1);
+            $('#txtReporttodate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("covid-19") >= 0) {
+            $('.Month,.Year,.Noofdays,.Group,.Division,.Department,.Section').remove();
+            $('.Empid,.FromDate').hide();
+            $today = new Date();
+            $y = new Date($today);
+            $y.setDate($today.getDate() - 1);
+            $('#txtReportfromdate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+            $('#txtReporttodate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+            $('#sltReportlabourcategory').change(function () {
+                if ($('#sltReportlabourcategory').val() == 2) {
+                    $('.Empid,.FromDate').show();
+                }
+                else
+                {
+                    $('.Empid,.FromDate').hide();
+                    $('#txtReportEmpid').val('');
+                    $('#txtReportfromdate').val($('#txtReporttodate').val());
+                }
+
+            });
+        }
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("idl survey missed") >= 0) {
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.Group,.Division,.Department,.Section,.Category').remove();
+            $today = new Date();
+            $y = new Date($today);
+            $y.setDate($today.getDate() - 1);
+            $('#txtReporttodate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+        }
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("dl bus survey missed") >= 0) {
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.Group,.Division,.Department,.Section,.Category').remove();
+            $today = new Date();
+            $y = new Date($today);
+            $y.setDate($today.getDate() - 1);
+            $('#txtReporttodate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+        }
+        //ContainmentZone
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("containment") >= 0) {
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.Group,.Division,.Department,.Section').remove();
+            $today = new Date();
+            $y = new Date($today);
+            $y.setDate($today.getDate() - 1);
+            $('#txtReporttodate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+        }
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("timesheet") >= 0) {
+            $('.Month,.Year,.Noofdays').remove();
+            $('.Category label').text('Report Type');
+            $('#sltReportlabourcategory').html('');
+            $('#sltReportlabourcategory').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(1).html('Timesheet Summary'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(2).html('Timesheet Details'));
+            $today = new Date();
+            $y = new Date($today);
+            $y.setDate($today.getDate() - 1);
+            $('#txtReportfromdate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+            $('#txtReporttodate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+        }
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("temperature") >= 0) {
+            $('.Month,.Year,.Noofdays,.Group,.Division,.Department,.Section').remove();
+            $('.Category label').text('Temperature Range');
+            $('#sltReportlabourcategory').html('');
+            $('#sltReportlabourcategory').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(95).html('Greater than equal 95'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(98).html('Greater than equal 98'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(100).html('Greater than equal 100'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(102).html('Greater than equal 102'));
+            $today = new Date();
+            $y = new Date($today);
+            $y.setDate($today.getDate() - 1);
+            $('#txtReportfromdate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+            $('#txtReporttodate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("violation") >= 0) {
+            $('.Month,.Year,.Noofdays,.Group,.Division,.Department,.Section,.Category').remove();
+            $today = new Date();
+            $y = new Date($today);
+            $y.setDate($today.getDate() - 1);
+            $('#txtReportfromdate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+            $('#txtReporttodate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("covid survey report") >= 0) {
+            $('.Month,.Year,.Noofdays,.FromDate').remove();
+            $today = new Date();
+            $y = new Date($today);
+            $y.setDate($today.getDate() - 1);            
+            $('#txtReporttodate').val($y.getDate() + '-' + $custom.monthShortNames[$y.getMonth()] + '-' + $y.getFullYear());
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("super camera punch data") >= 0) {
+            $('.Month,.Year,.Empid,.FromDate,.Noofdays,.Group,.Division,.Department,.Section,.OMISUI').remove();
+            $('.Category label').text('Report Type');
+            $('#sltReportlabourcategory').html('');
+            $('#sltReportlabourcategory').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(1).html('Missed Data'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(2).html('Captured Data'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(3).html('All Cam Punch'));
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("door access") >= 0) {
+            $('.Month,.Year,.Noofdays,.Group,.Division,.Department,.Section,.OMISUI').remove();
+            $('.Category label').text('Type');
+            $('#sltReportlabourcategory').html('');
+            $('#sltReportlabourcategory').append($("<option></option>").val(0).html('--Select--'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(1).html('Employee wise'));
+            $('#sltReportlabourcategory').append($("<option></option>").val(2).html('Reader wise'));
+
+            $('#sltReportlabourcategory').change(function () {
+                if ($('#sltReportlabourcategory').val() == 1) {
+                    $('.Empid label').text('Employee Id');
+                    $('#txtReportEmpid').attr('placeholder', 'Enter the Employee ID');
+                } else if ($('#sltReportlabourcategory').val() == 2) {
+                    $('.Empid label').text('Reader Id');
+                    $('#txtReportEmpid').attr('placeholder', 'Enter the Reader ID');
+                } else {
+                    $('.Empid label').text('Employee Id');
+                    $('#txtReportEmpid').attr('placeholder', 'Enter the Employee ID');
+                }
+
+            });
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("download rl paydays") >= 0) {
+            $('.Empid,.Month,.Year,.Noofdays,.Group,.Division,.Department,.Section,.Category,.FromDate').remove();
+            $('.ToDate label').text('Lock Date');
+
+        }
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("employee address details") >= 0) {
+            $('.Month,.Year,.Noofdays,.FromDate,.ToDate').remove();
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("employee resignation details") >= 0) {
+            $('.Month,.Year,.Noofdays').remove();
+        }
+
+    }, 50);
+
+    $("#txtReportfromdate,#txtReporttodate").change(function () {
+        var FDate = new Date($('#txtReportfromdate').val());
+        var TDate = new Date($('#txtReporttodate').val());
+        var diff = new Date(TDate - FDate);
+        var days = diff / 1000 / 60 / 60 / 24;
+        var ValidDays = 32;
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("rawpunch") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("shift present") >= 0) {
+            ValidDays = 11;
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("current year el") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("last") >= 0) {
+            ValidDays = 366;
+        }
+
+        if (days > ValidDays) {
+            $app.showAlert('From date & To Date - Difference Should not exceed more than ' + (ValidDays - 1) + ' days', 4);
+            $('#txtReporttodate').val($('#txtReportfromdate').val());
+        }
+
+
+
+    });
+
+    $('#btnReport1').click(function () {
+        
+        $(".overlay").show();
+        var Panel = "Report";
+        var btn = $app.fileName;
+        var Site = ($(btn + ' .sltSite').val() == null ? "0" : $(btn + ' .sltSite').val());
+        var Group = ($(btn + ' .sltGroup').val() == null ? "0" : $(btn + ' .sltGroup').val());
+        var Division = ($(btn + ' .sltDivision').val() == null ? "0" : $(btn + ' .sltDivision').val());
+        var Dept = ($(btn + ' .sltDepartment').val() == null ? "0" : $(btn + ' .sltDepartment').val());
+        var Section = ($(btn + ' .sltSection').val() == null ? "0" : $(btn + ' .sltSection').val());
+
+        var empid = typeof $('#txt' + Panel + 'Empid').val() == "undefined" ? "" : $('#txt' + Panel + 'Empid').val();
+        var month = typeof $('#slt' + Panel + 'Month').val() == "undefined" ? "0" : $('#slt' + Panel + 'Month').val();
+        var Year = typeof $('#slt' + Panel + 'Year').val() == "undefined" ? "0" : $('#slt' + Panel + 'Year').val();
+        var labourcategory = typeof $('#slt' + Panel + 'labourcategory').val() == "undefined" ? "0" : $('#slt' + Panel + 'labourcategory').val();
+        var fromdate = typeof $('#txt' + Panel + 'fromdate').val() == "undefined" ? "" : $('#txt' + Panel + 'fromdate').val();
+        var todate = typeof $('#txt' + Panel + 'todate').val() == "undefined" ? "" : $('#txt' + Panel + 'todate').val();
+        var noofdays = typeof $('#txt' + Panel + 'NoofDays').val() == "undefined" ? "0" : $('#txt' + Panel + 'NoofDays').val();
+
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("continous") >= 0 && noofdays == "") {
+            $app.showAlert('Please Enter the No of Days', 4);
+            $(".overlay").hide();
+            return false;
+        }
+
+        if ($('#lblReportTitle').text().toLowerCase().indexOf("covid-19") >= 0) {
+            
+            if ($('#sltReportlabourcategory').val() == 2 && $.trim($('#txtReportEmpid').val())=='' && $('#txtReportfromdate').val()!=$('#txtReporttodate').val()) {                
+                $app.showAlert('Unable to process!! For generating report for all, From and To Date should be same.', 4);
+                $(".overlay").hide();
+                return false;
+            }            
+        }
+
+
+
+        if (fromdate != "" && todate != "") {
+            var FDate = new Date($('#txtReportfromdate').val());
+            var TDate = new Date($('#txtReporttodate').val());
+            var diff = new Date(TDate - FDate);
+            var days = diff / 1000 / 60 / 60 / 24;
+            var ValidDays = 32;
+            if ($('#lblReportTitle').text().toLowerCase().indexOf("current year el") >= 0 || $('#lblReportTitle').text().toLowerCase().indexOf("last") >= 0) {
+                ValidDays = 366;
+            }
+            if (days > ValidDays) {
+                $app.showAlert('From date & To Date - Difference Should not exist more than 31 days', 4);
+                $(".overlay").hide();
+                return false;
+            }
+        }
+        $.ajax({
+            type: "GET",
+            url: window.location.origin + "/Attendance/GetR" + Panel.replace("-", "_"),
+            data: ({ empid: empid, month: month, year: Year, LabourCatId: labourcategory, Fromdate: fromdate, Todate: todate, Report: $app.MenuId, Site: Site, Group: Group, Division: Division, Dept: Dept, Section: Section, NoofDays: noofdays }),
+            success: function (data) {
+                
+                window.location = window.location.origin + "/Attendance/GetR" + Panel.replace("-", "_")
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                $(".overlay").hide();
+            }
+
+        });
+
+    });
+</script>
+
+@Scripts.Render("~/admin-lte/js/custom.js")

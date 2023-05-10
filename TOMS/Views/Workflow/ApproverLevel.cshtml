@@ -1,0 +1,66 @@
+﻿<div class="row inhod">
+
+    <div class="form-group col-sm-12 col-md-2 left_right_2padding ApporvelLevel" id="divInchargeID">
+        <label><span class="step"></span> Incharge ID <label style="color:red">*</label></label>
+        <select id="InchargeID_Appsel" name="InchargeID_Appsel" class="form-control Reqrd InchargeID"></select>
+    </div>
+    <div class="form-group col-sm-12 col-md-2 left_right_2padding ApporvelLevel" id="divHeadofdepID">
+        <label><span class="step"></span> Head of Dep <label style="color:red">*</label></label>
+        <select id="HeadofdepID_Appsel" name="HeadofdepID_Appsel" class="form-control Reqrd HeadofdepID"></select>
+    </div>
+
+</div>
+<div class="Con_ApporvelLevel">
+
+</div>
+<script>
+    $masterGrid.ApprovalNo = 0;
+
+    $('#btnInboxBack').click(function () {
+        $('.SideBarDisp').addClass('content-wrapper');
+        $('.content-wrapper').removeClass('SideBarDisp');
+        $('.main-sidebar').show();
+        $('#WorkFlow').click();
+        $('#Inbox').click();
+
+        setTimeout(function () {
+            
+
+            $("#ddlInboxApplication").val($app.WFAppId);
+            $("#txtInboxfromdate").val($app.Fromdt);
+            $("#txtInboxtodate").val($app.Todt);
+
+            $("#ddlBInboxApplication").val($app.WFAppId);
+            $("#txtBInboxfromdate").val($app.Fromdt);
+            $("#txtBInboxtodate").val($app.Todt);
+
+            $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+            $('.btnGobtn_WF').click();
+            $('.WFSingle').click();
+        }, 400);
+    });
+
+    $('#btnBack').click(function () {
+        $('.SideBarDisp').addClass('content-wrapper');
+        $('.content-wrapper').removeClass('SideBarDisp');
+        $('.main-sidebar').show();
+        $('#WorkFlow').click();
+        $('#Outbox').click();
+
+        setTimeout(function () {
+            
+
+            $("#ddloutboxApplication").val($app.WFAppId);
+            $("#txtoutboxfromdate").val($app.Fromdt);
+            $("#txtoutboxtodate").val($app.Todt);
+            $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $("#ddloutboxApplication option:selected").text().replace('<p>', '').replace('</p>', '') + '</h4>');
+            $('.btnGobtn_WF').click();
+            $('.WFSingle').click();
+        }, 400);
+
+    });
+</script>
+@*<script type="text/javascript">
+    $APPmasterGrid.loadApporvelLevel();
+    $APPmasterGrid.CheckApporvelIncharge();
+</script>*@

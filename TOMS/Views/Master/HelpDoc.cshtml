@@ -1,0 +1,76 @@
+﻿
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_Helpdoc">
+                                    Help document
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_Helpdoc" class="panel-collapse collapse ">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+                                <div id="tblHelpdoc" class="box-body table-responsive left25padding">
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+<div id="flot-placeholder"></div>
+
+@*<script type="text/javascript" src="http://www.pureexample.com/js/flot/jquery.flot.min.js"></script>*@
+
+<script src="~/admin-lte/plugins/flot/jquery.flot.min.js"></script>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+    $(function () {
+        var UserID = $app.Luser;
+        $FormMasterGrid.GetHelpDoc(UserID);
+    });
+</script>
+<script type="text/javascript">
+    var data = [[1, 130], [2, 40], [3, 80], [4, 160], [5, 159], [6, 370], [7, 330], [8, 350], [9, 370], [10, 400], [11, 330], [12, 350]];
+
+    var dataset = [{ label: "line1", data: data }];
+
+    var options = {
+        series: {
+            lines: { show: true },
+            points: {
+                radius: 3,
+                show: true
+            }
+        }
+    };
+
+    $(document).ready(function () {
+        $.plot($("#flot-placeholder"), dataset, options);
+    });
+</script>
+
+

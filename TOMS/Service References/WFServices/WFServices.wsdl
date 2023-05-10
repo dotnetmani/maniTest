@@ -1,0 +1,969 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetApplicationGroup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetApplicationGroupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetApplicationGroupResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSiteGroup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSiteGroupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSiteGroupResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonApplicationList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonApplicationListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonApplicationListResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveApplicationMaster">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objApplication" type="tns:Application" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Application">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="App_Name" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DayCount" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Site" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Limitation" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="Holiday" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ApprovalLevelCount" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strModifiedby" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Level" type="tns:ArrayOfApproval" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfApproval">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Approval" nillable="true" type="tns:Approval" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Approval">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DayCount" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveApplicationMasterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveApplicationMasterResult" type="tns:ResultData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResultData">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Status" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdOut" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetApplicationList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetApplicationListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetApplicationListResult" type="tns:ArrayOfApplication" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfApplication">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Application" nillable="true" type="tns:Application" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetJsonLevelList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonLevelListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonLevelListResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateProcess">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateProcessResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CreateProcessResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddRequestForm">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddRequestFormResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddRequestFormResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveErrorLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ex" type="tns:LogError" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LogError">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TargetSite" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveErrorLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SaveErrorLogResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonGeneralData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonGeneralDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonGeneralDataResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGeneralDataList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGeneralDataListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGeneralDataListResult" type="tns:ArrayOfGeneralData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfGeneralData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GeneralData" nillable="true" type="tns:GeneralData" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GeneralData">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strGtype" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="strGName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="strGValue" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveGeneralData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objGeneralData" type="tns:GeneralData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveGeneralDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveGeneralDataResult" type="tns:ResultData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteGeneralData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objGeneralData" type="tns:GeneralData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteGeneralDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteGeneralDataResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonShiftChange">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonShiftChangeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonShiftChangeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShiftChangeList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShiftChangeListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetShiftChangeListResult" type="tns:ArrayOfShiftChange" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfShiftChange">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShiftChange" nillable="true" type="tns:ShiftChange" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ShiftChange">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Reason" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FromDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ToDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="FromShift" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ToShift" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveShiftChange">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objShiftChange" type="tns:ShiftChange" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveShiftChangeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveShiftChangeResult" type="tns:ResultData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteShiftChange">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objShiftChange" type="tns:ShiftChange" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteShiftChangeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteShiftChangeResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonImport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dt">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="SP_Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strModifiedby" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonImportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonImportResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDTImport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dt">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="SP_Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strModifiedby" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDTImportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDTImportResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetApproverdetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetApproverdetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetApproverdetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetApplicationGroupSoapIn">
+    <wsdl:part name="parameters" element="tns:GetApplicationGroup" />
+  </wsdl:message>
+  <wsdl:message name="GetApplicationGroupSoapOut">
+    <wsdl:part name="parameters" element="tns:GetApplicationGroupResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSiteGroupSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSiteGroup" />
+  </wsdl:message>
+  <wsdl:message name="GetSiteGroupSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSiteGroupResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonApplicationListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonApplicationList" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonApplicationListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonApplicationListResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveApplicationMasterSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveApplicationMaster" />
+  </wsdl:message>
+  <wsdl:message name="SaveApplicationMasterSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveApplicationMasterResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetApplicationListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetApplicationList" />
+  </wsdl:message>
+  <wsdl:message name="GetApplicationListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetApplicationListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonLevelListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonLevelList" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonLevelListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonLevelListResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateProcessSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateProcess" />
+  </wsdl:message>
+  <wsdl:message name="CreateProcessSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateProcessResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddRequestFormSoapIn">
+    <wsdl:part name="parameters" element="tns:AddRequestForm" />
+  </wsdl:message>
+  <wsdl:message name="AddRequestFormSoapOut">
+    <wsdl:part name="parameters" element="tns:AddRequestFormResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveErrorLogSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveErrorLog" />
+  </wsdl:message>
+  <wsdl:message name="SaveErrorLogSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveErrorLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonGeneralDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonGeneralData" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonGeneralDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonGeneralDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGeneralDataListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGeneralDataList" />
+  </wsdl:message>
+  <wsdl:message name="GetGeneralDataListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGeneralDataListResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveGeneralDataSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveGeneralData" />
+  </wsdl:message>
+  <wsdl:message name="SaveGeneralDataSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveGeneralDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteGeneralDataSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteGeneralData" />
+  </wsdl:message>
+  <wsdl:message name="DeleteGeneralDataSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteGeneralDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonShiftChangeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonShiftChange" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonShiftChangeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonShiftChangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetShiftChangeListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetShiftChangeList" />
+  </wsdl:message>
+  <wsdl:message name="GetShiftChangeListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetShiftChangeListResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveShiftChangeSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveShiftChange" />
+  </wsdl:message>
+  <wsdl:message name="SaveShiftChangeSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveShiftChangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteShiftChangeSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteShiftChange" />
+  </wsdl:message>
+  <wsdl:message name="DeleteShiftChangeSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteShiftChangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonImportSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonImport" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonImportSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonImportResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDTImportSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDTImport" />
+  </wsdl:message>
+  <wsdl:message name="GetDTImportSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDTImportResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetApproverdetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetApproverdetails" />
+  </wsdl:message>
+  <wsdl:message name="GetApproverdetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetApproverdetailsResponse" />
+  </wsdl:message>
+  <wsdl:portType name="WFServicesSoap">
+    <wsdl:operation name="GetApplicationGroup">
+      <wsdl:input message="tns:GetApplicationGroupSoapIn" />
+      <wsdl:output message="tns:GetApplicationGroupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSiteGroup">
+      <wsdl:input message="tns:GetSiteGroupSoapIn" />
+      <wsdl:output message="tns:GetSiteGroupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonApplicationList">
+      <wsdl:input message="tns:GetJsonApplicationListSoapIn" />
+      <wsdl:output message="tns:GetJsonApplicationListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveApplicationMaster">
+      <wsdl:input message="tns:SaveApplicationMasterSoapIn" />
+      <wsdl:output message="tns:SaveApplicationMasterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationList">
+      <wsdl:input message="tns:GetApplicationListSoapIn" />
+      <wsdl:output message="tns:GetApplicationListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonLevelList">
+      <wsdl:input message="tns:GetJsonLevelListSoapIn" />
+      <wsdl:output message="tns:GetJsonLevelListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateProcess">
+      <wsdl:input message="tns:CreateProcessSoapIn" />
+      <wsdl:output message="tns:CreateProcessSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddRequestForm">
+      <wsdl:input message="tns:AddRequestFormSoapIn" />
+      <wsdl:output message="tns:AddRequestFormSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveErrorLog">
+      <wsdl:input message="tns:SaveErrorLogSoapIn" />
+      <wsdl:output message="tns:SaveErrorLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonGeneralData">
+      <wsdl:input message="tns:GetJsonGeneralDataSoapIn" />
+      <wsdl:output message="tns:GetJsonGeneralDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGeneralDataList">
+      <wsdl:input message="tns:GetGeneralDataListSoapIn" />
+      <wsdl:output message="tns:GetGeneralDataListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveGeneralData">
+      <wsdl:input message="tns:SaveGeneralDataSoapIn" />
+      <wsdl:output message="tns:SaveGeneralDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteGeneralData">
+      <wsdl:input message="tns:DeleteGeneralDataSoapIn" />
+      <wsdl:output message="tns:DeleteGeneralDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonShiftChange">
+      <wsdl:input message="tns:GetJsonShiftChangeSoapIn" />
+      <wsdl:output message="tns:GetJsonShiftChangeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShiftChangeList">
+      <wsdl:input message="tns:GetShiftChangeListSoapIn" />
+      <wsdl:output message="tns:GetShiftChangeListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveShiftChange">
+      <wsdl:input message="tns:SaveShiftChangeSoapIn" />
+      <wsdl:output message="tns:SaveShiftChangeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteShiftChange">
+      <wsdl:input message="tns:DeleteShiftChangeSoapIn" />
+      <wsdl:output message="tns:DeleteShiftChangeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonImport">
+      <wsdl:input message="tns:GetJsonImportSoapIn" />
+      <wsdl:output message="tns:GetJsonImportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDTImport">
+      <wsdl:input message="tns:GetDTImportSoapIn" />
+      <wsdl:output message="tns:GetDTImportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApproverdetails">
+      <wsdl:input message="tns:GetApproverdetailsSoapIn" />
+      <wsdl:output message="tns:GetApproverdetailsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WFServicesSoap" type="tns:WFServicesSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetApplicationGroup">
+      <soap:operation soapAction="http://tempuri.org/GetApplicationGroup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSiteGroup">
+      <soap:operation soapAction="http://tempuri.org/GetSiteGroup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonApplicationList">
+      <soap:operation soapAction="http://tempuri.org/GetJsonApplicationList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveApplicationMaster">
+      <soap:operation soapAction="http://tempuri.org/SaveApplicationMaster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationList">
+      <soap:operation soapAction="http://tempuri.org/GetApplicationList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonLevelList">
+      <soap:operation soapAction="http://tempuri.org/GetJsonLevelList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateProcess">
+      <soap:operation soapAction="http://tempuri.org/CreateProcess" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddRequestForm">
+      <soap:operation soapAction="http://tempuri.org/AddRequestForm" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveErrorLog">
+      <soap:operation soapAction="http://tempuri.org/SaveErrorLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonGeneralData">
+      <soap:operation soapAction="http://tempuri.org/GetJsonGeneralData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGeneralDataList">
+      <soap:operation soapAction="http://tempuri.org/GetGeneralDataList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveGeneralData">
+      <soap:operation soapAction="http://tempuri.org/SaveGeneralData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteGeneralData">
+      <soap:operation soapAction="http://tempuri.org/DeleteGeneralData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonShiftChange">
+      <soap:operation soapAction="http://tempuri.org/GetJsonShiftChange" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShiftChangeList">
+      <soap:operation soapAction="http://tempuri.org/GetShiftChangeList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveShiftChange">
+      <soap:operation soapAction="http://tempuri.org/SaveShiftChange" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteShiftChange">
+      <soap:operation soapAction="http://tempuri.org/DeleteShiftChange" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonImport">
+      <soap:operation soapAction="http://tempuri.org/GetJsonImport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDTImport">
+      <soap:operation soapAction="http://tempuri.org/GetDTImport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApproverdetails">
+      <soap:operation soapAction="http://tempuri.org/GetApproverdetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WFServicesSoap12" type="tns:WFServicesSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetApplicationGroup">
+      <soap12:operation soapAction="http://tempuri.org/GetApplicationGroup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSiteGroup">
+      <soap12:operation soapAction="http://tempuri.org/GetSiteGroup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonApplicationList">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonApplicationList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveApplicationMaster">
+      <soap12:operation soapAction="http://tempuri.org/SaveApplicationMaster" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationList">
+      <soap12:operation soapAction="http://tempuri.org/GetApplicationList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonLevelList">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonLevelList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateProcess">
+      <soap12:operation soapAction="http://tempuri.org/CreateProcess" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddRequestForm">
+      <soap12:operation soapAction="http://tempuri.org/AddRequestForm" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveErrorLog">
+      <soap12:operation soapAction="http://tempuri.org/SaveErrorLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonGeneralData">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonGeneralData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGeneralDataList">
+      <soap12:operation soapAction="http://tempuri.org/GetGeneralDataList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveGeneralData">
+      <soap12:operation soapAction="http://tempuri.org/SaveGeneralData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteGeneralData">
+      <soap12:operation soapAction="http://tempuri.org/DeleteGeneralData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonShiftChange">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonShiftChange" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShiftChangeList">
+      <soap12:operation soapAction="http://tempuri.org/GetShiftChangeList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveShiftChange">
+      <soap12:operation soapAction="http://tempuri.org/SaveShiftChange" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteShiftChange">
+      <soap12:operation soapAction="http://tempuri.org/DeleteShiftChange" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonImport">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonImport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDTImport">
+      <soap12:operation soapAction="http://tempuri.org/GetDTImport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApproverdetails">
+      <soap12:operation soapAction="http://tempuri.org/GetApproverdetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WFServices">
+    <wsdl:port name="WFServicesSoap" binding="tns:WFServicesSoap">
+      <soap:address location="http://10.208.38.37:8023/WFServices.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WFServicesSoap12" binding="tns:WFServicesSoap12">
+      <soap12:address location="http://10.208.38.37:8023/WFServices.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

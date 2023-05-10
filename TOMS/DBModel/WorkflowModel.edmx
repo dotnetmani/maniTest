@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="WorkflowModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="APPLICATION_MASTER">
+          <Key>
+            <PropertyRef Name="APP_CODE" />
+          </Key>
+          <Property Name="APP_CODE" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="APP_NAME" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="SQL_QUERY" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="BULK_QUERY" Type="nvarchar(max)" />
+          <Property Name="HISTORY_QUERY" Type="nvarchar(max)" />
+          <Property Name="DB_CONNECTION" Type="nvarchar(max)" />
+          <Property Name="TS" Type="datetime" />
+          <Property Name="APPROVAL_API" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="WORKFLOW_APPLICATION_MAP">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PID" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="APP_CODE" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="RESPONSE_FLAG" Type="int" />
+          <Property Name="APPROVER_COMMENTS" Type="nvarchar(max)" />
+          <Property Name="TS" Type="datetime" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__WORKFLOW___APP_C__145C0A3F">
+          <End Role="APPLICATION_MASTER" Type="Self.APPLICATION_MASTER" Multiplicity="1" />
+          <End Role="WORKFLOW_APPLICATION_MAP" Type="Self.WORKFLOW_APPLICATION_MAP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APPLICATION_MASTER">
+              <PropertyRef Name="APP_CODE" />
+            </Principal>
+            <Dependent Role="WORKFLOW_APPLICATION_MAP">
+              <PropertyRef Name="APP_CODE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="WorkflowModelStoreContainer">
+          <EntitySet Name="APPLICATION_MASTER" EntityType="Self.APPLICATION_MASTER" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WORKFLOW_APPLICATION_MAP" EntityType="Self.WORKFLOW_APPLICATION_MAP" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__WORKFLOW___APP_C__145C0A3F" Association="Self.FK__WORKFLOW___APP_C__145C0A3F">
+            <End Role="APPLICATION_MASTER" EntitySet="APPLICATION_MASTER" />
+            <End Role="WORKFLOW_APPLICATION_MAP" EntitySet="WORKFLOW_APPLICATION_MAP" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="WorkflowModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="APPLICATION_MASTER">
+          <Key>
+            <PropertyRef Name="APP_CODE" />
+          </Key>
+          <Property Name="APP_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="APP_NAME" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SQL_QUERY" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BULK_QUERY" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HISTORY_QUERY" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DB_CONNECTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TS" Type="DateTime" Precision="3" />
+          <Property Name="APPROVAL_API" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="WORKFLOW_APPLICATION_MAP" Relationship="Self.FK__WORKFLOW___APP_C__145C0A3F" FromRole="APPLICATION_MASTER" ToRole="WORKFLOW_APPLICATION_MAP" />
+        </EntityType>
+        <EntityType Name="WORKFLOW_APPLICATION_MAP">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="APP_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RESPONSE_FLAG" Type="Int32" />
+          <Property Name="APPROVER_COMMENTS" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TS" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="APPLICATION_MASTER" Relationship="Self.FK__WORKFLOW___APP_C__145C0A3F" FromRole="WORKFLOW_APPLICATION_MAP" ToRole="APPLICATION_MASTER" />
+        </EntityType>
+        <Association Name="FK__WORKFLOW___APP_C__145C0A3F">
+          <End Role="APPLICATION_MASTER" Type="Self.APPLICATION_MASTER" Multiplicity="1" />
+          <End Role="WORKFLOW_APPLICATION_MAP" Type="Self.WORKFLOW_APPLICATION_MAP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APPLICATION_MASTER">
+              <PropertyRef Name="APP_CODE" />
+            </Principal>
+            <Dependent Role="WORKFLOW_APPLICATION_MAP">
+              <PropertyRef Name="APP_CODE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="WorkflowEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="APPLICATION_MASTER" EntityType="Self.APPLICATION_MASTER" />
+          <EntitySet Name="WORKFLOW_APPLICATION_MAP" EntityType="Self.WORKFLOW_APPLICATION_MAP" />
+          <AssociationSet Name="FK__WORKFLOW___APP_C__145C0A3F" Association="Self.FK__WORKFLOW___APP_C__145C0A3F">
+            <End Role="APPLICATION_MASTER" EntitySet="APPLICATION_MASTER" />
+            <End Role="WORKFLOW_APPLICATION_MAP" EntitySet="WORKFLOW_APPLICATION_MAP" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="WorkflowModelStoreContainer" CdmEntityContainer="WorkflowEntities">
+          <EntitySetMapping Name="APPLICATION_MASTER">
+            <EntityTypeMapping TypeName="WorkflowModel.APPLICATION_MASTER">
+              <MappingFragment StoreEntitySet="APPLICATION_MASTER">
+                <ScalarProperty Name="APP_CODE" ColumnName="APP_CODE" />
+                <ScalarProperty Name="APP_NAME" ColumnName="APP_NAME" />
+                <ScalarProperty Name="SQL_QUERY" ColumnName="SQL_QUERY" />
+                <ScalarProperty Name="BULK_QUERY" ColumnName="BULK_QUERY" />
+                <ScalarProperty Name="HISTORY_QUERY" ColumnName="HISTORY_QUERY" />
+                <ScalarProperty Name="DB_CONNECTION" ColumnName="DB_CONNECTION" />
+                <ScalarProperty Name="TS" ColumnName="TS" />
+                <ScalarProperty Name="APPROVAL_API" ColumnName="APPROVAL_API" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WORKFLOW_APPLICATION_MAP">
+            <EntityTypeMapping TypeName="WorkflowModel.WORKFLOW_APPLICATION_MAP">
+              <MappingFragment StoreEntitySet="WORKFLOW_APPLICATION_MAP">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="PID" ColumnName="PID" />
+                <ScalarProperty Name="APP_CODE" ColumnName="APP_CODE" />
+                <ScalarProperty Name="RESPONSE_FLAG" ColumnName="RESPONSE_FLAG" />
+                <ScalarProperty Name="APPROVER_COMMENTS" ColumnName="APPROVER_COMMENTS" />
+                <ScalarProperty Name="TS" ColumnName="TS" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

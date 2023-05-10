@@ -1,0 +1,64 @@
+﻿<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color active">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#P_CurrencyMasterUpload_EPRS">
+                                    Currency Master Upload
+                                </a>
+
+                            </h4>
+                        </div>
+                        <div id="P_CurrencyMasterUpload_EPRS" class="panel-collapse collapse">
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="box-header">
+                                    @*<label for="exampleInputFile">Choose File</label>*@
+                                    @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                                </div>
+                            </div>
+
+
+
+
+
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+
+
+    $(function () {
+        var dt = new Date();
+        var month = (dt.getMonth() + 1) < 10 ? '0' + (dt.getMonth() + 1) : (dt.getMonth() + 1);
+        var day = (dt.getDate() < 10) ? '0' + dt.getDate() : dt.getDate();
+        //$('#txtReqDate').val(month + '/' + day + '/' + dt.getFullYear());
+        //$('#txtPRSRDate').val(month + '/' + day + '/' + dt.getFullYear());
+
+
+
+    });
+
+
+</script>

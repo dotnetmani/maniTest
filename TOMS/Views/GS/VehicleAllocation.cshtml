@@ -1,0 +1,717 @@
+﻿@*<script src="~/Js/excelimport.js"></script>*@
+@*<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>*@
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_eVehicleRequestTemplate_WF">
+                                    Allocation Information
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_eVehicleRequestTemplate_WF" class="panel-collapse collapse ">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+                                <div id="tblAllocation" class="box-body table-responsive left25padding" style="padding: 10px;">
+
+
+                                </div>
+
+                                <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Vendor Name<label style="color: white">*</label></label>
+                                            <select id="ddlVendor" class="form-control S2Opt Reqrd"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Cab Type<label style="color: white">*</label></label>
+                                            <select id="ddlCabType" class="form-control S2Opt Reqrd"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Booking Category<label style="color:red">*</label></label>
+                                            <select id="ddlBookingCategory" class="form-control S2Opt Reqrd"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Vehicle No<label style="color:red">*</label></label>
+                                            <input id="txtVehicleNo" class="form-control Reqrd" type="text" placeholder="Vehicle No">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row inputrow">
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Driver Name<label style="color:red">*</label></label>
+                                            <input id="txtDrivername" class="form-control Reqrd" type="text" placeholder="Driver Name">
+                                        </div>
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Driver No<label style="color:red">*</label></label>
+                                            <input id="txtDriverNo" onblur="checkLength(this)" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="10" class="form-control Reqrd" type="text" placeholder="Driver Mobile No">
+                                        </div>
+
+                                        <div class="form-group col-md-6 col-md-offset-6">
+                                            <label>Remarks<label style="color:red">*</label></label>
+                                            <input id="txtRemarks" class="form-control Reqrd" type="text" placeholder="Remarks">
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="row">
+
+
+                                </div>
+
+                                <div class="row">
+
+
+                                </div>
+
+                                <div id="RequestPage">
+
+
+                                    <br />
+                                    <div class="box-header">
+
+                                        <div class="row inputrow">
+
+                                            <div class="col-md-6 ">
+
+                                            </div>
+
+                                            <div class="form-group col-md-6 col-md-offset-3">
+                                                <button id="btnPurchaseSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Send</button>
+                                                <button class="btn btn-primary" id="btnClear" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Clear</button>
+                                                <button id="btnRejSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa"></i>&nbsp;Reject</button>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+    <input type="hidden" id="htnAppID" value="eVehicle" />
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script src="~/admin-lte/js/xls.core.min.js"></script>
+<script src="~/admin-lte/js/xlsx.core.min.js"></script>
+<script type="text/javascript">
+
+    function checkLength(el) {
+        if (el.value.length != 10) {
+            //alert("length must be exactly 10 characters")
+            $app.showAlert('Contact No Length must be exactly 10 characters', 4);
+
+        }
+    }
+
+    function VehicleAlloc() {
+        
+        var value = $app.Luser;
+
+        $.ajax({
+            url: window.location.origin + '/Application/GetVehicleAllocation',
+            data: { "Empid": value },
+            dataType: "json",
+            contentType: "application/json",
+            type: "GET",
+            async: false,
+            success: function (jsonResult) {
+
+                var Panel = "tblAllocation";
+
+                
+                switch (jsonResult.success) {
+                    case true:
+                        var gridObject = [];
+
+                        
+                        var results = JSON.parse(jsonResult.result);
+
+                        if (results.length > 0) {
+                            var columnsIn = results[0];
+                            for (var key in columnsIn) {
+                                gridObject.push({
+                                    'GridColHeader': key == 'PPID' ? 'Select All' : key,
+                                    'GridcssClass': key == 'Action' ? 'actionColumn' : key == 'ID' ? 'nodisp' : key == 'PID' ? 'selectColumns' : key == 'PPID' ? Panel == 'tblAllocation' ? 'selectCheck'  : 'nodisp' : ''  
+                                });
+                            }
+                            $masterGrid.gridObject = gridObject;
+                            //$masterGrid.gridData = JSON.parse(jsonResult.result);
+                            $masterGrid.gridData = results;
+                            var modelContent = $masterGrid.createTable($masterGrid.gridObject, Panel);
+                            $('#' + Panel).html('');
+                            $('#' + Panel).html(modelContent);
+                            $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                            $('#' + Panel).show();
+                        } else {
+                            //$('#Con_BInbox').hide();
+                            $('#' + Panel).html('');
+                            $('#' + Panel).html('<i>No Records</i>');
+                        }
+                        break;
+                    case false:
+                        if (Panel == 'BInbox') {
+                            $('#Con_BInbox').hide();
+                        }
+                        // $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+
+
+                //var gridObject = [];
+
+                
+
+                //var results = JSON.parse(jsonResult.result);
+                //var tblName = "tblAllocation";
+                //if (results.length > 0) {
+                //    var columnsIn = results[0];
+                //    for (var key in columnsIn) {
+                //        gridObject.push({
+
+                //            'GridColHeader': key == 'PPID' ? 'Select All' : key,
+                //            'GridcssClass': key == 'Action' ? 'btnPODownload' : key == 'AppCode' ? 'nodisp' : ''
+                //        });
+                //    }
+                //    $masterGrid.gridObject = gridObject;
+                //    $masterGrid.gridData = results;
+                //    var modelContent = $masterGrid.createTable($masterGrid.gridObject, tblName);
+                //    $('#' + tblName).html('');
+                //    $('#' + tblName).html(modelContent);
+                //    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                //    //$APPMasterGrid.LoadAPPmasterGrid($masterGrid.gridObject);
+                //    $('#' + tblName).show();
+                //} else {
+                //    $('#' + tblName).html('');
+                //    $('#' + tblName).html('<i>No Records</i>');
+                //}
+
+            },
+            complete: function () {
+                $('.CheckAll').click(function () { $('.Check').prop("checked", $('.CheckAll').prop('checked')); });
+                $(".overlay").hide();
+                // $('#Progress').modal('toggle');  //Hide Progress
+
+            },
+            error: function (xhr, errorType, exception) {
+                var responseText;
+                $("#dialog").html("");
+                try {
+                    responseText = jQuery.parseJSON(xhr.responseText);
+                    $("#dialog").append("<div><b>" + errorType + " " + exception + "</b></div>");
+                    $("#dialog").append("<div><u>Exception</u>:<br /><br />" + responseText.ExceptionType + "</div>");
+                    $("#dialog").append("<div><u>StackTrace</u>:<br /><br />" + responseText.StackTrace + "</div>");
+                    $("#dialog").append("<div><u>Message</u>:<br /><br />" + responseText.Message + "</div>");
+                } catch (e) {
+                    responseText = xhr.responseText;
+                    $("#dialog").html(responseText);
+                }
+                $("#dialog").dialog({
+                    title: "jQuery Exception Details",
+                    width: 700,
+                    buttons: {
+                        Close: function () {
+                            $(this).dialog('close');
+                        }
+                    }
+                });
+            }
+
+        });
+    }
+    $(function () {
+        VehicleAlloc();
+
+        var Typevalue = '@Request.RequestContext.HttpContext.Session["ListType"]';
+        if (Typevalue == "FINISHED") {
+            $('#home').remove();
+            $('#btnBack').remove();
+            $('#btnInboxBack').remove();
+        } else if (Typevalue == "TODO") {
+            $('#home').remove();
+            $('#btnBack').remove();
+            $('#btnInboxBack').remove();
+        }
+
+        $common.loadPRDropdown({ id: 'ddlCabType', Field: 'GetVehicleType', DispKey: 'cabtype', DispCol: 'cabtype' });
+        $common.loadPRDropdown({ id: 'ddlVendor', Field: 'GetVehicleVendor', DispKey: 'Vendor', DispCol: 'Vendor' });
+        $common.loadPRDropdown({ id: 'ddlBookingCategory', Field: 'GetVehicleBookingCategory', DispKey: 'BookingCategory', DispCol: 'BookingCategory' });
+
+        $('#btnPurchaseSubmit').click(function () {
+            $(".overlay").show();
+            setTimeout(function () {
+                
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'PID';
+                var ColVal = '~$PID~';
+                var row = '';
+                var err = 0;
+                var list = [];
+
+                $('#tblAllocation').find("input:checkbox:checked").each(function () {
+
+                    if ($(this).hasClass('Check')) {
+                        BulkCollection = $(this).val().split('_');
+                        if (list.indexOf(BulkCollection[0]) > -1 == false) {
+                            list.push(BulkCollection[0]);
+                        }
+                        $app.AppId = BulkCollection[1];
+                    }
+
+                });
+                if (list.length <= 0) {
+                    $app.showAlert("Select atlest one PID", 4);
+                    $(".overlay").hide();
+                    return false;
+                }
+                
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+                    }
+                    else {
+
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($(this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $(this.id).parent().find('label').text().replace('**', '').replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+
+                            }
+                        }
+
+                        else if (this.id.indexOf("_Appsel") >= 0) {
+
+                            if ($(this).val() == 0) {
+                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+
+                        }
+
+
+                    }
+
+                });
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("_Appsel") >= 0) {
+                        if ($('#' + this.id).val() == 0) {
+                            $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 'danger');
+                            $(this).focus();
+                            err = 1;
+                            return false;
+                        }
+                    }
+                });
+
+                if (err == 1) {
+                    return false;
+                }
+
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+                            if (this.id.indexOf("rbtn") >= 0) {
+                                if ($("#" + this.id).prop("checked")) {
+                                    if (Col == "") {
+                                        Col = $("#" + this.id).attr("class");
+                                        ColVal = "~" + $(this).val() + "~";
+                                    } else {
+                                        Col = Col + "," + $("#" + this.id).attr("class");
+                                        ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                    }
+                                }
+
+                            }
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                if (Col == "") {
+                                    Col = this.id.replace('txt', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + this.id.replace('txt', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+                            else if (this.id.indexOf("ddl") >= 0) {
+                                if (Col == "") {
+                                    Col = this.id.replace('ddl', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                }
+                                else {
+                                    Col = Col + "," + this.id.replace('ddl', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+
+                            }
+                        }
+                    }
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+                
+                var data1 = [];
+
+                if (row == "") {
+                    $app.showAlert('Select aleast one Date', 4);
+                    return false;
+                }
+
+
+                $.ajax({
+                    url: window.location.origin + '/Master/GEntryUpload',
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_eVehicleAllocationTemplate_WF", Lst: data, GLst: list, AppID: "eVehicle" }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        
+                        switch (jsonResult.Status) {
+                            case true:
+                                
+
+                                if (jsonResult.result.length > 0) {
+
+                                    
+                                    $masterGrid.gridObject = jsonResult.result[0];
+                                    $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                    var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                                    $($app.fileName + ' .dvTable').html(''); //dvPOItems dvTable
+                                    $($app.fileName + ' .dvTable').html(modelContent);
+                                    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                    if (jsonResult.result[2] == "Yes")
+                                        $($app.fileName + ' .btnFIHSubmit').show();
+                                    else
+                                        $($app.fileName + ' .btnFIHSubmit').hide();
+                                    var info = JSON.parse(jsonResult.result[1]);
+                                    $app.showAlert('Vehicle Allocation successfully - ' + info[0].RequestNo, 2);
+                                    VehicleAlloc();
+                                    $('.btnFIHSubmit').show();
+                                    $masterGrid.SPID = '';
+
+                                }
+                                else {
+                                    $app.showAlert('There is some error while importing the Excel File.', 3);
+                                }
+
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $('#btnDocUpload').hide();
+                        $(".overlay").hide();
+                        $(".Check ").attr("style", "opacity:50");
+                        $(".CheckAll ").attr("style", "opacity:50");
+                        
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+            }, 5);
+
+        });
+
+        $('#btnRejSubmit').click(function () {
+            $(".overlay").show();
+            setTimeout(function () {
+                
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'PID';
+                var ColVal = '~$PID~';
+                var row = '';
+                var err = 0;
+                var list = [];
+
+                $('#tblAllocation').find("input:checkbox:checked").each(function () {
+
+                    if ($(this).hasClass('Check')) {
+                        BulkCollection = $(this).val().split('_');
+                        if (list.indexOf(BulkCollection[0]) > -1 == false) {
+                            list.push(BulkCollection[0]);
+                        }
+                        $app.AppId = BulkCollection[1];
+                    }
+
+                });
+                if (list.length <= 0) {
+                    $app.showAlert("Select atlest one PID", 4);
+                    $(".overlay").hide();
+                    return false;
+                }
+
+                if (err == 1) {
+                    return false;
+                }
+
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+                
+                var data1 = [];
+
+                if (row == "") {
+                    $app.showAlert('Select aleast one Date', 4);
+                    return false;
+                }
+
+
+                $.ajax({
+                    url: window.location.origin + '/Application/GetVehicleReject',
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "CheckImport_VehicleReject_WF", Lst: data, GLst: list }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        
+                        switch (jsonResult.Status) {
+                            case true:
+                                
+                                   
+                                $app.showAlert('Vehicle Rejected successfully', 2);
+                                VehicleAlloc();
+                                $('.btnFIHSubmit').show();                             
+                                $masterGrid.SPID = '';
+
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $(".overlay").hide();
+                        $(".Check ").attr("style", "opacity:50");
+                        $(".CheckAll ").attr("style", "opacity:50");
+
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+            }, 5);
+
+        });
+
+        $('#btnBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Outbox').click();
+            $masterGrid.SPID = '';
+
+            setTimeout(function () {
+                
+
+                $("#ddloutboxApplication").val($app.WFAppId);
+                $("#txtoutboxfromdate").val($app.Fromdt);
+                $("#txtoutboxtodate").val($app.Todt);
+                $('#dvTitle').html('<h4>' + 'Finished Tasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('#btnClear').click(function () {
+            $masterGrid.SPID = '';
+            $('#VehicleAllocation').click();
+            setTimeout(function () {
+                $('.ReqSingle').click();
+            }, 40);
+        });
+
+        $('#btnInboxBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Inbox').click();
+            $masterGrid.SPID = '';
+            setTimeout(function () {
+                
+
+                $("#ddlInboxApplication").val($app.WFAppId);
+                $("#txtInboxfromdate").val($app.Fromdt);
+                $("#txtInboxtodate").val($app.Todt);
+
+                $("#ddlBInboxApplication").val($app.WFAppId);
+                $("#txtBInboxfromdate").val($app.Fromdt);
+                $("#txtBInboxtodate").val($app.Todt);
+
+                $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+
+    });
+
+
+</script>
+<style>
+    .prheadercss {
+        min-height: 36px;
+        background-position-x: right 6px !important;
+        background-position-y: 15% !important;
+        background-position-x: 98% !important;
+        background: url(/admin-lte/img/globe24x24.png) no-repeat 10% 15%;
+        background-position: right 3px;
+        text-align: left;
+        padding-top: 7px;
+        border: 0;
+        vertical-align: baseline;
+        display: block;
+        background-color: #ffffff;
+        text-shadow: none;
+        box-shadow: 0 2px 15px #000;
+        border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border: 2px solid #003b7f;
+        color: #0d0c0c;
+        padding-bottom: 1%;
+        margin-right: 1%;
+    }
+
+    
+</style>

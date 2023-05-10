@@ -1,0 +1,325 @@
+﻿
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_RouteboardingDetails">
+                                    Route Boardingpoint Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_RouteboardingDetails" class="panel-collapse collapse">
+
+                            <div class="box-header">
+
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control Reqrd empid" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtEmpid" placeholder="Enter the Employee Id" autofocus>
+                                </div>  
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">SP_PMSRouteBoardingpoint_Select</div>
+                                    <div class="parameter nodisp">Empid@empid)~UserID@UserID)</div>
+                                    <div class="sapp nodisp">tf</div>
+                                    <label>&nbsp;</label>
+                                    <button id="btnRouteboardingDetails" class="btn btn-block btn-success btnAdminGobtn">Go</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblRouteboardingDetails" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_RouteboardingEntry">
+                                    Route Boardingpoint Entry
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_RouteboardingEntry" class="panel-collapse collapse">
+
+                            <div class="box-header">
+
+                                <div class="form-group form-group col-xs-3 left_right_2padding">
+                                    <label>Employee ID <label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control CLempid Reqrd" maxlength="100" tabindex="2" onkeypress="return $validator.alphanumericonly(event, this.id);"
+                                               id="txtCLEmpID" placeholder="Enter the Employee ID" />
+                                        <div class="input-group-append col-sm-6">
+                                            <label id="lblError" class="lblName" style="padding: 1px;"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group form-group col-xs-3 left_right_2padding">
+                                    <label>Site<label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <select id="sltSite" class="form-control Reqrd Site"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group form-group col-xs-3 left_right_2padding">
+                                    <label>Route<label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <select id="sltRoute" class="form-control Reqrd Route"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group form-group col-xs-3 left_right_2padding">
+                                    <label>Boardingpoint<label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <select id="sltBoardingpoint" class="form-control Reqrd Boardingpoint"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group form-group col-xs-3 left_right_2padding">
+                                    <label>Change Reason <label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <textarea type="text" class="form-control ChangeReason Reqrd" maxlength="500" rows="3" onkeypress="return $validator.alphanumericonly(event, this.id);"
+                                                  id="txtChangeReason" placeholder="Enter the Change Reason"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">SP_PMSRouteBoardingpoint_Save</div>
+                                    <div class="parameter nodisp">Empid@CLempid)~Route@Route)~Boardingpoint@Boardingpoint)~ChangeReason@ChangeReason)~UserID@UserID)</div>
+                                    <div class="sapp nodisp">tf</div>
+                                    <label style="padding-bottom: 10%;">&nbsp;</label>
+                                    <button id="btnRouteboardingEntry" class="btn btn-block btn-success btnAdminGobtn">Save</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblRouteboardingEntry" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_RouteboardingUpload">
+                                    Route Boardingpoint Upload
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_RouteboardingUpload" class="panel-collapse collapse">
+                            <div class="box-header">
+                                @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblRouteboardingUpload" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+<script>
+    //$common.loadLockDate({ id: 'txtEmpBusinessTripDetailsfromdate', tbName: 'From' });
+    //$common.loadLockDate({ id: 'txtEmpBusinessTripDetailstodate', tbName: 'To' });
+    var value = $app.Lrole;
+    
+    if (value == "USER" || value.startsWith('WIN')) {
+        $('.BulkProcess').html('');
+    }
+    var value = $app.Luser;
+    $('[id*="Empid"]').val(value);
+    
+
+    $common.loadDropdown({ id: 'sltSite', Field: 'UC_Site', DispKey: 'SiteID', DispCol: 'SiteName' });
+    $('#sltSite').on('change', function (e) {
+        $common.loadDropdown({ id: 'sltRoute', Field: 'RouteName', DispKey: 'ID', DispCol: 'RouteName', Filterkey: 'SiteID', Filterval: $('#sltSite').val() });
+    });
+    $('#sltRoute').on('change', function (e) {
+        $common.loadDropdown({ id: 'sltBoardingpoint', Field: 'BoardingPoint', DispKey: 'ID', DispCol: 'BoardingPoint', Filterkey: 'RouteID', Filterval: $('#sltRoute').val() });
+    });
+    $('#lblError').text('');
+    $('#txtCLEmpID').change(function () {
+        
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Master/CheckEmployeeID',
+            data: { "Empid": $("#txtCLEmpID").val() },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        var out = JSON.parse(jsonResult.result[0]);
+                        if (out.length > 0) {
+                            var out = JSON.parse(jsonResult.result[0]);
+                            $('#lblError').show();
+                            $('#lblError').text(out[0].EmployeeName)
+                            if (out[0].Result == '0') {
+                                $("#txtCLEmpID").val('');
+                                $app.showAlert(out[0].EmployeeName, 4);
+                                $('#lblError').addClass('deselectfld');
+                                $('#lblError').fadeOut(2000, 0)
+                                setTimeout(function () {
+                                    $('#lblError').removeClass('selectfld');
+                                    $('#lblError').removeClass('deselectfld');
+                                    $('#lblError').text('');
+                                }, 3000);
+                            }
+                            else {
+                                $('#lblError').removeClass('deselectfld');
+                                $('#lblError').addClass('selectfld');
+                                $('#lblError').fadeIn(1000, 0)
+
+                            }
+
+                        }
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+
+            },
+            complete: function () {
+
+            }
+        });
+    });
+
+    $('.btnAdminGobtn').click(function () {
+        
+
+        var err = 0;
+
+        if (err == 1) {
+            return false;
+        }
+
+        var Panel = $(this).attr('id').replace("btn", "");
+        var spname = $($app.fileName + ' .spname').text().trim();
+        var parameter = $($app.fileName + ' .parameter').text().trim();
+        var Serviceapp = $($app.fileName + ' .sapp').text().trim();
+
+        var err = 0;
+        if (Panel == "RouteboardingDetails") {
+            parameter = parameter.replace('empid)', $('.empid').val() == undefined ? '' : $('.empid').val())            
+        }
+        else if (Panel == "RouteboardingEntry") {
+            $($app.fileName).find(".Reqrd").each(function () {
+                
+                if ($(this).val() == "" || $(this).val() == "0") {
+
+                    $app.showAlert("Please Fill the " + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                    err = 1;
+                    return false;
+
+                }
+                else if (document.getElementById(this.id).value.trim() == "") {
+                    $app.showAlert('Please ' + $(this).attr('placeholder'), 4);
+                    err = 1;
+                    return false;
+                }
+            });
+            if(err!=1)
+            {
+                parameter = parameter.replace('CLempid)', $('.CLempid').val() == undefined ? '' : $('.CLempid').val());
+                parameter = parameter.replace('Route)', $('.Route').val() == undefined ? '' : $('.Route').val());
+                parameter = parameter.replace('Boardingpoint)', $('.Boardingpoint').val() == undefined ? '' : $('.Boardingpoint').val());
+                parameter = parameter.replace('ChangeReason)', $('.ChangeReason').val() == undefined ? '' : $('.ChangeReason').val());
+
+            }
+        }
+
+        if (err == 1) {
+            return false;
+        }
+
+        var userID = $app.Luser;
+        parameter = parameter.replace('UserID)', userID);
+
+        $(".overlay").show();
+
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: Serviceapp }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        var gridObject = [];
+                        var results = JSON.parse(jsonResult.result);
+                        if (results.length > 0) {
+                            var columnsIn = results[0];
+                            for (var key in columnsIn) {
+                                if ($(window).width() < 600) {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : (key == 'Empid' || key == 'EmployeeName') ? 'nodisp' : ''  //Iproud
+                                    });
+                                }
+                                else {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'EligibleAccess' ? 'nodisp' : ''
+                                    });
+
+                                }
+                            }
+                            $masterGrid.gridObject = gridObject;
+                            $masterGrid.gridData = JSON.parse(jsonResult.result);
+                            var modelContent = $masterGrid.createTable($masterGrid.gridObject, Panel);
+                            $('#tbl' + Panel).html('');
+                            $('#tbl' + Panel).html(modelContent);
+                            $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                        } else {
+                            $('#tbl' + Panel).html('');
+                            $('#tbl' + Panel).html('<i>No Records</i>');
+                        }
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                //  $('#Progress').modal('toggle');  //Hide Progress
+                if ($(window).width() < 600) {
+                    $('.dataTables_filter').addClass('nodisp');
+                    $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                } else {
+                    $('.dataTables_filter').removeClass('nodisp');
+                }
+                $(".overlay").hide();
+            }
+
+        });
+
+    });
+</script>
+@Scripts.Render("~/admin-lte/js/custom.js")

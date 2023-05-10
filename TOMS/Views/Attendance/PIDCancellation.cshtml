@@ -1,0 +1,271 @@
+﻿
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_PIDStatus">
+                                   PID Cancellation
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_PIDStatus" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                                              
+                                <div class="form-group col-xs-3 left_right_2padding PID">
+                                    <label>Process Id</label>
+
+                                    <input type="text" class="form-control Reqrd pid" maxlength="11" tabindex="1" id="txtPID" placeholder="Enter the Process Id" autocomplete="off">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label class="control-label">PID Type <label style="color:red">*</label></label>
+                                    <div class="text-left" id="dvRadioOption">
+                                        <input type="radio" class="PIDTYPE" name="field" value="Leave">
+                                        <label for="EmpLeaveDetails">Leave</label>
+                                        <input type="radio" class="PIDTYPE" name="field" value="OverTime">
+                                        <label for="EmpOvertimeDetails">OverTime</label>                                       
+                                        <input type="radio" class="PIDTYPE" name="field" value="eSwipe">
+                                        <label for="EmpeSwipeDetails">eSwipe</label>
+                                      
+                                    </div>
+                                </div>
+                           
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">SP_PID_Cancellation</div>
+                                    <div class="parameter nodisp">PID@pid)~PIDType@PIDType)</div>
+                                    <div class="sapp nodisp">wf</div>
+                                    <label>&nbsp;</label>
+                                    <button id="btnPIDStatus" class="btn btn-block btn-success btnAdminGobtn">Go</button>
+                                </div>
+
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="PIDStatus" class="box-body table-responsive left25padding">
+
+                            </div>
+
+                            <div class="row">
+                                <button class="btn btn-primary" id="btnCancel"  type="button"><i class="fa fa-check"></i>&nbsp;Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+<script>
+    var value = $app.Lrole;
+    $('#btnCancel').hide();
+    
+    if (value == "USER" || value.substr(0, 3) == 'WIN') {
+        $('.BulkProcess').html('');
+        $('#btnAddMasterLeaveOpening').remove();
+        
+    }
+
+
+    if (value == "USER") {
+        setTimeout(function () {
+            $('.btnAdminGobtn').remove();
+        }, 50);
+    }
+
+
+    if (value == "USER") {
+        $('.Emp').hide();
+    }
+
+    var value1 = $app.Luser;
+    $('[id*="Empid"]').val(value1);
+
+    $('#btnMsg').on('click', function (e) {
+
+        var UserID = $('#txtIProudEmpid').val();
+        var IProudMsg = $('#txtIProudmessage').val();
+        $masterGrid.GenSMS(UserID, IProudMsg);
+
+
+    });
+
+    $('.btnAdminGobtn').click(function () {
+        
+        
+        var err = 0;
+
+        if (err == 1) {
+            return false;
+        }
+
+        var Panel = $(this).attr('id').replace("btn", "");
+        var spname = $('.spname').text().trim();
+        var parameter = $('.parameter').text().trim();
+        var Serviceapp = $('.sapp').text().trim();
+        //parameter=parameter.replace('empid)', $($app.fileName+ ' .empid').val()==undefined?'':$($app.fileName+ ' .empid').val())
+        parameter = parameter.replace('PIDType)', $($app.fileName + " input[name='field']:checked").val() == undefined ? '' : $($app.fileName + " input[name='field']:checked").val())
+        parameter = parameter.replace('pid)', $($app.fileName + ' .pid').val() == undefined ? '' : $($app.fileName + ' .pid').val())
+
+        $(".overlay").show();
+
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter,app:Serviceapp }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                
+                $app.CheckSessionExpired(jsonResult);
+                $app.WFTask_Name = "BM Manager"
+                switch (jsonResult.Status) {
+                    case true:
+                        var gridObject = [];
+                        var results = JSON.parse(jsonResult.result);
+                        if (results.length > 0) {
+                            var columnsIn = results[0];
+                            for (var key in columnsIn) {
+                                if ($(window).width() < 600) {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : (key == 'Empid' || key == 'EmployeeName') ? 'nodisp' : ''  //Iproud
+                                    });
+                                }
+                                else {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'EligibleAccess' ? 'nodisp' : ''
+                                    });
+
+                                }
+                            }
+                            $masterGrid.gridObject = gridObject;
+                            $masterGrid.gridData = JSON.parse(jsonResult.result);
+                            var modelContent = $masterGrid.createTable($masterGrid.gridObject, Panel);
+                            $('#' + Panel).html('');
+                            $('#' + Panel).html(modelContent);
+                            $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                            $('#btnCancel').show();
+
+                        } else {
+                            $('#' + Panel).html('');
+                            $('#' + Panel).html('<i>PID has been exceeded above 24 hours or else check PID</i>');
+                            $('#btnCancel').hide();
+                        }
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                //  $('#Progress').modal('toggle');  //Hide Progress
+                if ($(window).width() < 600) {
+                    $('.dataTables_filter').addClass('nodisp');
+                    $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                } else {
+                    $('.dataTables_filter').removeClass('nodisp');
+                }
+                $(".overlay").hide();
+            }
+
+        });
+
+    });
+
+    $('#btnCancel').click(function () {
+        $(".overlay").show();
+        
+        var Selectedmenu = $app.fileName.replace("#P_", "");
+       
+        var datat = [];
+        var rowt = '';
+        var errt = 0;
+        var RowsDateCheck = $("#tblMasterGirdPIDStatus").dataTable().fnGetNodes();
+        for (i = 0; i < RowsDateCheck.length; i++) {
+            rowt = "PID~" + $(RowsDateCheck[i]).find("td:nth-child(1)").html() + "$ApplicationType~" + $(RowsDateCheck[i]).find("td:nth-child(2)").html() +
+                 "$CDate~" + $(RowsDateCheck[i]).find("td:nth-child(4)").html() +
+                   "$CancellationReason_TB~" + $(RowsDateCheck[i]).find(".CancellationReason_TB").val()
+            datat.push(rowt);
+        }
+
+
+        $.ajax({
+            url: window.location.origin + '/Master/CEntryUpload',
+            data: JSON.stringify({ tbl: datat, Empid: $("#Empid").val(), MenuId: "Excel_eTOSTemplate_WF", Lst: "", aprvLst: "", AppID: "" }),
+            dataType: "json",
+            contentType: "application/json",
+            async: false,
+            type: "POST",
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        
+
+                        if (jsonResult.result.length > 0) {
+
+                            
+                            $('#btnCancel').hide();
+                            $app.showAlert('PID Cancelled successfully' + "", 2);
+
+                        }
+                        else {
+                            $app.showAlert('There is some error while cancel the PID.', 3);
+                        }
+
+                        break;
+                    case false:
+                        $app.showAlert(jsonResult.Message, 4);
+                        break;
+                }
+            },
+            complete: function () {
+                // $('#Progress').modal('toggle');  //Hide Progress
+                $('#tblMasterGird').DataTable().page.len(-1).draw();
+                $('#tblMasterGird_length').hide();
+                $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                $('.dataTables_filter>label').remove();
+                $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                //Hide Pagenation
+                $('.dataTables_paginate').hide();
+                $(".overlay").hide();
+
+            },
+            error: function () {
+                //     $('#Progress').modal('toggle');  //Hide Progress
+                $(".overlay").hide();
+            }
+        });
+    });
+
+
+   
+
+
+
+</script>
+@Scripts.Render("~/admin-lte/js/custom.js")

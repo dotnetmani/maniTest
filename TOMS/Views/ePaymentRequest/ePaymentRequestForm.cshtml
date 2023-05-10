@@ -1,0 +1,1116 @@
+﻿@*<script src="~/Js/excelimport.js"></script>*@
+<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ePaymentReqTempEPAYRS_WF">
+                                    Request Information
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_ePaymentReqTempEPAYRS_WF" class="panel-collapse collapse ">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+                                <div class="col-sm-12 col-md-12 EmpInfo">
+                                    <div class="row">
+                                        @*<div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                                <label>Copy Items From OLD-PR/SR</label>
+                                                <input class="form-control txtOldPRNo" type="text" placeholder="PRNo/PID">
+                                            </div>*@
+                                        @*<div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                                <label>&nbsp;</label>
+                                                <button class="btn btn-block btncopyPR  btn-success">Get</button>
+                                            </div>*@
+                                        <div class="row">
+                                            <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                                <label class="fnt17">Dept Name : &nbsp;</label>
+                                                <label id="lblApplicantDeptName"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                                <label class="fnt17">BU : &nbsp;</label>
+                                                <label id="lblApplicantBU"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-4 enbborder ">
+                                                <label class="fnt17">Apply Date : &nbsp;</label>
+                                                <label id="lblRequestDate"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                                <label class="fnt17">Applicant ID : &nbsp;</label>
+                                                <label id="lblApplicantID"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-6 enbborder">
+                                                <label class="fnt17">Applicant Name : &nbsp;</label>
+                                                <label id="lblApplicantName"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+
+                                    <div class="row inputrow">
+                                        <div class="form-group col-sm-12 col-md-2 left_right_2padding hide">
+                                            <label>Emp ID</label>
+                                            <input class="form-control" id="Empid" type="text" placeholder="Emp ID">
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-2 left_right_2padding hide">
+                                            <input class="form-control" id="MasVendorCategory" type="text" placeholder="">
+                                        </div>
+                                        <div class="form-group col-md-6 col-md-offset-6">
+                                            <label>Legal Entity<label style="color:red">*</label></label>
+                                            <select id="ddlLegalEntity" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtLegalEntity" class="form-control hide" type="text" readonly>
+
+                                        </div>
+                                        <div class="form-group col-xs-6 col-sm-3">
+                                            <label>Request Type<label style="color:red">*</label></label>
+                                            <select id="ddlRequestType" class="form-control Reqrd"></select>
+                                            <input id="txtRequestType" class="form-control hide" type="text" readonly>
+
+                                        </div>
+
+                                        <div class="form-group col-xs-6 col-sm-3">
+                                            <label>User Department<label style="color:red">*</label></label>
+                                            <select id="ddlUserDepartment" class="form-control Reqrd"></select>
+                                            <input id="txtUserDepartment" class="form-control hide" type="text" readonly>
+
+                                        </div>
+
+                                        @*<div class="form-group col-xs-6 col-sm-3">
+                                                <label>User Department Manager<label style="color:red">*</label></label>
+                                                <select id="ddlUserDeptManager" class="form-control Reqrd"></select>
+                                                <input id="txtUserDeptManager" class="form-control hide" type="text" readonly>
+
+                                            </div>*@
+
+                                        @*<div class="form-group col-xs-6 col-sm-3">
+                                                <label>Applicant Manager<label style="color:red">*</label></label>
+                                                <select id="ddlApplicantManager" class="form-control Reqrd"></select>
+                                                <input id="txtApplicantManager" class="form-control hide" type="text" readonly>
+
+                                            </div>*@
+
+
+
+                                    </div>
+
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-xs-6 col-sm-3">
+                                            <label>Payment Type<label style="color:red">*</label></label>
+                                            <select id="ddlPOType" class="form-control Reqrd"></select>
+                                            <input id="txtPOType" class="form-control hide" type="text" readonly>
+
+                                        </div>
+
+                                        <div class="form-group  col-xs-6 col-sm-3">
+                                            <label>Site Name<label style="color:red">*</label></label>
+                                            <select id="ddlSiteName" class="form-control Reqrd"></select>
+                                            <input id="txtSiteName" class="form-control hide" type="text" readonly>
+
+                                        </div>
+
+                                        <div class="form-group col-xs-6 col-sm-3">
+                                            <label>Document Reference No.<label style="color:red">*</label></label>
+                                            <input id="txtDocumentRefNo" class="form-control Reqrd " type="text" placeholder="Doc.Ref.No">
+                                        </div>
+
+
+
+                                        <div class="form-group  col-xs-6 col-sm-3">
+                                            <label>Document Type<label style="color:red">*</label></label>
+                                            <select id="ddlDocumentType" class="form-control Reqrd"></select>
+                                            <input id="txtDocumentType" class="form-control hide" type="text" readonly>
+
+                                        </div>
+
+
+
+                                    </div>
+
+                                    <div class="row inputrow">
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>PO No.</label>
+                                            <input id="txtPONumber" class="form-control" type="text" placeholder="PO No.">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>PO Date.</label>
+
+                                            <div class="input-group">
+                                                <input id="txtPODate" type="text" class="form-control daterangepicker_Single" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>BOE No.</label>
+                                            <input id="txtBOENo" class="form-control " type="text" placeholder="BOE No">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>BOE Date.</label>
+
+                                            <div class="input-group">
+                                                <input id="txtBOEDate" type="text" class="form-control daterangepicker_Single " data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row inputrow">
+
+
+
+                                        
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>AWB No.</label>
+                                            <input id="txtAWBNo" class="form-control" type="text" placeholder="AWB No.">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>AWB Date.</label>
+
+                                            <div class="input-group">
+                                                <input id="txtAWBDate" type="text" class="form-control daterangepicker_Single" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <label>Vendor Details<label style="color:red">*</label></label>
+                                            <select id="ddlVendorDetails" class="form-control Reqrd"></select>
+                                            <input id="txtVendorDetails" class="form-control hide" type="text" readonly>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="row inputrow">
+
+                                      
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Payment Terms.<label style="color:red">*</label></label>
+                                            <input id="txtPaymentTerms" disabled class="form-control Reqrd" type="text" placeholder="">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Payee if Different Name.<label style="color:red">*</label></label>
+                                            <input id="txtPayeeName" class="form-control Reqrd" type="text" placeholder="Payee name">
+                                        </div>
+
+                                        <div class="form-group col-xs-3 col-sm-3">
+                                            <label>Payment Method.<label style="color:red">*</label></label>
+                                            <select id="ddlPaymentMethod" class="form-control Reqrd"></select>
+                                            <input id="txtPaymentMethod" class="form-control hide" type="text" readonly>
+
+                                        </div>
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>PR/SR Date.<label style="color:red">*</label></label>
+                                            <div class="input-group">
+                                                <input id="txtPRSRDate" type="text" class="form-control daterangepicker_Single Reqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row inputrow">
+
+                                        <!--added fields newly-->
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Material Type</label>
+                                            <input id="txtMaterialType" class="form-control" style="margin-top:10px" type="text" placeholder="Material Type">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Specific/Generic</label>
+                                            <input id="txtSpecific_Generic" class="form-control" style="margin-top:10px" type="text" placeholder="Specific/Generic">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Customer Specific</label>
+                                            <select id="ddlCustomerSpecific" style="margin-top:10px" class="form-control">
+                                                <option value="Select">--Select--</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                            <!--input id="txtCustomerSpecific" class="form-control hide" type="text" readonly-->
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label> Advance Payment Percentage(%)</label>
+                                            <input id="txtAdvancePaymentPercentage" style="margin-top:10px" class="form-control" type="text" placeholder=" Advance Payment Percentage">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label> Claim Method</label>
+                                            <input id="txtClaimMethod" style="margin-top:10px" class="form-control" type="text" placeholder="Claim Method">
+                                        </div>
+                                                                              
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Currency<label style="color:red">*</label></label>
+                                            <select id="ddlCurrency" class="form-control Reqrd"></select>
+                                            <input id="txtCurrency" class="form-control hide" type="text" readonly>
+
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Due Date.<label style="color:red">*</label></label>
+
+                                            <div class="input-group">
+                                                <input id="txtDueDate" type="text" class="form-control daterangepicker_Single Reqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <label>Bank Details of Supplier<label style="color:red">*</label></label>
+                                            <input id="txtBankDetails" disabled class="form-control Reqrd" type="text" placeholder="Supplier">
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="row inputrow">
+
+
+
+
+                                        <div class="form-group col-xs-6 col-sm-3">
+                                            <label>Bank of Branch<label style="color:red">*</label></label>
+                                            <input id="txtBranch" disabled class="form-control Reqrd" type="text" placeholder="Branch">
+                                        </div>
+
+                                        <div class="form-group col-xs-6 col-sm-3">
+                                            <label>Bank Account No.<label style="color:red">*</label></label>
+                                            <input id="txtAccountNo" disabled class="form-control Reqrd" type="text" placeholder="Account.No">
+                                        </div>
+
+                                        <div class="form-group col-xs-3 col-sm-3">
+                                            <label>IFSC Code.<label style="color:red">*</label></label>
+                                            <input id="txtIFSCCode" disabled class="form-control Reqrd" type="text" placeholder="IFSC Code">
+                                        </div>
+
+                                        <div class="form-group col-xs-3 col-sm-3">
+                                            <label>Pan No.<label style="color:red">*</label></label>
+                                            <input id="txtPANNo" disabled class="form-control Reqrd" type="text" placeholder="Pan No.">
+                                        </div>
+                                    </div>
+
+                                    <div class="row inputrow">
+
+
+                                        <div class="form-group col-md-6 col-md-offset-6">
+                                            <label>Remarks / Comments<label style="color:red">*</label></label>
+                                            <textarea id="txtRemarks" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" placeholder="Remarks"></textarea>
+                                        </div>
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label class="control-label">Supplier Payment Round Off<label style="color:red">*</label></label>
+
+                                            <div class="form-control" id="dvRadioOption">
+                                                <input id="rbtnYes" type="radio" class="Roundoff" value="Yes" name="fieldS"><label for="Yes">Yes</label>
+                                                <input id="rbtnNo" type="radio" class="Roundoff" value="No" name="fieldS"><label for="No">No</label>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row inputrow">
+
+
+
+                                        <div class="form-group col-md-12 col-md-offset-3">
+                                            <label class="control-label">Attached Document's are<label style="color:red">*</label></label>
+
+                                            <div class="form-control" id="dvRadioOption">
+                                                <input id="rbtnPR" type="checkbox" class="Attach1" value="PR" name="field1"><label for="PR">PR</label>
+                                                <input id="rbtnPO" type="checkbox" class="Attach2" value="PO" name="field2"><label for="PO">PO</label>
+                                                <input id="rbtnGRN" type="checkbox" class="Attach3" value="GRN" name="field3"><label for="GRN">GRN</label>
+                                                <input id="rbtnInvoice" type="checkbox" class="Attach4" value="Invoice" name="field4"><label for="Invoice">Invoice</label>
+                                                <input id="rbtnPerformaInvoice" type="checkbox" class="Attach5" value="PerformaInvoice" name="field5"><label for="PerformaInvoice">Performa Invoice</label>
+                                                <input id="rbtnQuotation" type="checkbox" class="Attach6" value="Quotation" name="field6"><label for="Quotation">Quotation</label>
+                                                <input id="rbtnServiceReport" type="checkbox" class="Attach7" value="ServiceReport" name="field7"><label for="ServiceReport">Service Report</label>
+                                                <input id="rbtnDeliveryCopy" type="checkbox" class="Attach8" value="DeliveryCopy" name="field8"><label for="DeliveryCopy">Delivery Copy</label>
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-12 col-md-offset-3">
+
+                                            <div class="form-control" id="dvRadioOption">
+                                                <input id="rbtnTransportCopy" type="checkbox" class="Attach9" value="TransportCopy" name="field9"><label for="TransportCopy">Transport Copy</label>
+                                                <input id="rbtnPackingList" type="checkbox" class="Attach10" value="PackingList" name="field10"><label for="PackingList">Packing List</label>
+                                                <input id="rbtnSupportingDoc" type="checkbox" class="Attach11" value="SupportingDoc" name="field11"><label for="SupportingDoc">Supporting Doc</label>
+                                                <input id="rbtnBOECopy" type="checkbox" class="Attach12" value="BOECopy" name="field12"><label for="BOECopy">BOE Copy</label>
+                                                <input id="rbtnAgreementCopy" type="checkbox" class="Attach13" value="AgreementCopy" name="field13"><label for="AgreementCopy">Agreement Copy</label>
+                                                <input id="rbtnBudgetCopy" type="checkbox" class="Attach14" value="BudgetCopy" name="field14"><label for="BudgetCopy">Budget Copy</label>
+                                                <input id="rbtnOthers1" type="checkbox" class="Attach15" value="Others1" name="field15"><label for="Others1">Others 1</label>
+                                                <input id="rbtnOthers2" type="checkbox" class="Attach16" value="Others2" name="field16"><label for="Others2">Others 2</label>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row inputrow">
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>PID<label style="color:red">*</label></label>
+                                            <input id="txtPID" class="form-control DISPONLY" type="text">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>Payment Request No<label style="color:red">*</label></label>
+                                            <input id="txtPaymentRequestNo" class="form-control DISPONLY" type="text">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>Total Amount<label style="color:red">*</label></label>
+                                            <input id="txtTotalAmount" style="background: YELLOW;" class="form-control DISPONLY" type="text">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>Total Amount In Words<label style="color:red">*</label></label>
+                                            <input id="txtTotalAmountInWords" style="background: lightgreen; " class="form-control DISPONLY" type="text">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-6 col-md-offset-3 DISPONLY">
+                                            <label class="control-label">For Accounts use only.<label style="color:red">*</label></label>
+                                            <div class="form-control DISPONLY">
+                                                <input id="rbtnReceived" disabled type="radio" class="PhysicalDoc" value="Received" name="FieldM">
+                                                <label for="Received">Physically Document Received</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>Posting No.<label style="color:red">*</label></label>
+                                            <input id="txtPostingNo" onkeypress="return $validator.IsNumeric(event, this.id);" disabled style="background-color : lightsalmon;" class="form-control DISPONLY" type="text">
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="row">
+
+
+                                </div>
+
+                                <div id="divdoc">
+                                    <br />
+                                    <div class="box-header DocUpload prheadercss">
+                                        @Html.Partial("~/Views/Master/DocumentuploadAll.cshtml")
+                                    </div>
+                                </div>
+
+                                <div id="RequestPage">
+
+                                    <br />
+                                    <div class="box-header prheadercss">
+                                        <h6 class="box-title text-center"><label style="font-style:italic; color: green;background-color: yellow"> Note: Excel Template has been updated, kindly download new template and upload</label></h6>
+
+                                        @Html.Partial("~/Views/Master/Excelimport-FIH.cshtml")
+
+                                        <div class="row inputrow">
+                                            <div class="col-md-6 ">
+                                            </div>
+                                            <div class="form-group col-md-6 col-md-offset-3">
+                                                <button id="btnPurchaseSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Send</button>
+                                                <button class="btn btn-primary" id="btnClear" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Clear</button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="ApprovePage" class="nodisp">
+                                    <h5 class="box-title text-center">Approve Details</h5>
+                                    <div id="DataShow">
+                                        <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
+                                        </div>
+                                    </div>
+
+                                    <h5 class="box-title text-center">Attached Documents</h5>
+                                    <div id="AttachedDocument">
+
+                                    </div>
+
+                                    <h5 class="box-title text-center">Approve History</h5>
+                                    <div id="HistoryData">
+                                        @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
+                                    </div>
+                                    <div class="ApproverUC">
+                                        @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
+                                    </div>
+                                    <br />
+                                    <br />
+                                    <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+
+                                    <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+    <input type="hidden" id="htnAppID" value="ePay" />
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+    $('.lod').hide();
+    var value = $app.Luser;
+    $('#Empid').val(value);
+
+    function GetEmpInfo() {
+        var value = $app.Luser;
+
+
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Application/GetApplicantInformation',
+            data: { "Empid": value },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                var out = JSON.parse(jsonResult.result[0]);
+
+                //Information about Employee
+                var info = JSON.parse(jsonResult.result[2]);
+                $.each(info, function (index, Master) {
+                    for (var key in Master) {
+                        $('#lbl' + key).text(Master[key]);
+                    }
+                });
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+            }
+        });
+    }
+
+    $(function () {
+        $('#divdoc').hide();
+        $('.btnFIHSubmit').hide();
+
+        if ($app.WFTask_Name != null) {
+            if ($app.WFTask_Name.toLowerCase() == "user" || $app.WFTask_Name.toLowerCase() == "ap-parking" ||
+                $app.WFTask_Name.toLowerCase() == "ap-bcexecutive" || $app.WFTask_Name.toLowerCase() == "" || $app.WFTask_Name.toLowerCase() == "bm manager") {
+                $('#divdoc').show();
+            }
+        }
+        //$('.DocUpload').hide();
+        GetEmpInfo();
+        var dt = new Date();
+        var month = (dt.getMonth() + 1) < 10 ? '0' + (dt.getMonth() + 1) : (dt.getMonth() + 1);
+        var day = (dt.getDate() < 10) ? '0' + dt.getDate() : dt.getDate();
+        $('#txtReqDate').val(month + '/' + day + '/' + dt.getFullYear());
+
+        @*var Typevalue = '@Request.RequestContext.HttpContext.Session["ListType"]';
+        if (Typevalue == "FINISHED") {
+            $('#home').remove();
+            $('#btnBack').remove();
+            $('#btnInboxBack').remove();
+        } else if (Typevalue == "TODO") {
+            $('#home').remove();
+            $('#btnBack').remove();
+            $('#btnInboxBack').remove();
+        }*@
+        if ($app.WFSingle != "Yes") {
+            $common.loadVMFMasterData({ id: 'ddlLegalEntity', value: "LegalEntity" });
+            $common.loadPRDropdown({ id: 'ddlUserDepartment', Field: 'GetePRUserDeptList', DispKey: 'UserDeptName', DispCol: 'UserDeptName' });
+            $common.loadPRDropdown({ id: 'ddlCurrency', Field: 'GetePRCurrencyType', DispKey: 'Currency', DispCol: 'Currency' });
+            //$common.loadePRUserDeptList({ id: 'ddlUserdeptname' });
+            //$common.loadePRCurrency({ id: 'ddlCurrency' });
+            //$common.loadePaymentMethodTypeList({ id: 'ddlPaymentMethod' });
+            //$common.loadePaymentDocumentTypeList({ id: 'ddlDocumentType' });
+            //$common.loadePaymentSitenameList({ id: 'ddlSitename' });
+            //$common.loadePaymentTypeList({ id: 'ddlPaymentType' });
+            $common.loadPaymentMasterData({ id: 'ddlDocumentType', value: "DocumentType" });
+            $common.loadPaymentMasterData({ id: 'ddlPaymentMethod', value: "PaymentMethod" });
+            $common.loadPaymentMasterData({ id: 'ddlPOType', value: "PaymentType" });
+            $common.loadPaymentMasterData({ id: 'ddlRequestType', value: "RequestType" });
+            $common.loadPaymentMasterData({ id: 'ddlSiteName', value: "SiteName" });
+            //$common.loadApplicantManager({ id: 'ddlApplicantManager' });
+
+            $('#txtLegalEntity,#txtRequestType,#txtUserDepartment,#txtPOType,#txtSiteName,#txtDocumentType,#txtVendorDetails,#txtPaymentMethod,#txtCurrency').remove();
+
+        } else {
+            $('#ddlLegalEntity,#ddlRequestType,#ddlUserDepartment,#ddlPOType,#ddlSiteName,#ddlDocumentType,#ddlVendorDetails,#ddlPaymentMethod,#ddlCurrency').remove();
+
+            $('#txtLegalEntity,#txtRequestType,#txtUserDepartment,#txtPOType,#txtSiteName,#txtDocumentType,#txtVendorDetails,#txtPaymentMethod,#txtCurrency').removeClass('hide');
+        }
+
+        //$("#ddlUserDepartment").change(function () {
+        //
+        //    $common.loadUserDepartCodeManager({ id: 'ddlUserDeptManager', value: $("#ddlUserDepartment").val() });
+
+        //});
+        $('#ddlPOType').change(function () {
+            if ($(this).val() == "Without Purchase Order") {
+                $('#txtPONumber').prop("disabled", true);
+                $('#txtPODate').prop("disabled", true);
+                //$('#txtGRNNo').prop("disabled", true);
+                //$('#txtGRNDate').prop("disabled", true);
+            } else {
+                $('#txtPONumber').prop("disabled", false);
+                $('#txtPODate').prop("disabled", false);
+                //$('#txtGRNNo').prop("disabled", false);
+                //$('#txtGRNDate').prop("disabled", false);
+            }
+        });
+        $("#ddlSiteName").change(function () {
+
+            $common.loadPaymentMasterData({ id: 'ddlVendorDetails', value: $("#ddlSiteName").val() + ' | VendorMaster' });
+
+        });
+
+        $("#ddlVendorDetails").change(function () {
+
+
+            $.ajax({
+                type: 'GET',
+                url: window.location.origin + '/Application/GetPayVendordetails',
+                data: { "Site": $("#ddlSiteName").val(), "Vendor": $("#ddlVendorDetails").val() },
+                async: false,
+                success: function (jsonResult) {
+                    var out = JSON.parse(jsonResult.result[0]);
+
+                    //Information about Employee
+                    var info = JSON.parse(jsonResult.result[0]);
+                    $.each(info, function (index, Master) {
+                        for (var key in Master) {
+                            $('#txt' + key).val(Master[key]);
+                            $('#Mas' + key).val(Master[key]);
+                        }
+                    });
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                },
+                complete: function () {
+                    if ($('#MasVendorCategory').val() == "MASTER") {
+                        $('#txtPaymentTerms').prop("disabled", false);
+                        $('#txtBankDetails').prop("disabled", false);
+                        $('#txtBranch').prop("disabled", false);
+                        $('#txtAccountNo').prop("disabled", false);
+                        $('#txtIFSCCode').prop("disabled", false);
+                        $('#txtPANNo').prop("disabled", false);
+                    }
+                    else {
+                        $('#txtPaymentTerms').prop("disabled", true);
+                        $('#txtBankDetails').prop("disabled", true);
+                        $('#txtBranch').prop("disabled", true);
+                        $('#txtAccountNo').prop("disabled", true);
+                        $('#txtIFSCCode').prop("disabled", true);
+                        $('#txtPANNo').prop("disabled", true);
+                    }
+                }
+            });
+        });
+        $('#btnPurchaseSubmit').click(function () {
+
+            var PayRequestTemplate = $('#tblMasterGirdePaymentReqTempEPAYRS_WF').dataTable().fnGetNodes();
+
+            var INRTotal = $(PayRequestTemplate).find('td').eq(11).text();
+
+
+
+
+            $(".overlay").show();
+            setTimeout(function () {
+
+                var DocTable = $('#tblMasterGirdtblDocTable').dataTable().fnGetNodes();
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'PID';
+                var ColVal = '~$PID~';
+                var row = '';
+                var err = 0;
+
+                if (DocTable.length == 0) {
+                    err = 1;
+                    $app.showAlert("Please upload the required document ", 4);
+                    $(".overlay").hide();
+                    return false;
+                }
+
+
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+                    }
+                    else {
+
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($(this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $(this.id).parent().find('label').text().replace('**', '').replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+
+                            }
+                        }
+
+                        else if (this.name.indexOf("_Appsel") >= 0) {
+
+                            if ($(this).val() == 0) {
+                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+
+                        }
+
+
+                    }
+
+                });
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("_Appsel") >= 0) {
+                        if ($('#' + this.id).val() == 0) {
+                            $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 'danger');
+                            $(this).focus();
+                            err = 1;
+                            return false;
+                        }
+                    }
+                });
+
+                if (err == 1) {
+                    return false;
+                }
+
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+                            if (this.id.indexOf("rbtn") >= 0) {
+                                if ($("#" + this.id).prop("checked")) {
+                                    if (Col == "") {
+                                        Col = $("#" + this.id).attr("class");
+                                        ColVal = "~" + $(this).val() + "~";
+                                    } else {
+                                        Col = Col + "," + $("#" + this.id).attr("class");
+                                        ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                    }
+                                }
+
+                            }
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                if (Col == "") {
+                                    Col = this.id.replace('txt', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + this.id.replace('txt', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+                            else if (this.id.indexOf("ddl") >= 0) {
+                                if (Col == "") {
+                                    Col = this.id.replace('ddl', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                }
+                                else {
+                                    Col = Col + "," + this.id.replace('ddl', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+
+                            }
+                        }
+                    }
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+
+                var data1 = [];
+                //var res = $('#ddlApplicantManager').val().split("-");
+                //var res1 = $('#ddlUserDeptManager').val().split("-");
+
+                //data1.push('Applicant Department Manager:' + res[0])//First Level
+                //data1.push('User Department Manager:' + res1[0]) //Second Level
+                $($app.fileName + " .DivApporver *").filter('select').each(function () {
+
+                    if (this.id != '') {
+                        if (this.name.indexOf("_Appsel") >= 0) {
+                            if ($(this).val() != "SystemUser") {
+                                data1.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                            }
+                        }
+                    }
+                });
+                if (row == "") {
+                    $app.showAlert('Select aleast one Date', 4);
+                    return false;
+                }
+
+                $.ajax({
+                    url: window.location.origin + '/Master/ePurchaseEntryUpload',
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_ePaymentReqTempEPAYRS_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID(), xlImport: $importscreen.fileResponseData }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        $app.CheckSessionExpired(jsonResult);
+                        switch (jsonResult.Status) {
+                            case true:
+
+
+                                if (jsonResult.result.length > 0) {
+
+
+                                    $masterGrid.gridObject = jsonResult.result[0];
+                                    $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                    var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                                    $($app.fileName + ' .dvTable').html('');
+                                    $($app.fileName + ' .dvTable').html(modelContent);
+                                    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                    if (jsonResult.result[2] == "Yes")
+                                        $($app.fileName + ' .btnFIHSubmit').show();
+                                    else
+                                        $($app.fileName + ' .btnFIHSubmit').hide();
+
+                                    $masterGrid.SPID = jsonResult.result[3];
+                                    $APPmasterGrid.UpdatePID($masterGrid.SPID);
+                                    var SPID = jsonResult.result[3];
+                                    $app.showAlert('ePayment Request created successfully PID - ' + SPID, 2);
+                                    $masterGrid.ImportDoc("CD", "0", SPID, $app.getAppID(), "tblDocTable");
+                                    $('#WFI_WorkflowIndex_Outbox').click();
+                                    $masterGrid.SPID = '';
+
+                                }
+                                else {
+                                    $app.showAlert('There is some error while importing the Excel File.', 3);
+                                }
+
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $('#btnDocUpload').hide();
+                        $(".overlay").hide();
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+            }, 5);
+
+        });
+
+        $('#btnBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Outbox').click();
+            $masterGrid.SPID = '';
+
+            setTimeout(function () {
+
+
+                $("#ddloutboxApplication").val($app.WFAppId);
+                $("#txtoutboxfromdate").val($app.Fromdt);
+                $("#txtoutboxtodate").val($app.Todt);
+                $('#dvTitle').html('<h4>' + 'Finished Tasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('#btnClear').click(function () {
+            $masterGrid.SPID = '';
+            $('#ePaymentReqForm').click();
+            setTimeout(function () {
+                $('.ReqSingle').click();
+            }, 40);
+        });
+
+
+        $('#btnInboxBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Inbox').click();
+            $masterGrid.SPID = '';
+            setTimeout(function () {
+
+
+                $("#ddlInboxApplication").val($app.WFAppId);
+                $("#txtInboxfromdate").val($app.Fromdt);
+                $("#txtInboxtodate").val($app.Todt);
+
+                $("#ddlBInboxApplication").val($app.WFAppId);
+                $("#txtBInboxfromdate").val($app.Fromdt);
+                $("#txtBInboxtodate").val($app.Todt);
+
+                $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+
+    });
+
+
+    $('.DISPONLY').hide();
+
+    function ExportToTable() {
+        $(".overlay").show();
+        setTimeout(function () {
+            var regex = /^([a-zA-Z0-9\s_\\.\-:])+(.xlsx|.xls)$/;
+            /*Checks whether the file is a valid excel file*/
+            if (regex.test($("#excelfile").val().toLowerCase())) {
+                var xlsxflag = false; /*Flag for checking whether excel is .xls format or .xlsx format*/
+                if ($("#excelfile").val().toLowerCase().indexOf(".xlsx") > 0) {
+                    xlsxflag = true;
+                }
+                /*Checks whether the browser supports HTML5*/
+                if (typeof (FileReader) != "undefined") {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        var data = e.target.result;
+                        /*Converts the excel data in to object*/
+                        if (xlsxflag) {
+                            var workbook = XLSX.read(data, { type: 'binary' });
+                        }
+                        else {
+                            var workbook = XLS.read(data, { type: 'binary' });
+                        }
+                        /*Gets all the sheetnames of excel in to a variable*/
+                        var sheet_name_list = workbook.SheetNames;
+
+                        var cnt = 0; /*This is used for restricting the script to consider only first sheet of excel*/
+                        sheet_name_list.forEach(function (y) { /*Iterate through all sheets*/
+                            /*Convert the cell value to Json*/
+                            if (xlsxflag) {
+                                var exceljson = XLSX.utils.sheet_to_json(workbook.Sheets[y]);
+                            }
+                            else {
+                                var exceljson = XLS.utils.sheet_to_row_object_array(workbook.Sheets[y]);
+                            }
+                            if (exceljson.length > 0 && cnt == 0) {
+                                BindTable(exceljson, '#exceltable');
+                                cnt++;
+                            } else {
+                                $app.showAlert("Please ensure first row (Employee | Dashboard) is deleted before upload!", 4);
+                            }
+                        });
+                        $('#exceltable').show();
+                    }
+                    if (xlsxflag) {/*If excel file is .xlsx extension than creates a Array Buffer from excel*/
+                        reader.readAsArrayBuffer($("#excelfile")[0].files[0]);
+                    }
+                    else {
+                        reader.readAsBinaryString($("#excelfile")[0].files[0]);
+                    }
+                }
+                else {
+                    $app.showAlert("Sorry! Your browser does not support HTML5!", 4);
+                }
+            }
+            else {
+                $app.showAlert("Please upload a valid Excel file & file name should not contain special character", 4);
+                //alert("Please upload a valid Excel file & frile name should not contail special character!");
+            }
+            $(".overlay").hide();
+        }, 400);
+
+
+    }
+    function BindTable(jsondata, tableid) {/*Function used to convert the JSON array to Html Table*/
+        //var columns = BindTableHeader(jsondata, tableid); /*Gets all the column headings of Excel*/
+
+
+
+        $('#tblMasterGirdAssetitems').DataTable().page.len(-1).draw();
+        $('#tblMasterGirdAssetitems_length').hide();
+        var err = 0;
+        for (var i = 0; i < jsondata.length; i++) {
+            var regex = new RegExp("^[a-zA-Z0-9 +-]+$");
+            if (regex.test(jsondata[i]["AssetNo"]) && regex.test(jsondata[i]["AssetClass"])) {
+                $('.RID' + jsondata[i]["RowID"]).parent().find('.AssetNo_TB').val(jsondata[i]["AssetNo"]);
+                $('.RID' + jsondata[i]["RowID"]).parent().find('.SubNo_TB').val(jsondata[i]["SubNo"]);
+                $('.RID' + jsondata[i]["RowID"]).parent().find('.AssetClass_TB').val(jsondata[i]["AssetClass"]);
+            }
+            else {
+                err = 1;
+                i = jsondata.length;
+            }
+            //var row$ = $('<tr/>');
+            //for (var colIndex = 0; colIndex < columns.length; colIndex++) {
+            //    var cellValue = jsondata[i][columns[colIndex]];
+            //    if (cellValue == null)
+            //        cellValue = "";
+            //    row$.append($('<td/>').html(cellValue));
+            //}
+            //$(tableid).append(row$);
+        }
+
+        if (err == 1) {
+            $app.showAlert("Invalid Character uploading in (RowID - " + jsondata[i]["RowID"] + ") for Asset No / Asset Class", 4);
+            // $app.showAlert("Invalid File", 4)
+        } else {
+            $app.showAlert("File uploaded successfully Please verify!!!", 2);
+        }
+
+    }
+
+    if ($('#ApprovePage').css('display') == "block") {
+        if ($app.WFPanel.toLowerCase().indexOf("inbox") > 0) {
+            $('#btnBack').hide();
+        }
+
+        if ($app.WFPanel.toLowerCase().indexOf("outbox") > 0) {
+            $('#btnInboxBack').hide();
+            console.log($('.ApproverUC').html());
+            $('.ApproverUC').remove();
+        }
+    }
+
+    if ($app.WFSingle == "Yes") {
+        $masterGrid.HideProcess();
+    }
+
+</script>
+<style>
+    .prheadercss {
+        min-height: 36px;
+        background-position-x: right 6px !important;
+        background-position-y: 15% !important;
+        background-position-x: 98% !important;
+        background: url(/admin-lte/img/globe24x24.png) no-repeat 10% 15%;
+        background-position: right 3px;
+        text-align: left;
+        padding-top: 7px;
+        border: 0;
+        vertical-align: baseline;
+        display: block;
+        background-color: #ffffff;
+        text-shadow: none;
+        box-shadow: 0 2px 15px #000;
+        border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border: 2px solid #003b7f;
+        color: #0d0c0c;
+        padding-bottom: 1%;
+        margin-right: 1%;
+    }
+</style>

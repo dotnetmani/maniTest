@@ -1,0 +1,477 @@
+﻿
+@*<script src="~/Js/excelimport.js"></script>*@
+<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ePurchaseQueryTemplateEPRS_WF">
+                                    Query Information
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_ePurchaseQueryTemplateEPRS_WF" class="panel-collapse collapse ">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+
+                                <div class="col-sm-12 col-md-12 HeaderData">
+
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <label>Purchase Request Type<label style="color: white">*</label></label>
+                                            <select id="ddlReqType" class="form-control S2Opt RReqrd"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Purchase Request Category<label style="color: white">*</label></label>
+                                            <select id="ddlCategory" class="form-control S2Opt RReqrd"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Purchase Request No.<label style="color: white">*</label></label>
+                                            <input id="txtPurchaseRequestNo" class="form-control RReqrd" type="text" placeholder="PR No">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row inputrow">
+
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>ApplyDate: From<label style="color: white">*</label></label>
+
+                                            <div class="input-group">
+                                                <input id="txtFromDate" type="text" class="form-control daterangepicker_Single RReqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>To<label style="color:white">*</label></label>
+
+                                            <div class="input-group">
+                                                <input id="txtToDate" type="text" class="form-control daterangepicker_Single RReqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>User Department<label style="color:white">*</label></label>
+                                            <select id="ddlUserDeptName" class="form-control S2Opt RReqrd"></select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Status<label style="color: white">*</label></label>
+                                            <select id="ddlStatus" class="form-control S2Opt RReqrd"></select>
+                                        </div>
+
+                                    </div>
+
+
+
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>PID No.<label style="color: white">*</label></label>
+                                            <input id="txtPID" class="form-control RReqrd" type="text" placeholder="PID No">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label><label style="color:white">*</label></label><br />
+                                            <button id="btnPRSearch" class="btn btn-primary btnSend btnPRSearch" type="button">Find</button>
+                                        </div>
+
+                                    </div>
+
+                                   
+
+                                    
+
+                                  
+
+                                </div>
+
+                            </div>
+                            <div id="tblePurchaseQueryTemplateEPRS_WF" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!-- /.box -->
+        </div>
+        <!-- /.col -->
+        <div id="dialog" style="display: none"></div>
+
+
+    </div>
+
+    @Scripts.Render("~/admin-lte/js/custom.js")
+    <style type="text/css">
+        body {
+            font-family: Arial;
+            font-size: 10pt;
+        }
+
+        #dialog {
+            height: 600px;
+            overflow: auto;
+            font-size: 10pt !important;
+            font-weight: normal !important;
+            background-color: #FFFFC1;
+            margin: 10px;
+            border: 1px solid #ff6a00;
+        }
+
+            #dialog div {
+                margin-bottom: 15px;
+            }
+    </style>
+    <script type="text/javascript">
+        var value = $app.Luser;
+        $(function () {
+            //$($app.fileName + ' .btnPRSearch').hide();
+            $common.loadPRDropdown({ id: 'ddlReqType', Field: 'GetePRTypeList', DispKey: 'CategoryTypesdetails', DispCol: 'CategoryTypesdetails' });
+            $common.loadPRDropdown({ id: 'ddlUserDeptName', Field: 'GetePRUserDeptList', DispKey: 'UserDeptName', DispCol: 'UserDeptName' });
+            $common.loadPRDropdown({ id: 'ddlStatus', Field: 'GetePRStatus', DispKey: 'Status', DispCol: 'Status' });
+            $common.loadPRDropdown({ id: 'ddlCategory', Field: 'GetePRCategory', DispKey: 'PRCategory', DispCol: 'PRCategory' });
+
+            $('#btnPRSearch').click(function () {
+                
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];           
+                var row = '';
+                var err = 0;
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id != "")  {
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($('#' + this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                return false;
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                return false;
+
+                            }
+                        }
+
+                    }
+
+                });
+
+                
+
+                if (err == 1) {
+                    return false;
+                }
+
+                
+                var data1 = [];
+                $.ajax({
+                    url: window.location.origin + '/Purchase/GetQueryFormData',
+                    data: JSON.stringify({ PID: $('#txtPID').val(), UserDeptName: $('#ddlUserDeptName').val(), PRNo: $('#txtPurchaseRequestNo').val(), Category: $('#ddlCategory').val(), ReqType: $('#ddlReqType').val(), Status: $('#ddlStatus').val(), FromDate: $('#txtFromDate').val(), ToDate: $('#txtToDate').val() }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    type: "POST",
+                    async: false,
+                    success: function (jsonResult) {
+                        $app.CheckSessionExpired(jsonResult);
+                        switch (jsonResult.Status) {
+                            case true:
+                                var gridObject = [];
+
+                                var results = JSON.parse(jsonResult.result);
+                                var tblName = "tblePurchaseQueryTemplateEPRS_WF";
+                                //var results = jsonResult.result;  //jsonResult.result;  //JSON.parse(jsonResult.result);
+                                if (results.length > 0) {
+                                    var columnsIn = results[0];
+                                    for (var key in columnsIn) {
+                                        gridObject.push({
+                                            'GridColHeader': key == 'PPID' ? 'Select All' : key,
+                                            'GridcssClass': key == 'Action' ? 'btnDownload' : key == 'AppCode' ? 'nodisp' : ''
+                                        });
+                                    }
+                                    $masterGrid.gridObject = gridObject;
+                                    //$masterGrid.gridData = JSON.parse(jsonResult.result);                                 
+                                    $masterGrid.gridData = results;
+                                    var modelContent = $masterGrid.createTable($masterGrid.gridObject, tblName);
+                                    $('#' + tblName).html('');
+                                    $('#' + tblName).html(modelContent);
+                                    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                                    $('#' + tblName).show();
+                                } else {
+                                    $('#' + tblName).html('');
+                                    $('#' + tblName).html('<i>No Records</i>');
+                                }
+                                break;
+                            case false:
+                                $app.showAlert("Error in Saving", 4);
+                                break;
+                        }
+                       
+                       
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+
+
+                    },
+                    error: function (xhr, errorType, exception) {
+                        var responseText;
+                        $("#dialog").html("");
+                        try {
+                            responseText = jQuery.parseJSON(xhr.responseText);
+                            $("#dialog").append("<div><b>" + errorType + " " + exception + "</b></div>");
+                            $("#dialog").append("<div><u>Exception</u>:<br /><br />" + responseText.ExceptionType + "</div>");
+                            $("#dialog").append("<div><u>StackTrace</u>:<br /><br />" + responseText.StackTrace + "</div>");
+                            $("#dialog").append("<div><u>Message</u>:<br /><br />" + responseText.Message + "</div>");
+                        } catch (e) {
+                            responseText = xhr.responseText;
+                            $("#dialog").html(responseText);
+                        }
+                        $("#dialog").dialog({
+                            title: "jQuery Exception Details",
+                            width: 700,
+                            buttons: {
+                                Close: function () {
+                                    $(this).dialog('close');
+                                }
+                            }
+                        });
+                    }
+
+                });
+
+            });
+
+
+
+            $('.PRDownload').click(function () {
+                
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'PID';
+                var ColVal = '~$PID~';
+                var row = '';
+                var err = 0;
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+                    }
+                    else {
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($('#' + this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                return false;
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                return false;
+
+                            }
+                        }
+
+                    }
+
+                });
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("_Appsel") >= 0) {
+                        if ($('#' + this.id).val() == 0) {
+                            $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 'danger');
+                            $(this).focus();
+                            err = 1;
+                            return false;
+                        }
+                    }
+                });
+
+                if (err == 1) {
+                    return false;
+                }
+
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+                            if (this.id.indexOf("rbtn") >= 0) {
+                                if ($("#" + this.id).prop("checked")) {
+                                    if (Col == "") {
+                                        Col = $("#" + this.id).attr("class");
+                                        ColVal = "~" + $(this).val() + "~";
+                                    } else {
+                                        Col = Col + "," + $("#" + this.id).attr("class");
+                                        ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                    }
+                                }
+
+                            }
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                if (Col == "") {
+                                    Col = this.id.replace('txt', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + this.id.replace('txt', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+                            else if (this.id.indexOf("ddl") >= 0) {
+                                if (Col == "") {
+                                    Col = this.id.replace('ddl', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                }
+                                else {
+                                    Col = Col + "," + this.id.replace('ddl', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+
+                            }
+                        }
+                    }
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+                
+                var data1 = [];
+                $.ajax({
+                    type: 'GET',
+                    url: window.location.origin + '/Purchase/GetQueryReport',
+                    data: { "PID": $('#txtPID').val() },
+                    success: function (data) {
+                        $app.CheckSessionExpired(data);
+                        //var win = window.open();
+                        //win = window.location.origin + '/Purchase/GetQueryReport';
+                        //win.document.write(data);
+                        window.location = window.location.origin + '/Purchase/GetQueryReport'
+                        //window.location.origin = '/Purchase/Download?file=' + data;
+                        //$.ajax({
+                        //    url: window.location.origin + '/Purchase/GetQueryReport',
+                        //    data: { "PID": $('#txtPID').val() },
+                        //    dataType: "json",
+                        //    contentType: "application/json; charset=utf-8",
+                        //    async: false,
+                        //    type: "POST",
+                        //    success: function (jsonResult) {
+
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+
+
+                    },
+                    error: function (xhr, errorType, exception) {
+                        //var responseText;
+                        //$("#dialog").html("");
+                        //try {
+                        //    responseText = jQuery.parseJSON(xhr.responseText);
+                        //    $("#dialog").append("<div><b>" + errorType + " " + exception + "</b></div>");
+                        //    $("#dialog").append("<div><u>Exception</u>:<br /><br />" + responseText.ExceptionType + "</div>");
+                        //    $("#dialog").append("<div><u>StackTrace</u>:<br /><br />" + responseText.StackTrace + "</div>");
+                        //    $("#dialog").append("<div><u>Message</u>:<br /><br />" + responseText.Message + "</div>");
+                        //} catch (e) {
+                        //    responseText = xhr.responseText;
+                        //    $("#dialog").html(responseText);
+                        //}
+                        //$("#dialog").dialog({
+                        //    title: "jQuery Exception Details",
+                        //    width: 700,
+                        //    buttons: {
+                        //        Close: function () {
+                        //            $(this).dialog('close');
+                        //        }
+                        //    }
+                        //});
+                    }
+
+                });
+
+            });
+
+
+        });
+    </script>
+    

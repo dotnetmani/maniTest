@@ -1,0 +1,239 @@
+﻿<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#HouseKeepingRequest">
+                                    SoftServices Report
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="HouseKeepingRequest" class="panel-collapse collapse ">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+
+                                <div class="col-sm-12 col-md-12 HeaderData">
+
+                                    <div class="row inputrow">
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Emp ID</label>
+                                            <input id="txtEmpid" autocomplete="off" class="form-control" type="text" placeholder="Emp ID">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>From Date</label>
+
+                                            <div class="input-group">
+                                                <input id="txtFromDate" autocomplete="off" type="text" class="form-control daterangepicker_Single" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                @*<div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>*@
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>To Date</label>
+
+                                            <div class="input-group">
+                                                <input id="txtToDate" type="text" autocomplete="off" class="form-control daterangepicker_Single" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                @*<div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>*@
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Site Name</label>
+                                            <select id="ddlSite" class="form-control Reqrd"></select>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Request Category</label>
+                                            <select id="HouseKeeping_sltRequestCategory" class="form-control "></select>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Request Type</label>
+                                            <select id="HouseKeeping_sltRequestType" class="form-control ">
+                                                <option value="0">--Select--</option>
+                                                <option value="1">Internal</option>
+                                                <option value="2">External</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>PID No</label>
+                                            <input class="form-control " autocomplete="off" id="txtIntPID" onkeypress="return $validator.IsNumeric(event, this.id);" type="text" maxlength="8" placeholder="Enter PID ">
+                                        </div>
+                                
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Status</label>
+                                            <select id="HouseKeeping_sltStatus" class="form-control S2Opt">
+                                                <option value="">Select</option>
+                                                <option value="Request">Request</option>
+                                                <option value="Pending">Pending</option>
+                                                <option value="Reject">Reject</option>
+                                                <option value="Complete">Complete</option>
+
+                                            </select>
+
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>&nbsp;<label style="color:white">*</label></label><br />
+                                            <button id="btnApprovalReport" class="btn btn-primary btnSend btnApprovalReport" type="button">GET</button>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div id="tblFReport" class="box-body table-responsive left25padding">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+    var Empid = $app.Luser;
+    $(function () {
+
+        // $common.loadPRDropdown({ id: 'HouseKeeping_sltStatus', Field: 'GetePRStatus', DispKey: 'Status', DispCol: 'Status' });
+        $APPmasterGrid.loadSiteList({ id: 'ddlSite' });
+        $common.loadHouseKeeping({ id: 'HouseKeeping_sltRequestCategory' });
+        //$common.loadPRDropdown({ id: 'ddlSite', Field: 'GetPMSSite', DispKey: 'Name', DispCol: 'Name' });
+        
+    });
+    function Load() {
+
+        setTimeout(function () {
+            
+            var ToDate = new Date();
+            var FromDate = new Date();
+            var numberOfDaysToAdd = 60;
+            FromDate.setDate(FromDate.getDate() - numberOfDaysToAdd);
+            ToDate.setDate(ToDate.getDate());
+            $("#txtFromDate").val($custom.Date_Format2(ToDate))
+            $("#txtToDate").val($custom.Date_Format2(ToDate))
+
+        }, 50);
+    }
+
+
+    Load();
+
+    $('.btnApprovalReport').click(function () {
+        debugger
+        var EmpId = typeof $('#txtEmpid').val() == "undefined" ? "" : $('#txtEmpid').val();
+        var PID = typeof $('#txtIntPID').val() == "undefined" ? "" : $('#txtIntPID').val();
+        var Status = typeof $('#HouseKeeping_sltStatus').val() == "undefined" ? "0" : $('#HouseKeeping_sltStatus').val();
+        var FromDate = typeof $('#txtFromDate').val() == "undefined" ? "" : $('#txtFromDate').val();
+        var ToDate = typeof $('#txtToDate').val() == "undefined" ? "" : $('#txtToDate').val();
+        var Site = typeof $('#ddlSite').val() == "undefined" ? "0" : $('#ddlSite').val();
+        var RequestCategory_Type = typeof $('#HouseKeeping_sltRequestCategory').val() == "undefined" ? "0" : $('#HouseKeeping_sltRequestCategory').val();
+        var Request_Type = typeof $('#HouseKeeping_sltRequestType').val() == "undefined" ? "0" : $('#HouseKeeping_sltRequestType').val();
+      
+    if (FromDate == "" || ToDate == "") {
+        $app.showAlert('Please select FromDate and ToDate', 4);
+        $('#txtFromDate').focus();
+        $('#txtToDate').focus();
+        return false;
+    }
+    //if (Site == "0") {
+    //    $app.showAlert('Please select site', 4);
+    //    $('#ddlSite').focus();
+    //    return false;
+    //}
+    $(".overlay").show();
+    $.ajax({
+        url: window.location.origin + "/Application/GetHouseKeepingReport",
+      
+      
+        //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+        data: JSON.stringify({
+            EmpId: EmpId, PID: PID, Status: Status, FromDate: FromDate, ToDate: ToDate,Site:Site, RequestCategory_Type: RequestCategory_Type, Request_Type: Request_Type
+            
+        }),
+        dataType: "json",
+        contentType: "application/json",
+        type: "POST",
+        success: function (jsonResult) {
+                
+            switch (jsonResult.Status) {
+                case true:
+                    var gridObject = [];
+                    var results = JSON.parse(jsonResult.result);
+                    if (results.length > 0) {
+                        var columnsIn = results[0];
+                        for (var key in columnsIn) {
+                            if ($(window).width() < 600) {
+                                gridObject.push({
+                                    'GridColHeader': key,
+                                    'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'Downonly' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'Empid' ? 'nodisp' : ''
+                                });
+                            }
+                            else {
+                                gridObject.push({
+                                    'GridColHeader': key,
+                                    'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'Downonly' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'EligibleAccess' ? 'nodisp' : ''
+                                });
+
+                            }
+                        }
+                        $masterGrid.gridObject = gridObject;
+                        $masterGrid.gridData = JSON.parse(jsonResult.result);
+                        var modelContent = $masterGrid.createTable($masterGrid.gridObject, "tblFReport");
+                        $('#tblFReport').html('');
+                        $('#tblFReport').html(modelContent);
+                        $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                    } else {
+                        $('#tblFReport').html('');
+                        $('#tblFReport').html('<i>No Records</i>');
+                    }
+                    break;
+                case false:
+                    $app.showAlert("Error in Saving", 4);
+                    break;
+            }
+        },
+        error: function (msg) {
+
+            // $('#Progress').modal('toggle');  //Hide Progress
+        },
+        complete: function () {
+            //  $('#Progress').modal('toggle');  //Hide Progress
+            if ($(window).width() < 600) {
+                $('.dataTables_filter').addClass('nodisp');
+
+            } else {
+                $('.dataTables_filter').removeClass('nodisp');
+            }
+            $(".overlay").hide();
+        }
+
+    });
+
+    });
+
+
+    </script>
+
+

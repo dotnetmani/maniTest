@@ -1,0 +1,217 @@
+﻿@{
+    ViewBag.Title = "GenericWF";
+}
+
+
+
+
+
+<div class="form-group col-xs-3 left_right_2padding Emp">
+    <label>Application<label style="color: red">*</label></label>
+    <input type="text" class="form-control Reqrd application" maxlength="100" tabindex="1" id="txtEmpid" placeholder="Enter the Application">
+</div>
+<div class="form-group col-xs-3 left_right_2padding Emp">
+    <label>AppName<label style="color: red">*</label></label>
+    <input type="text" class="form-control Reqrd appName" maxlength="100" tabindex="1" id="txtEmpid" placeholder="Enter the AppName">
+</div>
+<div class="form-group col-xs-3 left_right_2padding Emp">
+    <label>FormID<label style="color: red">*</label></label>
+    <input type="text" class="form-control Reqrd formID" value="commonapp" maxlength="100" tabindex="1" id="txtEmpid" placeholder="Enter the FormID">
+</div>
+<div class="form-group col-xs-3 left_right_2padding Emp">
+    <label>ISJsonColumn</label>
+    <input type="text" class="form-control  ISJsonColumn" value="1" maxlength="100" tabindex="1" id="txtEmpid" placeholder="Enter the ISJsonColumn">
+</div>
+<div class="form-group col-xs-3 left_right_2padding Emp">
+    <div id="NewAppId"> </div>
+    
+</div>
+<div class="form-group col-xs-3 left_right_2padding Emp">
+    <label>AppID <label style="color: red">*</label></label>
+    <input type="text" class="form-control  AppID" value="" maxlength="100" tabindex="1" id="txtAppID" placeholder="Enter the AppID">
+</div>
+
+ <div class="form-group col-xs-3 left_right_2padding">
+        <div class="spname nodisp">NewApp_Sp_Generic</div>
+        <div class="parameter nodisp">Application@application)~AppName@appName)~FormID@formID)~ISJsonColumn@ISJsonColumn)</div>
+
+
+        <div class="sapp nodisp">tos</div>
+        <label>&nbsp;</label>
+        <button id="btnNewAppIDbtn" class="btn btn-block btn-success btnNewAppIDbtn">NewAppID</button>
+    </div>
+
+
+<div class="form-group col-xs-3 left_right_2padding Emp">
+
+    <button id="btnWF" class="btn btn-danger">Ceate PID</button>
+
+    <button id="btnWF1" class="btn btn-danger">Get PID Status</button>
+</div>
+
+
+    @Scripts.Render("~/admin-lte/js/custom.js")
+@Scripts.Render("~/Scripts/OpexWF-1.0.1.js");
+
+    <script>
+        var value = $app.Lrole;
+        $("#NewAppId").html("");
+
+
+
+        $('#btnWF').click(function () {
+
+            var ParamData = { pid: "23303384", tid: "2", Taskname: "" }
+            url = 'http://10.208.38.19:8013/api/DBContex/Getbudgetappdet';
+
+            $OpexWF.GenApiData1(url, ParamData);
+            
+            $(".overlay").show();
+            $.ajax({
+
+                url: window.location.origin + '/CommonWF/GetPID',
+                data: JSON.stringify({ strAppID: $("#txtAppID").val() }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                success: function (jsonResult) {
+
+                    
+                    $app.showAlert(jsonResult.result, 2);
+                    $(".overlay").hide();
+
+                },
+                complete: function () {
+                    $(".overlay").hide();
+
+                },
+                error: function () {
+                    $(".overlay").hide();
+                }
+            });
+
+
+        });
+
+        $('#btnWF1').click(function () {
+            
+
+            $.ajax({
+
+                url: window.location.origin + '/CommonWF/PID_Status',
+                data: JSON.stringify({}),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                success: function (jsonResult) {
+
+                },
+                complete: function () {
+
+
+                },
+                error: function () {
+
+                }
+            });
+
+
+        });
+
+        //$('.btnNewAppIDbtn').click(function () {
+        //    
+
+        //    $("#NewAppId").html("");
+
+        //    var Panel = $(this).attr('id').replace("btn", "");
+        //    var spname = $('.spname').text().trim();
+        //    var parameter = $('.parameter').text().trim();
+        //    var Serviceapp = $('.sapp').text().trim();
+        //    parameter = parameter.replace('application)', $($app.fileName + ' .application').val() == undefined ? '' : $($app.fileName + ' .application').val())
+        //    parameter = parameter.replace('appName)', $($app.fileName + ' .appName').val() == undefined ? '' : $($app.fileName + ' .appName').val())
+        //    parameter = parameter.replace('formID)', $($app.fileName + ' .formID').val() == undefined ? '' : $($app.fileName + ' .formID').val())
+
+        //    $(".overlay").show();
+
+        //    $.ajax({
+        //        url: window.location.origin + "/Application/Dynamicaccess",
+        //        //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+        //        data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: Serviceapp }),
+        //        dataType: "json",
+        //        contentType: "application/json",
+        //        type: "POST",
+        //        success: function (jsonResult) {
+        //            
+        //            $app.CheckSessionExpired(jsonResult);
+        //            switch (jsonResult.Status) {
+        //                case true:
+        //                    var gridObject = [];
+        //                    var results = JSON.parse(jsonResult.result);
+                           
+        //                    if (results.length > 0) {
+        //                        $("#NewAppId").html("New AppID IS : " + results[0].id);
+        //                    }
+        //                    break;
+        //                case false:
+        //                    $app.showAlert("Error in Saving", 4);
+        //                    break;
+        //            }
+        //        },
+        //        error: function (jqXHR, textStatus, errorThrown) {
+        //            
+        //            console.log(errorThrown);
+        //            $(".overlay").hide();
+        //        },
+        //        complete: function () {
+
+        //            $(".overlay").hide();
+        //        }
+
+        //    });
+
+        //});
+
+
+        $('.btnNewAppIDbtn').click(function () {
+
+
+            $("#NewAppId").html("");   
+
+            $(".overlay").show();
+            $.ajax({
+
+                url: window.location.origin + '/CommonWF/GetNewAppID',
+                data: JSON.stringify({
+                    Application: $($app.fileName + ' .application').val(),
+                    AppName: $($app.fileName + ' .appName').val(),
+                    FormID: $($app.fileName + ' .formID').val(),
+                    ISJsonColumn: $($app.fileName + ' .ISJsonColumn').val()
+
+           
+                }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                success: function (jsonResult) {
+
+
+                    $("#NewAppId").html(jsonResult.result);
+                    
+                    $app.showAlert(jsonResult.result, 2);
+                    $(".overlay").hide();
+
+                },
+                complete: function () {
+                    $(".overlay").hide();
+
+                },
+                error: function () {
+                    $(".overlay").hide();
+                }
+            });
+        });
+
+    </script>

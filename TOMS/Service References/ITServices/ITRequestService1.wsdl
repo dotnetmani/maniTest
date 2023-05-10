@@ -1,0 +1,841 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="ThrowInternetEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="main" type="tns:CReqMainEmail" />
+            <s:element minOccurs="0" maxOccurs="1" name="detail" type="tns:CReqDetail" />
+            <s:element minOccurs="0" maxOccurs="1" name="approveLogs" type="tns:ArrayOfCApproveLog" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CReqMainEmail">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CReqMainEmailEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CReqMainEmailEntity">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CSpecialTask">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ReqNO" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Area" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Factory" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="BG" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Category" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqNote" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Account" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="OldAccount" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmailNotesType" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmailNotesStyle" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmailNotes" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmailApporvel" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmailCopy" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmailAgent" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="JoinEmailManage" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="FilterFlag" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="LastEditBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="LastEditDt" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="RowGuid" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ApporvelDirectorEmail" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CSpecialTask">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:AbstractTask" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="AbstractTask" abstract="true">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WorkflowObj">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="TaskDeptNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="preProcessMethod" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="endProcessMethod" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="RoleName" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsSendMail" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="EMailTemplate" type="tns:CEmailTemplate" />
+              <s:element minOccurs="0" maxOccurs="1" name="searchStrategy" type="tns:SearchUserStrategy" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WorkflowObj">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ModelName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FolderName" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CEmailTemplate">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CEmailTemplateEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CEmailTemplateEntity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="TemplateID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="TemplateName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Content" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TemplateType" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreaDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="CreaEmp" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="EditDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="EditEmp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailLang" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="NewCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ModelEmailTemplates" type="tns:ArrayOfCModelEmailTemplate" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfCModelEmailTemplate">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CModelEmailTemplate" nillable="true" type="tns:CModelEmailTemplate" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CModelEmailTemplate">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CModelEmailTemplateEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CModelEmailTemplateEntity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="RowID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Type" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ModelName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreaDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="CreaEmp" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="EditDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="EditEmp" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TemplateID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SearchUserStrategy" abstract="true" />
+      <s:complexType name="ReqPhotoRecordMainEntity">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CSpecialTask">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ReqNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmpNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmpName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Position" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Grade" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FeeCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqDeptName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Fax" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="NeedDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="Priority" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="DirectorNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EngineerNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EngineerPhone" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ActionDetail" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ApproveBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ApproveDt" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="RowGuid" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ApproveStatus" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="NewCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqMain" type="tns:CReqMain" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CReqMain">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CReqMainEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CReqMainEntity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqNO" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="CreateBy" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqType" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Type" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="NewCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqEmailWWWs" type="tns:ArrayOfCReqEmailWWW" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqMainWWWs" type="tns:ArrayOfCReqMainWWW" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqMainEmails" type="tns:ArrayOfCReqMainEmail" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqDetails" type="tns:ArrayOfCReqDetail" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqSpecialMains" type="tns:ArrayOfCReqSpecialMain" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqSpecialDetails" type="tns:ArrayOfCReqSpecialDetail" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqCommNets" type="tns:ArrayOfCReqCommNet" />
+          <s:element minOccurs="0" maxOccurs="1" name="CMPOMains" type="tns:ArrayOfReqCMPOMain" />
+          <s:element minOccurs="0" maxOccurs="1" name="CMPODetails" type="tns:ArrayOfReqCMPODetail" />
+          <s:element minOccurs="0" maxOccurs="1" name="PhotoRecordMains" type="tns:ArrayOfReqPhotoRecordMain" />
+          <s:element minOccurs="0" maxOccurs="1" name="PhotoRecordDetails" type="tns:ArrayOfReqPhotoRecordDetail" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfCReqEmailWWW">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CReqEmailWWW" nillable="true" type="tns:CReqEmailWWW" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CReqEmailWWW">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CReqEmailWWWEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CReqEmailWWWEntity">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CSpecialTask">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ReqNO" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Area" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Factory" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="BG" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Deputy" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DeputyPhone" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Director" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DirectorName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ITManager" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CMManager" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="HRManager" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ApproveBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ApproveDt" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="LastEditBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="LastEditDt" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ApproveStatus" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="RowGuid" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfCReqMainWWW">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CReqMainWWW" nillable="true" type="tns:CReqMainWWW" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CReqMainWWW">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CReqMainWWWEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CReqMainWWWEntity">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CSpecialTask">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ReqNO" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Area" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Factory" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="BG" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Category" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqNote" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqLevel" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="GetTypes" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="LastEditBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="LastEditDt" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="RowGuid" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfCReqMainEmail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CReqMainEmail" nillable="true" type="tns:CReqMainEmail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfCReqDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CReqDetail" nillable="true" type="tns:CReqDetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CReqDetail">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CReqDetailEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CReqDetailEntity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqNO" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReturnNO" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmpNO" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmpName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Duty" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Longevity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FeeCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqDept" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Phone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Mobilephone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NotesID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Location" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="VerifyCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProcessStatus" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FinishedDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field4" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field5" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RowGuid" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BUCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfCReqSpecialMain">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CReqSpecialMain" nillable="true" type="tns:CReqSpecialMain" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CReqSpecialMain">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CReqSpecialMainEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CReqSpecialMainEntity">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CSpecialTask">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ReqNO" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Area" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Factory" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="BG" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Category" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Priority" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="Director" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DirectorName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ITManager" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CMManager" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="HRManager" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ITPrincial" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ITPrincialPhone" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ApproveBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ApproveDt" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="LastEditBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="LastEditDt" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="RowGuid" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ITPrincialName" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ApproveStatus" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfCReqSpecialDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CReqSpecialDetail" nillable="true" type="tns:CReqSpecialDetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CReqSpecialDetail">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CReqSpecialDetailEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CReqSpecialDetailEntity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="BG" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Category" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqItem" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field4" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field5" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field6" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field7" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field8" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field9" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqNote" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExpiryDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DisposedNotes" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NewAimip" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RowGuid" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqNO" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SeqNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field10" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field11" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Field12" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfCReqCommNet">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CReqCommNet" nillable="true" type="tns:CReqCommNet" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CReqCommNet">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CReqCommNetEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CReqCommNetEntity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SeqNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqCategory" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqItem" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BreakExt" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UnitCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Qty" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastEditDt" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastEditBy" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RowGuid" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqNO" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PhoneFuncSett" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfReqCMPOMain">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ReqCMPOMain" nillable="true" type="tns:ReqCMPOMain" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ReqCMPOMain">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ReqCMPOMainEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ReqCMPOMainEntity">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CSpecialTask">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ReqNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="BG" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Area" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Factory" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqDept" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqDeptName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="WorkPlace" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmpNO" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmpName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Position" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Grade" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FeeCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DeputyNO" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DeputyName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DeputyPhone" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DirectorNO" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DirectorName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DirectorPosition" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ApproveBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ApproveDt" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ApproveStatus" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreaDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="CreaEmp" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AD" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ComputerName" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="EditDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="EditEmp" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DirectorEmail" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="BUCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfReqCMPODetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ReqCMPODetail" nillable="true" type="tns:ReqCMPODetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ReqCMPODetail">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ReqCMPODetailEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ReqCMPODetailEntity">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="RowGuid" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PortType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PortOtherTypeDesc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PortPower" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DoType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqNote" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqAddNote" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqChangeNote" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Priority" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceBeginDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceEndDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="UseTime" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EngineerNO" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EngineerName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ITRecord" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="USBStartTime" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="USBEndTime" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="USBCopyCount" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="USBCopySize" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Mac" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfReqPhotoRecordMain">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ReqPhotoRecordMain" nillable="true" type="tns:ReqPhotoRecordMain" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ReqPhotoRecordMain">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ReqPhotoRecordMainEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfReqPhotoRecordDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ReqPhotoRecordDetail" nillable="true" type="tns:ReqPhotoRecordDetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ReqPhotoRecordDetail">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ReqPhotoRecordDetailEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ReqPhotoRecordDetailEntity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SeqNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServiceItem" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Memo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RowGuid" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastEditBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastEditDt" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="NewCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CReqNotesMainEntity">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CSpecialTask">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ReqNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Area" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="BG" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Factory" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqDept" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqDeptName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FeeCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Deputy" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DeputyPhone" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DirectorNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ApproveBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ApproveDt" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ApproveStatus" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreaDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="CreaEmp" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="EditDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="EditEmp" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="BUCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DirectorEmail" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ApproverDirectorEmail" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DivApprover" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ITApprover" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InfoSecApprover" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="GMApprover" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqMain" type="tns:CReqMain" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReqNotesDetails" type="tns:ArrayOfCReqNotesDetail" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfCReqNotesDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CReqNotesDetail" nillable="true" type="tns:CReqNotesDetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CReqNotesDetail">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CReqNotesDetailEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CReqNotesDetailEntity">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ReqNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DoType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmpNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmpName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Position" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Phone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReqEmail" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CopyToEmail" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MailType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailApporvel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailCopy" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailInCopy" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailAgent" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="JoinEmailManage" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="Size" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Other1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Other2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Other3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Memo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="StatusID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PDSSReqNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PDSSGetDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="OverDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreaDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="CreaEmp" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="EditDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="EditEmp" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="RowID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="VerifyCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NotesFolder" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NotesServer" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="StartDateWebmail" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpiryDateWebmail" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="AttachAdd1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AttachAdd2" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Ensky" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CReqNotesMain">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:CReqNotesMainEntity" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfCApproveLog">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CApproveLog" nillable="true" type="tns:CApproveLog" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CApproveLog">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ApproverID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ApproverDisName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ApproveStatusName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ApproveComment" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ApproveRemark" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TaskDesc" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ApproveDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="RowID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NewCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewAdded" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDeleted" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AddedOrderNo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CallerLanguage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ThrowInternetEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ThrowInternetEmailResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ThrowWWW">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="main" type="tns:CReqMainWWW" />
+            <s:element minOccurs="0" maxOccurs="1" name="detail" type="tns:CReqDetail" />
+            <s:element minOccurs="0" maxOccurs="1" name="approveLogs" type="tns:ArrayOfCApproveLog" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ThrowWWWResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ThrowWWWResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ThrowSuperNotes">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="main" type="tns:CReqNotesMain" />
+            <s:element minOccurs="0" maxOccurs="1" name="detail" type="tns:CReqNotesDetail" />
+            <s:element minOccurs="0" maxOccurs="1" name="approveLogs" type="tns:ArrayOfCApproveLog" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ThrowSuperNotesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ThrowSuperNotesResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ThrowInternetEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:ThrowInternetEmail" />
+  </wsdl:message>
+  <wsdl:message name="ThrowInternetEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:ThrowInternetEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="ThrowWWWSoapIn">
+    <wsdl:part name="parameters" element="tns:ThrowWWW" />
+  </wsdl:message>
+  <wsdl:message name="ThrowWWWSoapOut">
+    <wsdl:part name="parameters" element="tns:ThrowWWWResponse" />
+  </wsdl:message>
+  <wsdl:message name="ThrowSuperNotesSoapIn">
+    <wsdl:part name="parameters" element="tns:ThrowSuperNotes" />
+  </wsdl:message>
+  <wsdl:message name="ThrowSuperNotesSoapOut">
+    <wsdl:part name="parameters" element="tns:ThrowSuperNotesResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ITRequestServiceSoap">
+    <wsdl:operation name="ThrowInternetEmail">
+      <wsdl:input message="tns:ThrowInternetEmailSoapIn" />
+      <wsdl:output message="tns:ThrowInternetEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ThrowWWW">
+      <wsdl:input message="tns:ThrowWWWSoapIn" />
+      <wsdl:output message="tns:ThrowWWWSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ThrowSuperNotes">
+      <wsdl:input message="tns:ThrowSuperNotesSoapIn" />
+      <wsdl:output message="tns:ThrowSuperNotesSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ITRequestServiceSoap" type="tns:ITRequestServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ThrowInternetEmail">
+      <soap:operation soapAction="http://tempuri.org/ThrowInternetEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ThrowWWW">
+      <soap:operation soapAction="http://tempuri.org/ThrowWWW" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ThrowSuperNotes">
+      <soap:operation soapAction="http://tempuri.org/ThrowSuperNotes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ITRequestServiceSoap12" type="tns:ITRequestServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ThrowInternetEmail">
+      <soap12:operation soapAction="http://tempuri.org/ThrowInternetEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ThrowWWW">
+      <soap12:operation soapAction="http://tempuri.org/ThrowWWW" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ThrowSuperNotes">
+      <soap12:operation soapAction="http://tempuri.org/ThrowSuperNotes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ITRequestService">
+    <wsdl:port name="ITRequestServiceSoap" binding="tns:ITRequestServiceSoap">
+      <soap:address location="http://itsign.efihmb.com/ITService/LFWebService/ITRequestService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ITRequestServiceSoap12" binding="tns:ITRequestServiceSoap12">
+      <soap12:address location="http://itsign.efihmb.com/ITService/LFWebService/ITRequestService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

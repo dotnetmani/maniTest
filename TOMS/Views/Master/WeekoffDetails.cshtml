@@ -1,0 +1,224 @@
+﻿
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_WeekoffDetails">
+                                    Weekoff Scheme Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_WeekoffDetails" class="panel-collapse collapse">
+
+                            <div class="box-header">                                
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Emp. ID</label>
+                                    <input class="form-control" id="txtWeekoffDetailsEmpid" type="text" placeholder="Enter Employee ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnWeekoffDetails" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+
+                                <!-- /.box-header -->
+                                <div id="tblWeekoffDetails" class="box-body table-responsive left25padding">
+
+                                </div>
+                            </div>
+                    </div>
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_WeekoffNewEntry">
+                                    Weekoff Scheme upload
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_WeekoffNewEntry" class="panel-collapse collapse">
+                            <div class="box-header">
+                                @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblP_WeekoffNewEntry" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>  
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_WeekoffuploadDetails">
+                                    Weekoff Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_WeekoffuploadDetails" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Emp. ID</label>
+                                    <input class="form-control" id="txtWeekoffuploadDetailsEmpid" type="text" placeholder="Enter Employee ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>From Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtWeekoffuploadDetailsfromdate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>To Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtWeekoffuploadDetailstodate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div> 
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnWeekoffuploadDetails" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblWeekoffuploadDetails" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>       
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_WeekoffUpload">
+                                    Weekoff Upload
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_WeekoffUpload" class="panel-collapse collapse">
+                            <div class="box-header">
+                                @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblWeekoffUpload" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>       
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_WeekoffcancelDetails">
+                                    Weekoff Cancellation Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_WeekoffcancelDetails" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Emp. ID</label>
+                                    <input class="form-control" id="txtWeekoffcancelDetailsEmpid" type="text" placeholder="Enter Employee ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>From Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtWeekoffcancelDetailsfromdate" disabled>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>To Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtWeekoffcancelDetailstodate" disabled>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnWeekoffcancelDetails" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblWeekoffcancelDetails" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>      
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_WeekoffCancel">
+                                    Weekoff Cancellation upload
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_WeekoffCancel" class="panel-collapse collapse">
+                            <div class="box-header">
+                                @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblWeekoffCancel" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>               
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script>
+    $common.loadLockDate({ id: 'txtWeekoffuploadDetailsfromdate', tbName: 'From' });
+    $common.loadLockDate({ id: 'txtWeekoffuploadDetailstodate', tbName: 'To' });
+    $('#txtWeekoffcancelDetailsfromdate').val($('#txtWeekoffuploadDetailsfromdate').val());
+    $('#txtWeekoffcancelDetailstodate').val($('#txtWeekoffuploadDetailstodate').val());
+
+ var value = $app.Lrole;
+    
+    if (value == "USER" || value.substr(0, 3)=='WIN') {
+        $('.BulkProcess').html('');
+    }
+
+    var value1 = $app.Luser;
+    $('[id*="Empid"]').val(value1);
+</script>

@@ -1,0 +1,991 @@
+﻿@*<script src="~/Js/excelimport.js"></script>*@
+<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_InternalSalesTemp_WF">
+                                    Booking Information
+                                </a>
+
+                            </h4>
+                        </div>
+                        <div id="P_InternalSalesTemp_WF" class="panel-collapse collapse">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+                                <div class="col-sm-12 col-md-12 EmpInfo">
+                                    <div class="row">
+
+                                        @*<div class="row">
+                                                <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                                    <label class="fnt17">Dept Name : &nbsp;</label>
+                                                    <label id="lblApplicantDeptName"></label>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                                    <label class="fnt17">BU : &nbsp;</label>
+                                                    <label id="lblApplicantBU"></label>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-md-4 enbborder ">
+                                                    <label class="fnt17">Apply Date : &nbsp;</label>
+                                                    <label id="lblRequestDate"></label>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                                    <label class="fnt17">Applicant ID : &nbsp;</label>
+                                                    <label id="lblApplicantID"></label>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-md-6 enbborder">
+                                                    <label class="fnt17">Applicant Name : &nbsp;</label>
+                                                    <label id="lblApplicantName"></label>
+                                                </div>
+                                            </div>*@
+                                    </div>
+                                </div>
+                                <div id="Notice" class="form-control col-md-12" style="text-align: center;">
+                                    <span id="UcNotice1_labSubject" style="font-size:X-Large;">Terms & Conditions------Please Read Carefully</span>
+                                </div>
+                                @*height: 328px;*@
+                                <div id="UcNotice1Desc" style="margin-top: 0px; margin-bottom: 0px;  overflow: auto;" class="form-control col-md-12">
+                                    1.  This sale of Phones are entitled only for the on-roll Employees of RSMIPL for their personal use.
+                                    <br />
+                                    <br />
+                                    2.	Employee shall make the payment for the said phones only through online and after written confirmation from RSMIPL's nominated person. Employee shall collect the said phones only from RSMIPL's nominated person after producing appropriate payment proof.
+                                    <br />
+                                    <br />
+                                    3.	Employee's shall not commercially trade in the said phones and or make profit out of the same in any manner.
+                                    <br />
+                                    <br />
+                                    4.	In case employees offer said phones to any of their Relatives or Friends, then employee shall ensure that recipient does not allow the same to be traded commercially or make profit out of the same in any manner.
+                                    <br />
+                                    <br />
+                                    5.	Employees found guilty for breach of these terms and conditions, the same will be treated as misconduct.
+                                    <br />
+                                    <br />
+                                    6.	Warranty for the said phones is not applicable since the said phones are sold on "as is where is condition" and as such Brand Owner / RSMIPL is not responsible for any nature of Defects in the said phones.
+                                    <br />
+                                    <br />
+                                    7.	Complaints if any in the said phones arising within 7 days of purchase only will be entertained and in which case, please contact only the nominated person of RSMIPL.
+                                    <br />
+                                    <br />
+                                    8.	RSM will not buy back/exchange the said phones /refund the price under any circumstances including for defects.
+                                    <br />
+                                    <br />
+                                    9.	The sales are only for limited period
+                                    <br />
+                                    <br />
+                                    10.	This terms and conditions are subject to changes.
+                                </div>
+                                <div class="form-control" id="Notice1">
+                                    <input id="UcNotice1_chkOK" type="checkbox" name="UcNotice1$chkOK"><label for="UcNotice1_chkOK">I have read and agree with the above mentioned. </label>
+                                </div>
+                                <div id="DataShow">
+                                    <div id="GetSalesPurhchaseDataInfo" style="font-size: 25px; color: blue;text-align:center" class="box-body table-responsive center">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-12 HeaderData">
+                                    <div class="row inputrow">
+                                        <div class="form-group col-sm-12 col-md-2 left_right_2padding hide">
+                                            <input class="form-control Reqrd" id="Empid" type="text" placeholder="">
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-2 left_right_2padding hide">
+                                            <input class="form-control Reqrd" id="txtLabourCategory" type="text" placeholder="">
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+
+                                <div id="RequestPage">
+
+                                    <div id="InternalSalesPlan">
+
+                                        <div class="col-sm-12 col-md-12 prheadercss InternalSales">
+                                            <div id="GetInternalSalesPlan" class="table-responsive">
+                                            </div>
+
+                                            @*<div style="float: left; font-style: italic; font-size:large; color:red; padding-left: 45%;" id="dvReqInfo">
+                                                    <span>No Sales Plan<label id="lblerror" style="color:Red;"></label></span>
+                                                </div>*@
+
+                                        </div>
+
+
+                                    </div>
+                                    <br />
+                                    <div id="ReqPage" class="box-header prheadercss">
+
+                                        <div style="background-color: #419D78; color: white; font-size: 25px; text-align: center;">Booking Time left = <span id="timer"></span></div>
+
+                                        <div class="row inputrow center" style="padding-left: 32%;">
+                                            <div class="form-group col-md-2 col-md-offset-3 hide">
+                                                <label>Available Qty<label></label></label>
+                                                <input id="tdAvlQty" style="background-color: #003b7f; color: White; text-align: center;" disabled class="form-control Reqrd" type="text">
+                                            </div>
+
+
+                                            <div class="form-group col-md-3 col-md-offset-3">
+                                                <label>Already Purchased Qty<label></label></label>
+                                                <input id="tdTotalbook" style="background-color: #003b7f; color: White; text-align: center; " disabled class="form-control Reqrd" type="text">
+                                            </div>
+
+
+                                            <div class="form-group col-md-3 col-md-offset-3">
+                                                <label>Purchase Request Qty<label></label></label>
+                                                <input id="tdTotalQty" style="background-color: #003b7f; color: White; text-align: center; " disabled class="form-control Reqrd" type="text" readonly>
+                                            </div>
+
+
+                                            <div class="form-group col-md-3 col-md-offset-3">
+                                                <label>Payable Amount<label></label></label>
+                                                <input id="tdTotalAmt" style="background-color: #003b7f; color: White; text-align: center; " class="form-control" type="text" readonly>
+                                            </div>
+
+                                        </div>
+
+                                        <div style="background-color: cyan; padding-left: 1%;">
+                                            <h6>1.'PID No' should be mention in the Bank transaction.</h6>
+                                        </div>
+                                        <div style="background-color: #FFFF00; padding-left: 1%;">
+                                            <h6>2.Booking can't be consider as 'Purchase Confirmation', if the payment is not done in next 1 Hour and the booking will be elapsed.</h6>
+                                        </div>
+                                        @*<img  id="img_ex" alt="Example" src="admin-lte/img/PayAlert.png" />*@
+                                        @*<div style="background-color: ivory; padding-left: 1%;">
+                                                <h6>3.Please collect the mobile after 2 working days from the warehouse post Finance approval completion.</h6>
+                                            </div>*@
+
+                                        <br />
+                                        <div style="padding-left: 1%;">
+                                            <div id="DivApporver" class="DivApporver" style="display: none;">
+                                                @Html.Partial("~/Views/Workflow/ApproverLevel.cshtml")
+                                            </div>
+                                        </div>
+
+                                        <div class="row inputrow">
+                                            <div class="col-md-6 ">
+                                            </div>
+
+                                            <div class="form-group col-md-6 col-md-offset-3">
+                                                <button id="btnSalesSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;BOOK</button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="ApprovePage" class="nodisp">
+
+
+                                    <h5 class="box-title text-center">Request Details</h5>
+                                    <div id="DataShow">
+                                        <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
+                                        </div>
+                                    </div>
+
+                                    <h5 class="box-title text-center">Purchase Details</h5>
+                                    <div id="DataShow">
+                                        <div id="GetSalesPurhchaseData" class="box-body table-responsive left25padding">
+                                        </div>
+                                    </div>
+
+
+                                    <h5 class="box-title text-center">Approve History</h5>
+                                    <div id="HistoryData">
+                                        @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
+                                    </div>
+                                    <div class="ApproverUC">
+                                        @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
+                                    </div>
+                                    <br />
+                                    <br />
+                                    <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+
+                                    <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+    <input type="hidden" id="htnAppID" value="InternalSales" />
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+    $('.lod').hide();
+   // $('#dvReqInfo').hide();
+    var value = $app.Luser;
+    $('#Empid').val(value);
+    $('#RequestPage').hide();
+    $('.HeaderData').hide();
+    $('#UcNotice1_chkOK').click(function () {
+        if ($app.WFSingle != "Yes") {
+            if ($(this).prop("checked") == true) {
+
+                if ($('#txtLabourCategory').val() != "RL") {
+
+                    $app.showAlert('Internal Sales Applicable for RL only.', 3);
+                    $(this).focus();
+
+                }
+                else {
+                    GetPlan();
+                    document.getElementById('timer').innerHTML = 005 + ":" + 00;
+                    startTimer();
+                    $('.HeaderData').show();
+                    $('#RequestPage').show();
+                }
+            }
+            else if ($(this).prop("checked") == false) {
+
+                $('.HeaderData').hide();
+                $('#RequestPage').hide();
+            }
+        }
+
+    });
+
+    if ($app.WFSingle != "Yes")
+    {
+        function minmax(value, min, max) {
+            if (parseInt(value) < min || isNaN(parseInt(value)))
+            {
+                return '';
+            }
+            else if (parseInt(value) > max) {
+                return max;
+                $app.showAlert('This is your allocated qty', 3);
+            }
+            else
+            {
+                return value;
+            }
+        }
+    }
+
+    function GetEmpInfo() {
+        var value = $app.Luser;
+
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Application/GetApplicantInformation',
+            data: { "Empid": value },
+            async: false,
+            success: function (jsonResult) {
+                var out = JSON.parse(jsonResult.result[0]);
+
+                //Information about Employee
+                var info = JSON.parse(jsonResult.result[2]);
+                $.each(info, function (index, Master) {
+                    for (var key in Master) {
+                        $('#lbl' + key).text(Master[key]);
+                        $('#txt' + key).val(Master[key]);
+                    }
+                });
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+                if ($('#txtLabourCategory').val() != "RL") {
+
+                    $app.showAlert('Internal Sales Applicable for RL only.', 3);
+                    $('#home').click();
+
+                }
+            }
+        });
+
+    }
+
+    function GetPlan() {
+        var value = $app.Luser;
+
+        $.ajax({
+            url: window.location.origin + '/Application/GetInternalSalesPlan',
+            data: JSON.stringify({ Empid: value }),
+            dataType: "json",
+            contentType: "application/json",
+            async: false,
+            type: "POST",
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+
+                var info = JSON.parse(jsonResult.result[0]);
+                var K_Data = JSON.parse(jsonResult.result[0]);
+                if (K_Data.length > 0) {
+                    gridObjectData = [];
+                    var columnsIn = K_Data[0];
+                    for (var key in columnsIn) {
+                        gridObjectData.push({
+                            'GridColHeader': key,
+                            'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : (key == 'ID' || key == 'RowID' || key == 'EmpFreezeQty' || key == 'ModelFreezeQty' || key == 'PurchasedQty') ? 'nodisp' : key == 'PID' ? 'selectColumn' : ''
+                        });
+                    }
+
+                    //
+                    if ($app.WFSingle != "Yes") {
+                        $app.WFTask_Name = "Internal Sales"; //for enable textbox
+                    }
+                    $masterGrid.gridObject = gridObjectData;
+                    $masterGrid.gridData = K_Data;
+                    var modelContent = $masterGrid.createTable($masterGrid.gridObject, 'GetInternalSalesPlan');
+                    $('#GetInternalSalesPlan').html('');
+                    $('#GetInternalSalesPlan').html(modelContent);
+                    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                    var RowsDateCheck = $("#tblMasterGirdGetInternalSalesPlan").dataTable().fnGetNodes();
+
+                    for (i = 0; i < RowsDateCheck.length; i++) {
+                        $(RowsDateCheck[i]).find("td:nth-child(1)").addClass("SNo" + $(RowsDateCheck[i]).find("td:nth-child(1)").html());
+                    }
+                }
+                else {
+                    $('#GetInternalSalesPlan').html('');
+                    $('#GetSalesPurhchaseDataInfo').html('<i class="latin">***Internal sales plan will be given to authorized user with in the specified time***</i>');
+                    $('#GetInternalSalesPlan').remove();
+                    $('#GetInputData').remove();
+                    $('#ReqPage').remove();
+
+                    //$app.showAlert('No Internal Sales Available.', 4);
+                    //$('#home').click();
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+                $('#tblMasterGirdGetInternalSalesPlan_filter').slideUp();
+                $('#tblMasterGirdGetInternalSalesPlan_length').slideUp();
+                $('#tblMasterGirdGetInternalSalesPlan_paginate').slideUp();
+                $('#tblMasterGirdGetInternalSalesPlan').DataTable().page.len(-1).draw();
+                $('#tblMasterGirdGetInternalSalesPlan_info').slideUp();
+                $('.dt-buttons').hide();
+                //$('#tblMasterGirdGetInternalSalesPlan tr:last').after('<tr style="width: 0.1%;background-color:#003b7f; color: White; font-size: 20px; text-align: center;"><td colspan="4">Total</td><td id="tdAvlQty">0</td><td></td><td id="tdTotalBlock">0</td><td id="tdTotalbook">0</td><td id="tdTotalQty">0</td><td id="tdTotalAmt">0</td></tr>');
+                //var newRow = '<tr style="width: 0.1%;background-color:#003b7f; color: White; font-size: 20px; text-align: center;"><td colspan="4">Total</td><td id="tdAvlQty">0</td><td></td><td id="tdTotalBlock">0</td><td id="tdTotalbook">0</td><td id="tdTotalQty">0</td><td id="tdTotalAmt">0</td></tr>';
+                //$('#tblMasterGirdGetInternalSalesPlan tbody tr:last').before(newRow);
+
+                $("#tdTotalQty").val(''); $("#tdTotalAmt").val('');
+                var RowsDateCheck = $("#tblMasterGirdGetInternalSalesPlan").dataTable().fnGetNodes();
+                var TotalQty = 0; var TotalBlock = 0; var Totalbook = 0; var TotalAmt = 0; var AvlQty = 0;
+                for (i = 0; i < RowsDateCheck.length; i++) {
+
+                    if ($(RowsDateCheck[i]).find("td:nth-child(6)").html() != 0) {
+                        AvlQty = AvlQty + parseInt($(RowsDateCheck[i]).find("td:nth-child(6)").html());
+                    }
+
+                    if ($(RowsDateCheck[i]).find("td:nth-child(8)").html() != 0) {
+                        Totalbook = Totalbook + parseInt($(RowsDateCheck[i]).find("td:nth-child(8)").html());
+                    }
+
+
+                    $("#tdAvlQty").val(AvlQty); $("#tdTotalbook").val(Totalbook);
+                }
+                $(".AllocatedQty_TB").change(function () {
+
+                    var RowsDateCheck = $("#tblMasterGirdGetInternalSalesPlan").dataTable().fnGetNodes();
+                    var TotalQty = 0; var Totalbook = 0; var TotalAmt = 0; var AvlQty = 0;
+                    for (i = 0; i < RowsDateCheck.length; i++) {
+
+                        if ($(RowsDateCheck[i]).find("td:nth-child(6)").html() != 0) {
+                            AvlQty = AvlQty + parseInt($(RowsDateCheck[i]).find("td:nth-child(6)").html());
+                        }
+
+                        if ($(RowsDateCheck[i]).find("td:nth-child(8)").html() != 0) {
+                            Totalbook = Totalbook + parseInt($(RowsDateCheck[i]).find("td:nth-child(8)").html());
+                        }
+
+                        //if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length != 0) {
+                        //    if ($(RowsDateCheck[i]).find("td:nth-child(6)").html() < $(RowsDateCheck[i]).find(".AllocatedQty_TB").val()) {
+                        //        $app.showAlert('Check Available Qty.', 4);
+                        //    }
+                        //}
+                        if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length == 0) {
+                            $(RowsDateCheck[i]).find("td:nth-child(11)").html('');
+                        }
+
+                        if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length != 0) {
+                            var Purchased = parseInt($(RowsDateCheck[i]).find(".AllocatedQty_TB").val()) + parseInt($(RowsDateCheck[i]).find("td:nth-child(8)").html());
+                            if ($(RowsDateCheck[i]).find("td:nth-child(7)").html() < Purchased) {
+                                $(RowsDateCheck[i]).find(".AllocatedQty_TB").val($(RowsDateCheck[i]).find("td:nth-child(7)").html() - $(RowsDateCheck[i]).find("td:nth-child(8)").html());
+                                if($(RowsDateCheck[i]).find(".AllocatedQty_TB").val() ==0)
+                                    $app.showAlert('Allocated Qty Exceeded,Please mentioned your interested qty', 4);
+                            }
+
+                        }
+
+                        if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length != 0) {
+                            if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val() > 0 && $(RowsDateCheck[i]).find(".InterestedQty_TB").val() <= 0) {
+                                    $app.showAlert('Please mentioned your interested qty', 4);
+                            }
+
+                        }
+
+                        if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length != 0) {
+                            if ($(RowsDateCheck[i]).find("td:nth-child(6)").html() == 0) {
+                                $(RowsDateCheck[i]).find("td:nth-child(11)").html('');
+                                $(RowsDateCheck[i]).find(".AllocatedQty_TB").val('');
+                            }
+
+                        }
+
+                        //if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length !=0) {
+                        //    var avlqtyc = parseInt($(RowsDateCheck[i]).find("td:nth-child(6)").html());
+                        //    if ($(RowsDateCheck[i]).find("td:nth-child(6)").html() < avlqtyc) {
+                        //        $app.showAlert('Check Available Qty for this model', 4);
+                        //        $(RowsDateCheck[i]).find(".AllocatedQty_TB").val('');
+                        //    }
+
+                        //}
+
+                        //if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length != 0) {
+                        //    if ($(RowsDateCheck[i]).find("td:nth-child(7)").html() > $(RowsDateCheck[i]).find(".AllocatedQty_TB").val()) {
+                        //        $app.showAlert('Max Allocated Qty ' + $(RowsDateCheck[i]).find(".AllocatedQty_TB").val(), 4);
+                        //    }
+                        //}
+
+                        if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length != 0) {
+                            TotalQty = TotalQty + parseInt($(RowsDateCheck[i]).find(".AllocatedQty_TB").val());
+                        }
+                        if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length != 0) {
+                            $(RowsDateCheck[i]).find("td:nth-child(11)").html($(RowsDateCheck[i]).find("td:nth-child(5)").html() *
+                                      $(RowsDateCheck[i]).find(".AllocatedQty_TB").val())
+                        }
+                        if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length != 0) {
+                            TotalAmt = TotalAmt + parseInt($(RowsDateCheck[i]).find("td:nth-child(11)").html());
+                        }
+                        $("#tdAvlQty").val(AvlQty); $("#tdTotalbook").val(Totalbook); $("#tdTotalQty").val(TotalQty); $("#tdTotalAmt").val(TotalAmt);
+                    }
+
+
+                });
+
+                $('.AllocatedQty_TB').attr('maxlength', 1);
+                $('.InterestedQty_TB').attr('maxlength', 5);
+
+            }
+        });
+    }
+
+    $(function () {
+
+        $("#btnSalesSubmit").hide();
+
+        GetEmpInfo();
+
+        //GetPlan();
+        GetApproverList();
+        if ($app.WFSingle == "Yes") {
+
+            $('#UcNotice1_chkOK').click();
+        }
+        var Typevalue = '@Request.RequestContext.HttpContext.Session["ListType"]';
+        if (Typevalue == "FINISHED") {
+            $('#home').remove();
+            $('#btnBack').remove();
+            $('#btnInboxBack').remove();
+        } else if (Typevalue == "TODO") {
+            $('#home').remove();
+            $('#btnBack').remove();
+            $('#btnInboxBack').remove();
+        }
+
+
+        $('#btnSalesSubmit').click(function () {
+
+
+            $(".overlay").show();
+            setTimeout(function () {
+
+                var DocTable = "";
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'PID';
+                var ColVal = '~$PID~';
+                var row = '';
+                var err = 0;
+
+                var RowsDateCheck = $("#tblMasterGirdGetInternalSalesPlan").dataTable().fnGetNodes();
+                var perheadcount = $(RowsDateCheck[1]).find("td:nth-child(2)").html();
+                var TotalCount = 0; var TotalAvlQty = 0; var PurQty = 0; var TotalQty = 0; var Totalbook = 0; var AvlQty = 0;
+                //TotalCount = parseInt($("#tdTotalBlock").html()) + parseInt($("#tdTotalbook").html()) + parseInt($("#tdTotalQty").html());
+                //TotalAvlQty = parseInt($("#tdAvlQty").html());
+                PurQty = parseInt($("#tdTotalQty").val());
+                for (i = 0; i < RowsDateCheck.length; i++) {
+
+                    if ($(RowsDateCheck[i]).find("td:nth-child(6)").html() != 0) {
+                        AvlQty = AvlQty + parseInt($(RowsDateCheck[i]).find("td:nth-child(6)").html());
+                    }
+
+                    if ($(RowsDateCheck[i]).find("td:nth-child(8)").html() != 0) {
+                        Totalbook = Totalbook + parseInt($(RowsDateCheck[i]).find("td:nth-child(8)").html());
+                    }
+
+                    if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val() != 0) {
+                        TotalQty = TotalQty + parseInt($(RowsDateCheck[i]).find(".AllocatedQty_TB").val());
+                    }
+
+                    if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val().length != 0) {
+                        if ($(RowsDateCheck[i]).find(".AllocatedQty_TB").val() > 0 && $(RowsDateCheck[i]).find(".InterestedQty_TB").val() == 0 && $(RowsDateCheck[i]).find(".InterestedQty_TB").val() == '') {
+                            $app.showAlert('Please mentioned your interested qty', 4);
+                            $(this).focus();
+                            err = 1;
+                            $(".overlay").hide();
+                            return false;
+                        }
+
+                    }
+
+                }
+
+                TotalCount = parseInt(Totalbook) + parseInt(TotalQty);
+                TotalAvlQty = parseInt(AvlQty);
+                PurQty = parseInt(TotalQty);
+
+
+                if (err == 1) {
+                    $(this).focus();
+                    $(".overlay").hide();
+                    return false;
+                }
+
+
+
+                if (TotalAvlQty < PurQty) {
+                    $app.showAlert('Check Available Quantity', 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+                }
+
+                if (TotalCount > perheadcount) {
+                    $app.showAlert('Maximum ' + perheadcount + ' quantity allowed per head', 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+                }
+
+                if (PurQty == 0 || TotalAvlQty == 0) {
+                    $app.showAlert('Please Allocate your Quantity', 4);
+                    $(this).focus();
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+                }
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("_Appsel") >= 0) {
+                        if ($('#' + this.id).val() == 0) {
+                            $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 'danger');
+                            $(this).focus();
+                            err = 1;
+                            return false;
+                        }
+                    }
+                });
+
+
+                if (err == 1) {
+                    $(this).focus();
+                    $(".overlay").hide();
+                    return false;
+                }
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                if (Col == "") {
+                                    Col = this.id.replace('txt', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + this.id.replace('txt', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+
+                        }
+                    }
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+                var data1 = [];
+
+                $($app.fileName + " .DivApporver *").filter('select').each(function () {
+
+                    if (this.id != '') {
+                        if (this.name.indexOf("_Appsel") >= 0) {
+                            data1.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                        }
+                    }
+                });
+                var datat = [];
+                var rowt = '';
+                var errt = 0;
+
+                for (i = 0; i < RowsDateCheck.length; i++) {
+                    rowt = "EmpID~" + $('#Empid').val() +
+                                        "$Model~" + $(RowsDateCheck[i]).find("td:nth-child(3)").html() +
+                                        "$Variant~" + $(RowsDateCheck[i]).find("td:nth-child(4)").html() +
+                                        "$UnitPrice~" + $(RowsDateCheck[i]).find("td:nth-child(5)").html() +
+                                        "$AvailableQty~" + $(RowsDateCheck[i]).find("td:nth-child(6)").html() +
+                                        "$ModelFreezeQty~" + $(RowsDateCheck[i]).find("td:nth-child(7)").html() +
+                                        "$PurchasedQty~" + $(RowsDateCheck[i]).find("td:nth-child(8)").html() +
+                                       "$InterestedQty_TB~" + $(RowsDateCheck[i]).find(".InterestedQty_TB").val() +
+                                       "$AllocatedQty_TB~" + $(RowsDateCheck[i]).find(".AllocatedQty_TB").val() +
+                                       "$Amount~" + $(RowsDateCheck[i]).find("td:nth-child(11)").html()
+                    datat.push(rowt);
+                }
+
+                $.ajax({
+                    url: window.location.origin + '/Master/ISEntryUpload',
+                    data: JSON.stringify({ tbl: datat, Empid: $("#Empid").val(), MenuId: "Excel_InternalSalesTemp_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID() }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        $app.CheckSessionExpired(jsonResult);
+                        switch (jsonResult.Status) {
+                            case true:
+
+
+                                if (jsonResult.result.length > 0) {
+
+                                    $masterGrid.gridObject = jsonResult.result[0];
+                                    $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                    var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                                    $($app.fileName + ' .dvTable').html('');
+                                    $($app.fileName + ' .dvTable').html(modelContent);
+                                    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                    if (jsonResult.result[2] == "Yes")
+                                        $($app.fileName + ' .btnFIHSubmit').show();
+                                    else
+                                        $($app.fileName + ' .btnFIHSubmit').hide();
+
+                                    $masterGrid.SPID = jsonResult.result[3];
+                                    $APPmasterGrid.UpdatePID($masterGrid.SPID);
+                                    var SPID = jsonResult.result[3];
+                                    $app.showAlert('Internal Sales Requested successfully PID - ' + SPID, 2);
+                                    $masterGrid.SPID = '';
+                                    $('#home').click();
+                                }
+                                else {
+                                    $app.showAlert('There is some error while importing the Excel File.', 3);
+                                }
+
+                                break;
+                            case false:
+                                GetPlan();
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $('#btnDocUpload').hide();
+                        $(".overlay").hide();
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+            }, 5);
+
+        });
+
+        $('#btnBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Outbox').click();
+            $masterGrid.SPID = '';
+
+            setTimeout(function () {
+
+
+                $("#ddloutboxApplication").val($app.WFAppId);
+                $("#txtoutboxfromdate").val($app.Fromdt);
+                $("#txtoutboxtodate").val($app.Todt);
+                $('#dvTitle').html('<h4>' + 'Finished Tasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('#btnInboxBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Inbox').click();
+            $masterGrid.SPID = '';
+            setTimeout(function () {
+
+                $("#ddlInboxApplication").val($app.WFAppId);
+                $("#txtInboxfromdate").val($app.Fromdt);
+                $("#txtInboxtodate").val($app.Todt);
+
+                $("#ddlBInboxApplication").val($app.WFAppId);
+                $("#txtBInboxfromdate").val($app.Fromdt);
+                $("#txtBInboxtodate").val($app.Todt);
+
+                $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        if ($app.WFSingle == "No") {
+            $('#divdoc').show();
+        }
+
+    });
+
+
+    $('.DISPONLY').hide();
+
+    function GetApproverList() {
+
+        var data = [];
+        var data1 = [];
+        var Col = 'PID';
+        var ColVal = '~$PID~';
+        var row = '';
+        var err = 0;
+
+        $($app.fileName + ' *').filter(':input').each(function () {
+
+            if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+            }
+            else {
+
+                if (this.id != '') {
+
+                    if (this.id.indexOf("txt") >= 0) {
+
+                        if (Col == "") {
+                            Col = this.id.replace('txt', '').trim();
+                            ColVal = "~" + $(this).val() + "~";
+                        } else {
+                            Col = Col + "," + this.id.replace('txt', '').trim();
+                            ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                        }
+                    }
+                    else if (this.id.indexOf("ddl") >= 0) {
+                        if (Col == "") {
+                            Col = this.id.replace('ddl', '').trim();
+                            ColVal = "~" + $(this).val() + "~";
+                        }
+                        else {
+                            Col = Col + "," + this.id.replace('ddl', '').trim();
+                            ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                        }
+
+                    }
+                }
+            }
+
+            row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+        });
+        data.push(row);
+        $.ajax({
+            type: "POST",
+            cache: false,
+            async: false,
+            url: window.location.origin + '/Master/PGetApprovalMatrix',
+            data: JSON.stringify({ AppID: $app.AppId, FormData: data }),
+            dataType: "json",
+            contentType: "application/json; charset=utf-8",
+            success: function (jsonResult) {
+
+                switch (jsonResult.Status) {
+                    case true:
+
+                        if (jsonResult.result.length > 0) {
+
+                            $("#htnAppID").val(jsonResult.result[0]);
+                            if ($("#htnAppID").val() == "0") {
+
+                                $("#btnSalesSubmit").hide();
+                                $('#DivApporver').hide()
+
+                            }
+                            else {
+                                $("#btnSalesSubmit").show();
+                                $('#DivApporver').show()
+                            }
+
+                        }
+                        break;
+                    case false:
+                        $app.showAlert(jsonResult.Message, 4);
+                        break;
+                }
+            },
+            error: function (xhr, status, p3, p4) {
+
+                var err = "Error " + " " + status + " " + p3 + " " + p4;
+                if (xhr.responseText && xhr.responseText[0] == "{")
+                    err = JSON.parse(xhr.responseText).Message;
+                console.log(err);
+            },
+
+            complete: function () {
+
+            }
+        });
+    }
+
+    if ($('#ApprovePage').css('display') == "block") {
+        if ($app.WFPanel.toLowerCase().indexOf("inbox") > 0) {
+            $('#btnBack').hide();
+        }
+
+        if ($app.WFPanel.toLowerCase().indexOf("outbox") > 0) {
+            $('#btnInboxBack').hide();
+            console.log($('.ApproverUC').html());
+            $('.ApproverUC').remove();
+        }
+    }
+
+    if ($app.WFSingle == "Yes") {
+        $masterGrid.HideProcess();
+        $('#UcNotice1Desc').hide();
+        $('#Notice').hide();
+        $('#Notice1').hide();
+        if($app.WFTask_Name == "PurchaseReceiver")
+        {
+            $('#btne-Reject').hide();
+            $('#btne-Query').hide();
+            $('#btne-Approved').val("Order Received");
+        }
+        if ($app.WFTask_Name == "DeliveryControl" || $app.WFTask_Name == "Warehouse") {
+            $('#btne-Reject').hide();
+        }
+    }
+
+
+
+    function startTimer() {
+        var presentTime = document.getElementById('timer').innerHTML;
+        var timeArray = presentTime.split(/[:]+/);
+        var m = timeArray[0];
+        var s = checkSecond((timeArray[1] - 1));
+        if (s == 59) { m = m - 1 }
+        if (m < 0) {
+
+            $app.showAlert('Booking Time Expired', 4);
+            $('#home').click();
+        }
+
+        document.getElementById('timer').innerHTML =
+          m + ":" + s;
+        setTimeout(startTimer, 2000);
+
+    }
+
+    function checkSecond(sec) {
+        if (sec < 10 && sec >= 0) { sec = "0" + sec }; // add zero in front of numbers < 10
+        if (sec < 0) { sec = "59" };
+        return sec;
+    }
+
+</script>
+<style>
+    .prheadercss {
+        min-height: 36px;
+        background-position-x: right 6px !important;
+        background-position-y: 15% !important;
+        background-position-x: 98% !important;
+        background: url(/admin-lte/img/globe24x24.png) no-repeat 10% 15%;
+        background-position: right 3px;
+        text-align: left;
+        padding-top: 7px;
+        border: 0;
+        vertical-align: baseline;
+        display: block;
+        background-color: #ffffff;
+        text-shadow: none;
+        box-shadow: 0 2px 15px #000;
+        border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border: 2px solid #003b7f;
+        color: #0d0c0c;
+        padding-bottom: 1%;
+        margin-right: 1%;
+    }
+</style>

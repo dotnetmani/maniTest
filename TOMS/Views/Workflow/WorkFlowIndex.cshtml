@@ -1,0 +1,247 @@
+﻿<link href="~/admin-lte/plugins/Tiles/animate.css" rel="stylesheet" />
+<link href="~/admin-lte/plugins/Tiles/style.css" rel="stylesheet" />
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel WFSingle" data-parent="#accordion" href="#P_Inbox">
+                                    Inbox
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_Inbox" class="panel-collapse collapse show">
+
+                            <div class="box-header">
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>From Date <label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtWorkfwfromdate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>To Date <label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtWorkfwtodate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;<label style="color:white">*</label></label>
+                                    <button id="btnInbox" class="btn btn-block btn-success btnIndex_WF">Go</button>
+                                </div>
+
+                                
+                            </div>
+
+
+
+
+                            <div id="tblInbox" class="box-body table-responsive left25padding" style="overflow: hidden !important; " >
+                                <div id="WFAPPChart" class="row clearfix WFAPPChart">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!-- /.box -->
+        </div>
+        <!-- /.col -->
+        <input type="hidden" id="ApprovalApi" value="" />
+
+
+    </div>
+
+
+
+
+
+
+    @*<div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="info-box bg-pink hover-expand-effect">
+                <div class="icon">
+                    <i class="nav-icon fa fa-fw fa-users"></i>
+
+                </div>
+                <div class="content">
+                    <div class="text">NEW TASKS</div>
+                    <div class="number count-to" data-from="0" data-to="125" data-speed="15" data-fresh-interval="20">125</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="info-box bg-light-green hover-expand-effect">
+                <div class="icon">
+                    <i class="nav-icon fa fa-fw fa-users"></i>
+                </div>
+                <div class="content">
+                    <div class="text">NEW COMMENTS</div>
+                    <div class="number count-to" data-from="0" data-to="243" data-speed="1000" data-fresh-interval="20">243</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="info-box bg-orange hover-expand-effect">
+                <div class="icon">
+                    <i class="nav-icon fa fa-fw fa-users"></i>
+                </div>
+                <div class="content">
+                    <div class="text">NEW VISITORS</div>
+                    <div class="number count-to" data-from="0" data-to="1225" data-speed="1000" data-fresh-interval="20">1225</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="info-box bg-orange hover-expand-effect">
+                <div class="icon">
+                    <i class="nav-icon fa fa-fw fa-users"></i>
+                </div>
+                <div class="content">
+                    <div class="text">NEW VISITORS</div>
+                    <div class="number count-to" data-from="0" data-to="1225" data-speed="1000" data-fresh-interval="20">1225</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="info-box bg-orange hover-expand-effect">
+                <div class="icon">
+                    <i class="nav-icon fa fa-fw fa-users"></i>
+                </div>
+                <div class="content">
+                    <div class="text">NEW VISITORS</div>
+                    <div class="number count-to" data-from="0" data-to="1225" data-speed="1000" data-fresh-interval="20">1225</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="info-box bg-orange hover-expand-effect">
+                <div class="icon">
+                    <i class="nav-icon fa fa-fw fa-users"></i>
+                </div>
+                <div class="content">
+                    <div class="text">NEW VISITORS</div>
+                    <div class="number count-to" data-from="0" data-to="1225" data-speed="1000" data-fresh-interval="20">1225</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="info-box bg-orange hover-expand-effect">
+                <div class="icon">
+                    <i class="nav-icon fa fa-fw fa-users"></i>
+                </div>
+                <div class="content">
+                    <div class="text">NEW VISITORS</div>
+                    <div class="number count-to" data-from="0" data-to="1225" data-speed="1000" data-fresh-interval="20">1225</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+            <div class="info-box bg-orange hover-expand-effect">
+                <div class="icon">
+                    <i class="nav-icon fa fa-fw fa-users"></i>
+                </div>
+                <div class="content">
+                    <div class="text">NEW VISITORS</div>
+                    <div class="number count-to" data-from="0" data-to="1225" data-speed="1000" data-fresh-interval="20">1225</div>
+                </div>
+            </div>
+        </div>*@
+
+
+</div>
+
+@*<input id="btnIndex_WF" class="btnIndex_WF" type="hidden" />*@
+
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+    $(function () {
+        var WFUrl = '@Request.RequestContext.HttpContext.Session["WFUrl"]';
+        if (WFUrl != "") {
+            SetInfo(WFUrl);
+        }
+        else
+        {
+            Load();
+        }
+        //$('.btnIndex_WF').click();
+        if ($app.MenuId.indexOf("WFI_WorkflowIndex_Outbox") >= 0)
+        {
+            $('.WFSingle').html('Outbox');
+        }
+        
+    });
+
+    function Load() {
+        
+        setTimeout(function () {
+            
+                var ToDate = new Date();
+                var FromDate = new Date();
+                var numberOfDaysToAdd = 60;
+ 		if ($app.MenuId.indexOf("WFI_WorkflowIndex_Outbox") >= 0)
+    		{
+         	    numberOfDaysToAdd = 10;
+     		}
+                FromDate.setDate(FromDate.getDate() - numberOfDaysToAdd);
+                ToDate.setDate(ToDate.getDate() );
+                $("#txtWorkfwfromdate").val($custom.Date_Format2(FromDate))
+                $("#txtWorkfwtodate").val($custom.Date_Format2(ToDate))
+                $('.btnIndex_WF').click();
+
+
+        }, 50);
+
+
+
+        //setTimeout(function ()
+        //{
+        //    $app.
+        //}, 150);
+
+        }
+   
+
+
+
+    function SetInfo(strWFUrl) {
+        if (strWFUrl != '') {
+            setTimeout(function () {
+                
+                var ToDate = new Date();
+                var FromDate = new Date();
+                var numberOfDaysToAdd = 180;
+                FromDate.setDate(FromDate.getDate() - numberOfDaysToAdd);
+                ToDate.setDate(ToDate.getDate());
+
+                $("#txtWorkfwfromdate").val($custom.Date_Format2(FromDate))
+                $("#txtWorkfwtodate").val($custom.Date_Format2(ToDate))
+                $('.btnIndex_WF').click();
+
+
+
+            }, 50);
+        }
+    }
+</script>
+<style>
+   
+      
+</style>

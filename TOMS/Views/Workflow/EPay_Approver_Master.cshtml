@@ -1,0 +1,524 @@
+﻿@{
+    ViewBag.Title = "EPay_Approver_Master";
+}
+
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_Search_Application">
+                                    Approver Master
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_Search_Application" class="panel-collapse collapse show ">
+
+                            <div class="row">
+                                <div class="form-group col-sm-12 left_right_2padding Emp">
+                                    <button id="SearchApplication" class="btn btn-success main">Search Application</button>
+                                    <button id="ApplicationList" class="btn btn-success main">Application Approve List</button>
+                                    <button id="EpayAddApprover" class="btn btn-success main">EPay-Add Approver</button>
+                                    <button id="PRAddApprover" class="btn btn-success main">PR-Add Approver</button>
+                                    <button id="POAddApprover" class="btn btn-success main">PO-Add Approver</button>
+
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <div class="col-sm-12 col-md-12 HeaderData prheadercss formDiv SearchApplication nodisp">
+
+                                <div class="row inputrow">
+
+                                    <div class="form-group col-xs-3 left_right_2padding Emp">
+                                        <label>Application<label style="color: red">*</label></label>
+
+                                        <input type="text" class="form-control Reqrd application1" maxlength="100" tabindex="1" id="txtEmpid" placeholder="Enter the Application">
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding Emp">
+
+                                        <label>New Application<label style="color: red">*</label></label>
+
+                                        <label class="form-control Reqrd NewAppName1 ">
+
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="row inputrow form-group col-xs-3 ">
+                                    <div class="spname1 nodisp">Check_AppName_Sp</div>
+                                    <div class="parameter1 nodisp">ApplicationName@ApplicationName1)</div>
+                                    <div class="sapp1 nodisp">wf</div>
+                                    <label>search<label style="color: red">*</label></label>
+                                    <button id="btnCheckApplication" class="btn btn-success btnCheckApplication">Check Application</button>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12 HeaderData prheadercss formDiv ApplicationList nodisp">
+
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>DeptCode<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd application" maxlength="100" tabindex="1" id="txtDeptCode" placeholder="Enter the DeptCode">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">Get_EpayCodeDetails_Sp</div>
+                                    <div class="parameter nodisp">DeptName@DeptName)</div>
+                                    <div class="sapp nodisp">wf</div>
+                                    <label>search<label style="color: red">*</label></label>
+                                    <button id="btnNewAppIDbtn" class="btn btn-success btnGetDetails">Get Details</button>
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-12 col-md-12 HeaderData prheadercss  formDiv EpayAddApprover nodisp">
+
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>DeptName<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd DeptName2" maxlength="100" tabindex="1" id="txtDeptName" placeholder="Enter the DeptName">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>PRType<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd PRType2" maxlength="100" tabindex="1" id="txtPRType" placeholder="Enter the PRType">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>POType<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd POType2" maxlength="100" tabindex="1" id="txtPOType" placeholder="Enter the POType">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>DocumentType<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd DocumentType2" maxlength="100" tabindex="1" id="txtDocumentType" placeholder="Enter the DocumentType">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>OldApplicationName<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd OldApplicationName2" maxlength="100" tabindex="1" id="txtOldApplicationName" placeholder="Enter the OldApplicationName">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>NewApplicationName<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd NewApplicationName2" maxlength="100" tabindex="1" id="txtNewApplicationName" placeholder="Enter the NewApplicationName">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Application<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd Application2" maxlength="100" tabindex="1" id="txtApplication" placeholder="Enter the Application">
+                                </div>
+
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+
+                                    <div class="spname2 nodisp">Epayment_Approver_add_Sp</div>
+                                    <div class="parameter2 nodisp">DeptName@DeptName)~PRType@PRType)~POType@POType)~DocumentType@DocumentType)~OldApplicationName@OldApplicationName)~NewApplicationName@NewApplicationName)~Application@Application)~CreatedBy@CreatedBy)</div>
+                                    <div class="sapp2 nodisp">wf</div>
+
+                                    <label>.<label style="color: red"></label></label>
+
+                                    <button id="btnAddApprover" class="btn btn-block btn-success btnAddApprover">ADD</button>
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-sm-12 col-md-12 HeaderData prheadercss  formDiv PRAddApprover nodisp">
+
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>DeptName<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd DeptName3" maxlength="100" tabindex="1" id="txtDeptName" placeholder="Enter the DeptName">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>PRCategory<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd PRCategory3" maxlength="100" tabindex="1" id="txtPRType" placeholder="Enter the PRCategory">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>PRType<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd PRType3" maxlength="100" tabindex="1" id="txtPOType" placeholder="Enter the PRType">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>DocumentType<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd DocumentType3" maxlength="100" tabindex="1" id="txtDocumentType" placeholder="Enter the DocumentType">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>OldApplicationName<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd OldApplicationName3" maxlength="100" tabindex="1" id="txtOldApplicationName" placeholder="Enter the OldApplicationName">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>NewApplicationName<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd NewApplicationName3" maxlength="100" tabindex="1" id="txtNewApplicationName" placeholder="Enter the NewApplicationName">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Application<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd Application3" value="ePO" maxlength="100" tabindex="1" id="txtApplication" placeholder="Enter the Application">
+                                </div>
+
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+
+                                    <div class="spname3 nodisp">GetPurchase_Approver_add_Sp</div>
+                                    <div class="parameter3 nodisp">DeptName@DeptName)~PRCategory@PRCategory)~PRType@PRType)~DocumentType@DocumentType)~OldApplicationName@OldApplicationName)~NewApplicationName@NewApplicationName)~Application@Application)~CreatedBy@CreatedBy)</div>
+                                    <div class="sapp3 nodisp">wf</div>
+
+                                    <label>.<label style="color: red"></label></label>
+
+                                    <button id="btnPRAddApprover" class="btn btn-block btn-success btnPRAddApprover">ADD</button>
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-12 col-md-12 HeaderData prheadercss  formDiv POAddApprover nodisp">
+
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>DeptID<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd DeptID4" maxlength="100" tabindex="1" id="txtDeptID" placeholder="Enter the DeptName">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>ItemID<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd ItemID4" maxlength="100" tabindex="1" id="txtItemID" placeholder="Enter the PRCategory">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Business<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd Business4" maxlength="100" tabindex="1" id="txtBusiness" placeholder="Enter the PRType">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>BUCode<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control ReqrdBUCode4" maxlength="100" tabindex="1" id="txtBUCode" placeholder="Enter the DocumentType">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>OldApplicationName<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd OldApplicationName4" maxlength="100" tabindex="1" id="txtOldApplicationName" placeholder="Enter the OldApplicationName">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>NewApplicationName<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd NewApplicationName4" maxlength="100" tabindex="1" id="txtNewApplicationName" placeholder="Enter the NewApplicationName">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Application<label style="color: red">*</label></label>
+
+                                    <input type="text" class="form-control Reqrd Application4" maxlength="100" value="ePO" tabindex="1" id="txtApplication" placeholder="Enter the Application">
+                                </div>
+                                                               
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                          
+
+                                    <div class="spname4 nodisp">Epo_Approver_add_Sp</div>
+                                    <div class="parameter4 nodisp">DeptID@DeptID)~ItemID@ItemID)~Business@Business)~BUCode@BUCode)~OldApplicationName@OldApplicationName)~NewApplicationName@NewApplicationName)~Application@Application)~CreatedBy@CreatedBy)</div>
+                                    <div class="sapp4 nodisp">wf</div>
+
+                                    <label>.<label style="color: red"></label></label>
+
+                                    <button id="btnPOAddApprover" class="btn btn-block btn-success btnPOAddApprover">ADD</button>
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+</div>
+
+@Scripts.Render("~/admin-lte/js/custom.js")
+@Scripts.Render("~/Scripts/OpexWF-1.0.1.js")
+
+<script>
+
+    var Uservalue = '@Request.RequestContext.HttpContext.Session["UserID"]';
+
+    $('.btnCheckApplication').click(function () {
+
+        debugger;
+        var Panel = $(this).attr('id').replace("btn", "");
+        var spname = $('.spname1').text().trim();
+        var parameter = $('.parameter1').text().trim();
+        var Serviceapp = $('.sapp1').text().trim();
+        parameter = parameter.replace('ApplicationName1)', $(' .application1').val() == undefined ? '' : $(' .application1').val())
+
+        $(".overlay").show();
+
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: Serviceapp }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                debugger;
+
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        var gridObject = [];
+                        var results = JSON.parse(jsonResult.result);
+
+                        if (results.length > 0) {
+                            $(".NewAppName1").html("New AppID IS : " + results[0].NewAppName);
+                        }
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+
+                $(".overlay").hide();
+            }
+
+        });
+
+    });
+
+    $('.btnCheckApplication').click(function () {
+
+        debugger;
+        var Panel = $(this).attr('id').replace("btn", "");
+        var spname = $('.spname1').text().trim();
+        var parameter = $('.parameter1').text().trim();
+        var Serviceapp = $('.sapp1').text().trim();
+        parameter = parameter.replace('ApplicationName1)', $(' .application1').val() == undefined ? '' : $(' .application1').val())
+
+        $(".overlay").show();
+
+        $(".overlay").show();
+
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: Serviceapp }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        Graph_bar(JSON.parse(jsonResult.result));
+                        Graph_pie(JSON.parse(jsonResult.result));
+
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                //  $('#Progress').modal('toggle');  //Hide Progress
+                if ($(window).width() < 600) {
+                    $('.dataTables_filter').addClass('nodisp');
+                    $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                } else {
+                    $('.dataTables_filter').removeClass('nodisp');
+                }
+                $(".overlay").hide();
+            }
+
+        });
+    });
+
+    $('.btnAddApprover').click(function () {
+
+        debugger;
+        var Panel = $(this).attr('id').replace("btn", "");
+        var spname = $('.spname2').text().trim();
+        var parameter = $('.parameter2').text().trim();
+        var Serviceapp = $('.sapp2').text().trim();
+
+        parameter = parameter.replace('DeptName)', $(' .DeptName2').val() == undefined ? '' : $(' .DeptName2').val())
+        parameter = parameter.replace('PRType)', $(' .PRType2').val() == undefined ? '' : $(' .PRType2').val())
+        parameter = parameter.replace('POType)', $(' .POType2').val() == undefined ? '' : $(' .POType2').val())
+        parameter = parameter.replace('DocumentType)', $(' .DocumentType2').val() == undefined ? '' : $(' .DocumentType2').val())
+        parameter = parameter.replace('OldApplicationName)', $(' .OldApplicationName2').val() == undefined ? '' : $(' .OldApplicationName2').val())
+        parameter = parameter.replace('NewApplicationName)', $(' .NewApplicationName2').val() == undefined ? '' : $(' .NewApplicationName2').val())
+        parameter = parameter.replace('Application)', $(' .Application2').val() == undefined ? '' : $(' .Application2').val())
+        parameter = parameter.replace('CreatedBy)', Uservalue);
+
+        $(".overlay").show();
+
+        $(".overlay").show();
+
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: Serviceapp }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+
+                $app.CheckSessionExpired(jsonResult);
+                $(".overlay").hide();
+
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+
+                $(".overlay").hide();
+            }
+
+        });
+    });
+
+    $('.btnPRAddApprover').click(function () {
+
+        debugger;
+        var Panel = $(this).attr('id').replace("btn", "");
+        var spname = $('.spname3').text().trim();
+        var parameter = $('.parameter3').text().trim();
+        var Serviceapp = $('.sapp3').text().trim();
+
+        parameter = parameter.replace('DeptName)', $(' .DeptName3').val() == undefined ? '' : $(' .DeptName3').val())
+        parameter = parameter.replace('PRType)', $(' .PRType3').val() == undefined ? '' : $(' .PRType3').val())
+        parameter = parameter.replace('POType)', $(' .POType3').val() == undefined ? '' : $(' .POType3').val())
+        parameter = parameter.replace('DocumentType)', $(' .DocumentType3').val() == undefined ? '' : $(' .DocumentType3').val())
+        parameter = parameter.replace('OldApplicationName)', $(' .OldApplicationName3').val() == undefined ? '' : $(' .OldApplicationName3').val())
+        parameter = parameter.replace('NewApplicationName)', $(' .NewApplicationName3').val() == undefined ? '' : $(' .NewApplicationName3').val())
+        parameter = parameter.replace('Application)', $(' .Application3').val() == undefined ? '' : $(' .Application3').val())
+        parameter = parameter.replace('CreatedBy)', Uservalue);
+
+        $(".overlay").show();
+
+        $(".overlay").show();
+
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: Serviceapp }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+
+                $app.CheckSessionExpired(jsonResult);
+                $(".overlay").hide();
+
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+
+                $(".overlay").hide();
+            }
+
+        });
+    });
+
+    $('.btnPOAddApprover').click(function () {
+
+
+        debugger;
+        var Panel = $(this).attr('id').replace("btn", "");
+        var spname = $('.spname4').text().trim();
+        var parameter = $('.parameter4').text().trim();
+        var Serviceapp = $('.sapp4').text().trim();
+
+        parameter = parameter.replace('DeptID)', $(' .DeptID4').val() == undefined ? '' : $(' .DeptID4').val())
+        parameter = parameter.replace('ItemID)', $(' .ItemID4').val() == undefined ? '' : $(' .ItemID4').val())
+        parameter = parameter.replace('Business)', $(' .Business4').val() == undefined ? '' : $(' .Business4').val())
+        parameter = parameter.replace('BUCode)', $(' .BUCode4').val() == undefined ? '' : $(' .BUCode4').val())
+        parameter = parameter.replace('OldApplicationName)', $(' .OldApplicationName4').val() == undefined ? '' : $(' .OldApplicationName4').val())
+        parameter = parameter.replace('NewApplicationName)', $(' .NewApplicationName4').val() == undefined ? '' : $(' .NewApplicationName4').val())
+        parameter = parameter.replace('Application)', $(' .Application4').val() == undefined ? '' : $(' .Application4').val())
+        parameter = parameter.replace('CreatedBy)', Uservalue);
+
+        $(".overlay").show();
+
+        $(".overlay").show();
+
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: Serviceapp }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+
+                $app.CheckSessionExpired(jsonResult);
+                $(".overlay").hide();
+
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+
+                $(".overlay").hide();
+            }
+
+        });
+    });
+
+
+    $('.main').click(function () {
+
+        var curr = $(this).attr('id');
+        
+        $(".Cpanel").html(curr);
+        $(".formDiv").addClass("nodisp");
+        $("." + curr).removeClass("nodisp");
+
+    });
+
+</script>

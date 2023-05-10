@@ -1,0 +1,326 @@
+﻿@*<script src="~/Js/excelimport.js"></script>*@
+<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_SIMMasterUpload_WF1">
+                                    Add Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_SIMMasterUpload_WF1" class="panel-collapse collapse ">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+                                <div class="col-sm-12 col-md-12 EmpInfo">
+                                    <div class="row">
+
+                                        <div class="row">
+                                            <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                                <label class="fnt17">Dept Name : &nbsp;</label>
+                                                <label id="lblApplicantDeptName"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                                <label class="fnt17">BU : &nbsp;</label>
+                                                <label id="lblApplicantBU"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-4 enbborder ">
+                                                <label class="fnt17">Apply Date : &nbsp;</label>
+                                                <label id="lblRequestDate"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                                <label class="fnt17">Applicant ID : &nbsp;</label>
+                                                <label id="lblApplicantID"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-6 enbborder">
+                                                <label class="fnt17">Applicant Name : &nbsp;</label>
+                                                <label id="lblApplicantName"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="row">
+
+
+                                </div>
+
+
+                                <div id="RequestPage">
+
+                                    <br />
+                                    <div class="box-header prheadercss">
+                                        <br />
+                                        @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                                        <br />
+                                        
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                        <div class="panel box box-primary BulkProcess">
+                            <div class="box-header with-border box-info bg17a2b8color">
+                                <h4 class="box-title">
+                                    <a data-toggle="collapse" data-parent="#accordion" href="#P_View_WF">
+                                        View Details
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="P_View_WF" class="panel-collapse collapse">
+
+                                <div id="tblSIMUploadView" class="col-sm-12 tblSIMUploadView table-responsive" style="padding: 10px;">
+
+                                </div>
+
+                            </div>
+                        </div>
+                        
+                        <div class="panel box box-primary SAProcess">
+                            <div class="box-header with-border box-info bg17a2b8color">
+                                <h4 class="box-title">
+                                    <a data-toggle="collapse" data-parent="#accordion" href="#P_SAView_WF">
+                                        Special Access
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="P_SAView_WF" class="panel-collapse collapse">
+                                <div class="form-group">
+                                    <label for="Type" class="col-sm-3 control-label">Employee ID <label style="color:red">*</label></label>
+                                    <div class="input-group col-sm-3">
+                                        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="2" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtEmpID" placeholder="Enter the Employee ID" />
+                                        <div class="input-group-append col-sm-6">
+                                            <label id="lblError" class="lblName" style="padding: 3px;"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <button id="btnAddAccess" disabled class="btn btn-block btn-success btnAddAccess">Add</button>
+                                </div>
+                                <div id="tblSIMAccessView" class="col-sm-12 tblSIMAccessView table-responsive" style="padding: 10px;">
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+    <input type="hidden" id="htnAppID" value="" />
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+    $('.lod').hide();
+    function GetEmpInfo() {
+        var value = $app.Luser;
+        
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Application/GetApplicantInformation',
+            data: { "Empid": value },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                var out = JSON.parse(jsonResult.result[0]);
+
+                //Information about Employee
+                var info = JSON.parse(jsonResult.result[2]);
+                $.each(info, function (index, Master) {
+                    for (var key in Master) {
+                        $('#lbl' + key).text(Master[key]);
+                    }
+                });
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+            }
+        });
+    }
+    $('#txtEmpID').change(function () {
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Master/CheckEmployeeID',
+            data: { "Empid": $("#txtEmpID").val() },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        var out = JSON.parse(jsonResult.result[0]);
+                        if (out.length > 0) {
+                            var out = JSON.parse(jsonResult.result[0]);
+                            $('#lblError').show();
+                            $('#lblError').text(out[0].EmployeeName)
+                            if (out[0].Result == '0') {
+                                $("#txtEmpID").val('');
+                                $app.showAlert(out[0].EmployeeName, 4);
+                                $('#lblError').fadeOut(2000, 0)
+                                $('#txtEmpID').prop("disabled", true);
+                            }
+                            else {
+                                $('#lblError').removeClass('deselectfld');
+                                $('#lblError').addClass('selectfld');
+                                $('#lblError').fadeIn(1000, 0)
+                            }
+
+                        }
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+
+            },
+            complete: function () {
+
+            }
+        });
+    });
+    $(function () {
+        //$('.DocUpload').hide();
+        GetEmpInfo();
+        GetView();
+        var Typevalue = '@Request.RequestContext.HttpContext.Session["ListType"]';
+
+        $('#btnClear').click(function () {
+            $masterGrid.SPID = '';
+            $('#SIMMasterUpload').click();
+            setTimeout(function () {
+                $('.ReqSingle').click();
+            }, 40);
+        });
+
+        function GetView() {
+            var value = $app.Luser;
+            
+            $.ajax({
+                url: window.location.origin + '/Application/GetSIMMasterUploadData',
+                data: JSON.stringify({ Empid: value }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                success: function (jsonResult) {
+                    $app.CheckSessionExpired(jsonResult);
+                    var info = JSON.parse(jsonResult.result[0]);
+                    var K_Data = JSON.parse(jsonResult.result[0]);
+                    if (K_Data.length > 0) {
+                        gridObjectData = [];
+                        var columnsIn = K_Data[0];
+                        for (var key in columnsIn) {
+                            gridObjectData.push({
+                                'GridColHeader': key,
+                                'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'AppCode' ? 'nodisp' : key == 'RowID' ? 'nodisp' : ''
+                            });
+                        }
+                        $app.WFTask_Name = "BM Executive"; //for enable textbox
+                        $masterGrid.gridObject = gridObjectData;
+                        $masterGrid.gridData = K_Data;
+                        var modelContent = $masterGrid.createTable($masterGrid.gridObject, 'tblSIMUploadView');
+                        $('#tblSIMUploadView').html('');
+                        $('#tblSIMUploadView').html(modelContent);
+                        $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                        var RowsDateCheck = $("#tblMasterGirdtblSIMUploadView").dataTable().fnGetNodes();
+                        for (i = 0; i < RowsDateCheck.length; i++) {
+                            $(RowsDateCheck[i]).find("td:nth-child(1)").addClass("SNo" + $(RowsDateCheck[i]).find("td:nth-child(1)").html());
+                        }
+                    }
+                    else {
+                        $('#tblSIMUploadView').html('');
+                        $('#tblSIMUploadView').html('<i>No Records</i>');
+                        $('#tblSIMUploadView').remove()
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                },
+                complete: function () {
+
+                }
+            });
+        }
+
+    });
+
+
+    $('.DISPONLY').hide();
+
+
+
+</script>
+<style>
+    .prheadercss {
+        min-height: 36px;
+        background-position-x: right 6px !important;
+        background-position-y: 15% !important;
+        background-position-x: 98% !important;
+        background: url(/admin-lte/img/globe24x24.png) no-repeat 10% 15%;
+        background-position: right 3px;
+        text-align: left;
+        padding-top: 7px;
+        border: 0;
+        vertical-align: baseline;
+        display: block;
+        background-color: #ffffff;
+        text-shadow: none;
+        box-shadow: 0 2px 15px #000;
+        border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border: 2px solid #003b7f;
+        color: #0d0c0c;
+        padding-bottom: 1%;
+        margin-right: 1%;
+    }
+</style>

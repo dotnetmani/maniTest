@@ -1,0 +1,300 @@
+﻿
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_PendingPaydaysDetails">
+                                    Pending Paydays Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_PendingPaydaysDetails" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtPendingPaydaysDetailsEmpid" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Site</label>
+                                    <select class="form-control sltSite"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Category">
+                                    <label>Category</label>
+                                    <select id="sltPendingPaydaysDetailslabourcategory" class="form-control"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Lock Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtPendingPaydaysDetailstodate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnPendingPaydaysDetails" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblPendingPaydaysDetails" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_PendingPaydaysUpload">
+                                    Pending Paydays Upload
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_PendingPaydaysUpload" class="panel-collapse collapse">
+                            <div class="box-header">
+                                @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblPendingPaydaysUpload" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_ApprovePaydaysDetails">
+                                    Approve Paydays Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_ApprovePaydaysDetails" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp hide">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control Reqrd" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtApprovePaydaysDetailsEmpid" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Site</label>
+                                    <select class="form-control sltSite Reqrd AppSiteID"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Category">
+                                    <label>Category</label>
+                                    <select id="sltApprovePaydaysDetailslabourcategory" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Contract">
+                                    <label>Contract</label>
+                                    <select id="sltApprovePaydaysDetailslabourContract" class="form-control Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>From Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single Reqrd" id="txtApprovePaydaysDetailsfromdate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>To Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single Reqrd" id="txtApprovePaydaysDetailstodate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnApprovePaydaysDetails" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                                <div class="form-group col-xs-3 right_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnApprove" style="margin-top: 6%;" class="btn btn-block  btn-success">
+                                        Approve
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblApprovePaydaysDetails" class="box-body table-responsive left25padding">
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+<script>
+    $common.loadLockDate({ id: 'txtPendingPaydaysDetailstodate', tbName: 'To' });
+    $common.loadLockDate({ id: 'txtApprovePaydaysDetailsfromdate', tbName: 'From' });
+    $common.loadLockDate({ id: 'txtApprovePaydaysDetailstodate', tbName: 'To' });
+
+    $common.loadDropdown({ id: 'sltPendingPaydaysDetailslabourcategory', Field: 'UC_LabourCategory', DispKey: 'ID', DispCol: 'LabourCategory' });
+    $common.loadDropdown({ id: 'sltApprovePaydaysDetailslabourcategory', Field: 'UC_LabourCategory', DispKey: 'ID', DispCol: 'LabourCategory' });
+
+    $('.sltSite').on('change', function (e) {
+        if ($($app.fileName + ' .sltSite').val() != '') {
+            $common.loadDropdown({ id: 'sltApprovePaydaysDetailslabourContract', Field: 'UC_CName', DispKey: 'CardNumber', DispCol: 'ContractorName', Filterkey: 'SiteID', Filterval: $($app.fileName + ' .sltSite').val() });
+
+        }
+    });
+
+    function RefreshApprovePayday() {
+
+        setTimeout(function () {
+            $("#tblMasterGirdApprovePaydaysDetails").html('');
+        }, 50);
+    }
+
+
+    $('#btnApprove').on('click', function (e) {
+        var err = 0;
+        $.ajax({
+            url: window.location.origin + "/Attendance/EmpLockDate_SiteWise",
+            data: JSON.stringify({ SiteID: $('.AppSiteID').val(), LabourCatId: $('#sltApprovePaydaysDetailslabourcategory').val() }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {              
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        var gridObject = [];
+                        var results = JSON.parse(jsonResult.result);
+                        if (results.length > 0) {
+                            if ($('#txtApprovePaydaysDetailsfromdate').val() == results[0].FromDate && $('#txtApprovePaydaysDetailstodate').val() == results[0].LockDate) {
+
+                                var RowsDateCheck = $("#tblMasterGirdApprovePaydaysDetails").dataTable().fnGetNodes();
+                                if (RowsDateCheck.length <= 0) {
+                                    $app.showAlert("Please verify before Approve Paydays", 4);
+                                    err = 1;
+                                    return false;
+                                }
+
+                                if (confirm('Are you sure to Approve ' + $('.AppSiteID option:selected').text() + ' - ' + $('#sltApprovePaydaysDetailslabourContract option:selected').text() + ' Vendor ?')) {
+
+                                    //Approve
+                                    $.ajax({
+                                        url: window.location.origin + "/Attendance/FinalApprovePaydays",
+                                        data: JSON.stringify({ empid: $('#txtApprovePaydaysDetailsEmpid').val(), siteId: $('.AppSiteID').val(), LabourCatId: $('#sltApprovePaydaysDetailslabourcategory').val(), Fromdate: $('#txtApprovePaydaysDetailsfromdate').val(), Todate: $('#txtApprovePaydaysDetailstodate').val() }),
+                                        dataType: "json",
+                                        contentType: "application/json",
+                                        type: "POST",
+                                        success: function (jsonResult) {
+                                            
+                                            $app.CheckSessionExpired(jsonResult);
+                                            switch (jsonResult.Status) {
+                                                case true:
+                                                    var resultsout = JSON.parse(jsonResult.result);
+                                                    if (resultsout.length > 0) {
+                                                        $app.showAlert(resultsout[0].Status + " - " + resultsout[0].ContractName, 2);
+                                                        RefreshApprovePayday();
+                                                    }
+                                                    break;
+                                                case false:
+                                                    $app.showAlert("Error in Approving", 4);
+                                                    break;
+                                            }
+                                        },
+                                        error: function (jqXHR, textStatus, errorThrown) {
+                                            
+                                            console.log(errorThrown);
+                                            $(".overlay").hide();
+                                        },
+                                        complete: function () {
+
+                                        }
+
+                                    });
+                                    
+                                }
+
+
+
+
+
+
+                            } else {
+                                $app.showAlert("Invalid Lock Date", 4);
+                                return false;
+                            }
+
+                        } else {
+                            $app.showAlert("Invalid Lock Date", 4);
+                            return false;
+                        }
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+
+            }
+
+        });
+
+    });
+
+    $('#sltApprovePaydaysDetailslabourContract').on('change', function (e) {
+        $('#txtApprovePaydaysDetailsEmpid').val($('#sltApprovePaydaysDetailslabourContract').val());
+    });
+
+    $('#sltApprovePaydaysDetailslabourcategory').on('change', function (e) {
+        if ($('#sltApprovePaydaysDetailslabourcategory').val() == 2) {
+            $('.Contract').hide();           
+            $('#txtApprovePaydaysDetailsEmpid').val('RS');
+        } else {
+            $('.Contract').show();
+        }
+        
+    });
+
+    // $common.loadDropdown({ id: 'sltApprovePaydaysDetailslabourContract', Field: 'UC_CName', DispKey: 'CardNumber', DispCol: 'ContractorName' });
+
+    var value = $app.Lrole;
+    
+    if (value == "USER" || value.substr(0, 3) == 'WIN') {
+        $('.BulkProcess').html('');
+    }
+
+    if (value == "USER") {
+        $('.Emp').hide();
+    }
+    var value1 = $app.Luser;
+    $('[id*="Empid"]').val(value1);
+</script>
+@Scripts.Render("~/admin-lte/js/custom.js")

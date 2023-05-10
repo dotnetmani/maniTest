@@ -1,0 +1,383 @@
+﻿@*<script src="~/Js/excelimport.js"></script>*@
+<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ADAccountTemp_WF2">
+                                    Request Information
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_ADAccountTemp_WF2" class="panel-collapse collapse ">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+                                <div class="col-sm-12 col-md-12 EmpInfo">
+                                    <div class="row">
+
+                                        <div class="row">
+                                            <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                                <label class="fnt17">Dept Name : &nbsp;</label>
+                                                <label id="lblApplicantDeptName"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                                <label class="fnt17">BU : &nbsp;</label>
+                                                <label id="lblApplicantBU"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-4 enbborder ">
+                                                <label class="fnt17">Apply Date : &nbsp;</label>
+                                                <label id="lblRequestDate"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                                <label class="fnt17">Applicant ID : &nbsp;</label>
+                                                <label id="lblApplicantID"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-6 enbborder">
+                                                <label class="fnt17">Applicant Name : &nbsp;</label>
+                                                <label id="lblApplicantName"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="form-group col-sm-12 col-md-2 left_right_2padding hide">
+                                        <label>Emp ID</label>
+                                        <input class="form-control" id="Empid" type="text" placeholder="Emp ID">
+                                    </div>
+                                </div>
+
+
+                                <div id="RequestPage">
+                                    <div style="padding-left: 1%;">
+                                        <div id="DivApporver" class="DivApporver" style="display: none;">
+                                            @Html.Partial("~/Views/Workflow/ApproverLevel.cshtml")
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <div class="box-header prheadercss" style="padding-left: 1%;">
+                                        @Html.Partial("~/Views/Master/Excelimport.cshtml")
+
+                                    </div>
+                                </div>
+
+                                <div id="ApprovePage" class="nodisp">
+                                    <h5 class="box-title text-center">Approve Details</h5>
+                                    <div id="DataShow">
+                                        <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
+                                        </div>
+                                    </div>
+
+                                    <h5 class="box-title text-center">Approve History</h5>
+                                    <div id="HistoryData">
+                                        @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
+                                    </div>
+                                    <div class="ApproverUC">
+                                        @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
+                                    </div>
+                                    <br />
+                                    <br />
+                                    <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+
+                                    <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+    <input type="hidden" id="htnAppID" value="eITAD" />
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+    $('.lod').hide();
+    var value = $app.Luser;
+    $('#Empid').val(value);
+
+    function GetEmpInfo() {
+        var value = $app.Luser;
+
+        
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Application/GetApplicantInformation',
+            data: { "Empid": value },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                var out = JSON.parse(jsonResult.result[0]);
+
+                //Information about Employee
+                var info = JSON.parse(jsonResult.result[2]);
+                $.each(info, function (index, Master) {
+                    for (var key in Master) {
+                        $('#lbl' + key).text(Master[key]);
+                    }
+                });
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+            }
+        });
+    }
+
+    $(function () {
+        $('#divdoc').hide();
+        $('.btnFIHSubmit').hide();
+        
+        if ($app.WFTask_Name != null) {
+            if ($app.WFTask_Name.toLowerCase() == "user" || $app.WFTask_Name.toLowerCase() == "") {
+                $('#divdoc').show();
+            }
+        }
+        //$('.DocUpload').hide();
+        GetEmpInfo();
+
+        GetApproverList();
+      
+        $('#btnBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Outbox').click();
+            $masterGrid.SPID = '';
+
+            setTimeout(function () {
+                
+
+                $("#ddloutboxApplication").val($app.WFAppId);
+                $("#txtoutboxfromdate").val($app.Fromdt);
+                $("#txtoutboxtodate").val($app.Todt);
+                $('#dvTitle').html('<h4>' + 'Finished Tasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('#btnClear').click(function () {
+            $masterGrid.SPID = '';
+            $('#ADReqForm').click();
+            setTimeout(function () {
+                $('.ReqSingle').click();
+            }, 40);
+        });
+
+
+        $('#btnInboxBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Inbox').click();
+            $masterGrid.SPID = '';
+            setTimeout(function () {
+                
+
+                $("#ddlInboxApplication").val($app.WFAppId);
+                $("#txtInboxfromdate").val($app.Fromdt);
+                $("#txtInboxtodate").val($app.Todt);
+
+                $("#ddlBInboxApplication").val($app.WFAppId);
+                $("#txtBInboxfromdate").val($app.Fromdt);
+                $("#txtBInboxtodate").val($app.Todt);
+
+                $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+
+    });
+
+
+    $('.DISPONLY').hide();
+    function GetApproverList() {
+
+        var data = [];
+        var data1 = [];
+        var Col = 'PID';
+        var ColVal = '~$PID~';
+        var row = '';
+        var err = 0;
+
+        $($app.fileName + ' *').filter(':input').each(function () {
+
+            if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+            }
+            else {
+
+                if (this.id != '') {
+
+                    if (this.id.indexOf("txt") >= 0) {
+
+                        if (Col == "") {
+                            Col = this.id.replace('txt', '').trim();
+                            ColVal = "~" + $(this).val() + "~";
+                        } else {
+                            Col = Col + "," + this.id.replace('txt', '').trim();
+                            ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                        }
+                    }
+                    else if (this.id.indexOf("ddl") >= 0) {
+                        if (Col == "") {
+                            Col = this.id.replace('ddl', '').trim();
+                            ColVal = "~" + $(this).val() + "~";
+                        }
+                        else {
+                            Col = Col + "," + this.id.replace('ddl', '').trim();
+                            ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                        }
+
+                    }
+                }
+            }
+
+            row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+        });
+        data.push(row);
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            async: false,
+            url: window.location.origin + '/Master/PGetApprovalMatrix',
+            data: JSON.stringify({ AppID: $app.AppId, FormData: data }),
+            dataType: "json",
+            contentType: "application/json; charset=utf-8",
+            success: function (jsonResult) {
+                
+                switch (jsonResult.Status) {
+                    case true:
+                        
+                        if (jsonResult.result.length > 0) {
+
+                            
+                            $("#htnAppID").val(jsonResult.result[0]);
+                            if ($("#htnAppID").val() == "0") {
+
+                                $('#DivApporver').hide()
+
+                            }
+                            else {
+                                //$APPmasterGrid.loadApporvelLevel('0');
+                                //$common.loadIncharge();
+                                $('#DivApporver').show()
+                            }
+
+                        }
+                        break;
+                    case false:
+                        $app.showAlert(jsonResult.Message, 4);
+                        break;
+                }
+            },
+            error: function (xhr, status, p3, p4) {
+
+                
+                var err = "Error " + " " + status + " " + p3 + " " + p4;
+                if (xhr.responseText && xhr.responseText[0] == "{")
+                    err = JSON.parse(xhr.responseText).Message;
+                console.log(err);
+            },
+
+            complete: function () {
+
+            }
+        });
+    }
+
+
+    if ($('#ApprovePage').css('display') == "block") {
+        if ($app.WFPanel.toLowerCase().indexOf("inbox") > 0) {
+            $('#btnBack').hide();
+        }
+
+        if ($app.WFPanel.toLowerCase().indexOf("outbox") > 0) {
+            $('#btnInboxBack').hide();
+            console.log($('.ApproverUC').html());
+            $('.ApproverUC').remove();
+        }
+    }
+
+    if ($app.WFSingle == "Yes") {
+        $masterGrid.HideProcess();
+    }
+
+</script>
+<style>
+    .prheadercss {
+        min-height: 36px;
+        background-position-x: right 6px !important;
+        background-position-y: 15% !important;
+        background-position-x: 98% !important;
+        background: url(/admin-lte/img/globe24x24.png) no-repeat 10% 15%;
+        background-position: right 3px;
+        text-align: left;
+        padding-top: 7px;
+        border: 0;
+        vertical-align: baseline;
+        display: block;
+        background-color: #ffffff;
+        text-shadow: none;
+        box-shadow: 0 2px 15px #000;
+        border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border: 2px solid #003b7f;
+        color: #0d0c0c;
+        padding-bottom: 1%;
+        margin-right: 1%;
+    }
+</style>

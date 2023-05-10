@@ -1,0 +1,207 @@
+﻿
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_TimShtProject">
+                                    Timesheet Project
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_TimShtProject" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Project</label>
+
+                                    <input type="text" class="form-control Reqrd project" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtProject" placeholder="Enter the Project" autofocus>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">TimSht_Project</div>
+                                    <div class="parameter nodisp">Project@project)~UserID@UserID)</div>
+                                    <div class="sapp nodisp">tf</div>
+                                    <label>&nbsp;</label>
+                                    <button id="btnTimShtProjectAdd" class="btn btn-block btn-success btnTimShtProjectAdd">Add</button>
+                                    <button id="btnTimShtProject" class="btn btn-block btn-success btnTimShtProject nodisp">Go</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblTimShtProject" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+<script>
+    var value = $app.Lrole;
+    
+    if (value == "USER" || value.substr(0, 3) == 'WIN') {
+        $('.BulkProcess').html('');
+        $('#btnAddMasterLeaveOpening').remove();
+    }
+
+
+    if (value == "USER") {
+        setTimeout(function () {
+            $('.btnTimShtProject').remove();
+        }, 50);
+    }
+
+
+    if (value == "USER") {
+        $('.Emp').hide();
+    }
+
+    $('.project').on('change', function (e) {
+        
+        var RowsDateCheck = $("#tblMasterGirdTimShtProject").dataTable().fnGetNodes();
+        for (i = 0; i < RowsDateCheck.length; i++) {
+            if ($(RowsDateCheck[i]).find("td:nth-child(1)").html().trim().toLowerCase() == $(".project").val().trim().toLowerCase()) {
+                $app.showAlert("Already Exist " + $(".project").val(), 4);
+                $(".project").val('');
+                $(".project").focus();
+                return false;
+            }
+        }
+        var regexNum = new RegExp("^[a-zA-Z0-9 -()]*$");
+        if (regexNum.test($(this).val())) {
+            return true;
+        }
+        else {
+            err = 1;
+            $app.showAlert("Invalid special character in Project!!!", 4);
+            $(this).val('');
+            return false;
+        }
+
+        
+    });
+    setTimeout(function () {
+        $('.btnTimShtProject').click();
+    }, 300);
+   
+
+    $('.btnTimShtProject,.btnTimShtProjectAdd').click(function () {
+        
+
+        var err = 0;
+        var opt = '';
+
+        if ($(this).attr('id') == "btnTimShtProjectAdd")
+        {
+            opt = $('.project').val();
+            if($('.project').val().trim()=="")
+            {
+                $app.showAlert("Project should not be empty!!!", 4);
+            }
+        }
+
+        if (err == 1) {
+            return false;
+        }
+        var userID = $app.Luser;
+
+        var Panel = "TimShtProject";
+        var spname = $($app.fileName + ' .spname').text().trim()+"_Select";
+        var parameter = $($app.fileName + ' .parameter').text().trim();
+        var Serviceapp = $($app.fileName + ' .sapp').text().trim();
+
+        parameter = parameter.replace('project)', $('.project').val());
+        parameter = parameter.replace('UserID)', userID);
+        if (opt!='') {
+            $(".overlay").show();
+        }
+        
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter,app:Serviceapp }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        var gridObject = [];
+                        var results = JSON.parse(jsonResult.result);
+                        if (results.length > 0) {
+                            var columnsIn = results[0];
+                            for (var key in columnsIn) {
+                                if ($(window).width() < 600) {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : (key == 'Empid' || key == 'EmployeeName') ? 'nodisp' : ''  //Iproud
+                                    });
+                                }
+                                else {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'EligibleAccess' ? 'nodisp' : ''
+                                    });
+
+                                }
+                            }
+                            $masterGrid.gridObject = gridObject;
+                            $masterGrid.gridData = JSON.parse(jsonResult.result);
+                            var modelContent = $masterGrid.createTable($masterGrid.gridObject, Panel);
+                            $('#tbl' + Panel).html('');
+                            $('#tbl' + Panel).html(modelContent);
+                            $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                            
+                            if (opt !='') {
+                                $app.showAlert("Project "+opt+" saved successfully", 2);
+                                $('.project').val('');
+                            }
+                        } else {
+                            $('#tbl' + Panel).html('');
+                            $('#tbl' + Panel).html('<i>No Records</i>');
+                        }
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                //  $('#Progress').modal('toggle');  //Hide Progress
+                if ($(window).width() < 600) {
+                    $('.dataTables_filter').addClass('nodisp');
+                    $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                } else {
+                    $('.dataTables_filter').removeClass('nodisp');
+                }
+                $(".overlay").hide();
+            }
+
+        });
+
+    });
+
+</script>
+@Scripts.Render("~/admin-lte/js/custom.js")

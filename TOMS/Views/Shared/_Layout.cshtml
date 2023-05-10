@@ -1,0 +1,1673 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Employee | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @Styles.Render("~/css/Headerbundles")
+    @Scripts.Render("~/js/Headerbundles")
+    <link href="admin-lte/plugins/bootstrap/css/jasny-bootstrap.min.css" rel="stylesheet" />
+    @*//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700*@
+
+    <style>
+        #logout:hover {
+            color: red !important;
+            text-decoration: none;
+        }
+
+        #spinner {
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            /*background: url(Your Loading Image Path) 50% 50% no-repeat #ede9df;*/
+        }
+
+        .nodisp {
+            display: none;
+        }
+    </style>
+    @Scripts.Render("~/Scripts/JSM.min.js")
+    <script type="text/javascript">
+            @this.RenderJavaScriptModelInit()
+        $(document).ready(function () {
+            @this.RenderJavaScriptModelInitReady()
+        });
+    </script>
+</head>
+<body class="hold-transition sidebar-mini sidebar-collapse">
+
+    <div class="wrapper">
+
+        <!-- Navbar -->
+        <!-- /.navbar -->
+        <!-- Main Sidebar Container -->
+        <aside class="main-sidebar sidebar-dark-primary elevation-4">
+            <!-- Brand Logo -->
+            @*<a href="index3.html" class="brand-link">
+                    <img src="admin-lte/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3"
+                         style="opacity: .8">
+                    <span class="brand-text font-weight-light">AdminLTE 3</span>
+                </a>*@
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Sidebar user panel (optional) -->
+                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                    <div class="image">
+                        <img src="~/admin-lte/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
+                    </div>
+                    <div class="info">
+                        @*<a href="#" id="Emp_Profile1" class="d-block">Employee Name</a>*@
+                        <label id="EmpProfile" class="d-block">Employee Name</label>
+                    </div>
+                </div>
+                <!-- Sidebar Menu -->
+                <nav class="mt-2">
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                        <!-- Add icons to the links using the .nav-icon class
+                        with font-awesome or any other icon font library -->
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="Attendance" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-users"></i>
+                                <p>
+                                    Attendance Details
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" id="Master" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-fw fa-database"></i>
+                                <p>
+                                    Master Details
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="ShiftDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-calendar-check-o nav-icon"></i>
+                                        <p>Shift Master</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="WeekoffDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-calendar-times-o nav-icon"></i>
+                                        <p>Weekoff Master</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="HolidayDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-calendar nav-icon"></i>
+                                        <p>Holiday Master</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="LeaveMaster" class="nav-link">
+                                        <i class="fa fa-user-times nav-icon"></i>
+                                        <p>Leave Master</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="E-SwipeDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-hand-pointer-o nav-icon"></i>
+                                        <p>E-Swipe Master</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="OTDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-clock-o nav-icon"></i>
+                                        <p>OT Master</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="LockDate" class="nav-link">
+                                        <i class="fa fa-fw fa-lock nav-icon"></i>
+                                        <p>Lock Date Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ePRCurrencyMaster" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Currency Master</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="KaizenCoOrdinator" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Kaizen Co-Ordinator</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="KaizenProcessOwner" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Kaizen ProcessOwner</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="KaizenHead" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Kaizen Head</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="MaterialExpenseMaster" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Material Expense</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="GLMaster" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>GL Master</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ePayVendorMaster" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Payment Vendor</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="InterSalesDN" class="nav-link">
+                                        <i class="nav-icon fa fa-fw fa-edit"></i>
+                                        <p>
+                                            Internal Sales DN
+                                        </p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Help_DocumentMaster" class="nav-link">
+                                        <i class="nav-icon fa fa-fw fa-edit"></i>
+                                        <p>
+                                            Help Document Upload
+                                        </p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="TimeSheetProject" class="nav-link">
+                                        <i class="fa fa-fw fa-clock-o nav-icon"></i>
+                                        <p>
+                                            TimeSheet Project
+                                        </p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="RTVMaster" class="nav-link">
+                                        <i class="nav-icon fa fa-fw fa-edit"></i>
+                                        <p>
+                                            Supplier Master
+                                        </p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="AODApprovalMaster" class="nav-link">
+                                        <i class="nav-icon fa fa-fw fa-edit"></i>
+                                        <p>
+                                            AOD Approver
+                                        </p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="InterSalesMaster" class="nav-link">
+                                        <i class="nav-icon fa fa-fw fa-edit"></i>
+                                        <p>
+                                            Internal Sales Access
+                                        </p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="InterSalesPlan" class="nav-link">
+                                        <i class="nav-icon fa fa-fw fa-edit"></i>
+                                        <p>
+                                            Internal Sales Plan
+                                        </p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="VendorMapping" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Vendor and Buyer</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="STRLocationMaster" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Location Master</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Epayment_Approver_Add" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Epayment Approver Master</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="EmployeeDetails" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-user-circle"></i>
+                                <p>
+                                    Employee Details
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="ProductionBreak" class="nav-link">
+                                        <i class="fa fa-fw fa-industry nav-icon"></i>
+                                        <p>Production Break</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPRouteBoardingPoint" class="nav-link">
+                                        <i class="fa fa-fw fa-industry nav-icon"></i>
+                                        <p>Route and Boardingpoint</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPCovidPost" class="nav-link">
+                                        <i class="fa fa-fw fa-industry nav-icon"></i>
+                                        <p>Covid Post</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPCovidPostSingle" class="nav-link">
+                                        <i class="fa fa-fw fa-industry nav-icon"></i>
+                                        <p>Covid Post Single</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPCLPlantDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-industry nav-icon"></i>
+                                        <p>CL master</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="CLLeaveUpload" class="nav-link">
+                                        <i class="fa fa-fw fa-industry nav-icon"></i>
+                                        <p>Leave Reason Upload</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPLeaveDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-user-times nav-icon"></i>
+                                        <p>Leave Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPShiftDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-male nav-icon"></i>
+                                        <p>Shift Change Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPOvertimeDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-clock-o fa fa-fw fa-plus-circle nav-icon"></i>
+                                        <p>Overtime Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPeSwipeDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-hand-pointer-o nav-icon"></i>
+                                        <p>eSwipe Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPBusinessTripDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-plane nav-icon"></i>
+                                        <p>Business Trip Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPShiftRotation" class="nav-link">
+                                        <i class="fa fa-fw fa-refresh nav-icon"></i>
+                                        <p>Employee Shift Rotation</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPCurrentShiftDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-male nav-icon"></i>
+                                        <p>Current Shift Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EMPCurrentShiftDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-male nav-icon"></i>
+                                        <p>Current Shift Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="PendingPaydays" class="nav-link">
+                                        <i class="fa fa-fw fa-male nav-icon"></i>
+                                        <p>Paydays to Payroll</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="OneDayLockExtent" class="nav-link">
+                                        <i class="fa fa-fw fa-unlock-alt nav-icon"></i>
+                                        <p>OneDay Lock Extent</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        @*<li class="nav-item has-treeview">
+                                <a href="#" id="Attendance" class="nav-link Main_Menu">
+                                    <i class="nav-icon fa fa-fw fa-history"></i>
+                                    <p>
+                                        History Details
+                                    </p>
+                                </a>
+                            </li>*@
+                        <li class="nav-item">
+                            <a href="#" id="DashboardReport" class="nav-link MainMenu">
+                                <i class="nav-icon icon fa fa-file-text"></i>
+                                <p>
+                                    DashBoard Report
+                                </p>
+                            </a><ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="Report_AP_Dashboard" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>AP DashBoard</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_AP_BioDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>AP BioDetails</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_TN_BioDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>TN BioDetails</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" id="Report" class="nav-link MainMenu">
+                                <i class="nav-icon icon fa fa-file-text"></i>
+                                <p>
+                                    Report
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="Report_HQEMPAttendanceData" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>HQ AttendanceData</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_CNSBG_EMPRecords" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>HR Emp Records</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_CNSBG_HQ" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>CNSBG_HQ Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_MusterDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Muster Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_PaidDays" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Paid Days Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_LastPunchDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Last Punch Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_AbsenteeismMusterDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Absenteeism Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_Terminatedpunch" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Terminated Employee Punch</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_Leavebalance" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Leave balance Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_LeaveDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Report Leave Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_RAWPUNCHDETAILS" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>RAWPUNCH DETAILS</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_ALLRAWPUNCHDETAILS" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>ALL BIOPUNCH DETAILS</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_HQWebservice" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>HQ Webservice Data Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_TimeofficePunch" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>MSS Comparison Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_ShiftPresentDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Shift Present Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_FTcosting" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>FT Costing Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_ShiftMusterDetails" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Shift Muster Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_ShiftMusterRoll" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Shift Muster Roll</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_ContinousPresentDays" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Continous Present Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_Continousabsentdays" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Continous n-Absent Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_CurrentyearEL" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Current year EL Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_MSSEmpwise" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>MSS Detailed Report</p>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a href="#" id="Report_WFOvertime" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Workflow Overtime Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_WFLeave" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Workflow Leave Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_WFEswipe" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Workflow Eswipe Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="HouseKeepingReport" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>SoftServices Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_Shiftchange" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Workflow ShiftChange Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_Approverdetails" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Approver Details Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="NONBOMPRReport" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Non-BOM-ePR</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ePOReport" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Non-BOM-PO Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="VehicleReport" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>VehicleRequest Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="FoodReport" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>FoodRequest Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="KaizenReport" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Kaizen Reward</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="VMFReport" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>VMF Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_InvalidOTReport" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Invalid Overtime Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_RejoinReport" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Employee Rejoin Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_DailyHC" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Daily HC</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_SuperCamera" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Super Camera Punch Data</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ExpenseReport" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Expense Issue/Return</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_DoorAccess" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Door Access</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_RLPaydays" class="nav-link">
+                                        <i class="fa fa-fw fa-file-excel-o nav-icon"></i>
+                                        <p>Download RL Paydays</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="efihpayreportform" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>TNS Payment Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="MMPriceReport" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>MMPrice Report</p>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a href="#" id="InternalSalesReport" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Internal Sales Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_DLSurvey" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>DL Survey (COVID-19)</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_IDLSurveyMissed" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>IDL Survey Missed</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_DLBusSurveyMissed" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>DL BUS Survey Missed</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_ContainmentZone" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Containment Zone</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_Timesheet" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>IDL Timesheet Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_Temperature" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Temperature Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_Violation" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Violation Tracker Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ePayRequestReport" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Payment Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="RTVReport" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>EDCS/RTV Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="AODReport" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>AOD Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="MRFReport" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>MRF Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="P2PReport" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>P2P Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ITFormsReport" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>ITForms Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_Windows_CovidSurvey" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Covid Survey Report</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_GetEmpAddressDetail" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Employee Address Details</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="Report_GetResignationDetail" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Employee Resignation Details</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="LeaveRequest" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    Leave Request
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="OTRequest" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    OT Request
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="ESwipeRequest" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    E-Swipe Request
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="ApplicationMaster" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-user-secret"></i>
+                                <p>
+                                    ApplicationMaster
+                                </p>
+                            </a>
+                        </li>
+                        @*<li class="nav-item has-treeview">
+                                <a href="#" id="EmployeeProfile" class="nav-link Main_Menu">
+                                    <i class="nav-icon fa fa-fw fa-user-secret"></i>
+                                    <p>
+                                        Employee Profile
+                                    </p>
+                                </a>
+                            </li>*@
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="ShiftChangeMaster" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-sign-out"></i>
+                                <p>
+                                    Shift Change Request
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="iProudGrievances" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    iProud Grievance Request
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="PID_Cancellation" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    PID Cancellation
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="InternalTransfer" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    Internal Transfer Form
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="EmpContactDetails" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-user-secret"></i>
+                                <p>
+                                    Emp Contact Details
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="ManpowerReqForm" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    Manpower Request
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" id="WorkFlow" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    WorkFlow
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="#" id="WFI_WorkflowIndex" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>To DoTasks</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="WFI_WorkflowIndex_Outbox" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Finished Tasks</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item nodisp">
+                                    <a href="#" id="Inbox" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>To DoTasks</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item nodisp">
+                                    <a href="#" id="Outbox" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Finished Tasks</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="GenericDemo" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Generic WF Demo</p>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" id="Role" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    Role
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="#" id="R_Role" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Role Master</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" id="WHForm" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    WH
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="WHInternalVehicle" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>WH Internal Vehicle</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="ePRApplyForm" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    Non-BOM-ePR
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="ePOReqForm" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    Non-BOM-ePO
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="KaizenReqform" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    Kaizen Request
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="ePaymentReqForm" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    ePayment Request
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="AODForm" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    AOD Form
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="VMFReqForm" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    VMF Request
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="EDCSForm" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    EDCS Request
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="SupplierPO" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    Vendor PO
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="InternalSalesForm" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    Internal Sales
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="Qualityslogan" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-clock-o"></i>
+                                <p>
+                                    Quality slogan
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" id="GeneralService" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    General Service
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="VehicleReqForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Vehicle Request</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="VehicleAllocation" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Vehicle Allocation</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="VehicleCostUpdation" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Vehicle Cost Updation</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="CanteenFoodRequest" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Food Request</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="HouseKeeping" class="nav-link">
+                                        <i class="nav-icon fa fa-fw fa-edit"></i>
+                                        <p>
+                                            SoftServices
+                                        </p>
+                                    </a>
+                                </li>
+                            </ul>
+
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a href="#" id="Production" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    Productivity
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="ExpenseIssue" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Expense Issue</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ExpenseReturn" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Expense Return</p>
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" id="PAYMENTSERVICE" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    PAYMENT SERVICE
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="efihpayform" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Payment Voucher</p>
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" id="SCM" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    SCM SERVICE
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="MMPriceInfo" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Material Price Info</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="CustomsDuty" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Duty/Credit Note</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="P2PForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>P2P Transfer</p>
+                                    </a>
+                                </li>
+                            </ul>
+
+
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="#" id="ITSERVICE" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    IT SERVICE
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="ADReqForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>AD Account</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="SuperNotesReq" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>SuperNotes Mail</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="InternetAccessReq" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Internet Access</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="GroupMailReq" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>SuperNotes Group Mail</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="SimReqForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Sim Request</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="SIMMasterUpload" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Sim Upload</p>
+                                    </a>
+                                </li>
+                            </ul>
+
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a href="#" id="QUERYFORMS" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    Query Forms
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="ePRQueryPRForms" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Non-BOM-ePR</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ePOrderQueryForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Non-BOM-ePO</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="VehicleQueryForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Vehicle Query</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="KaizenQuery" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Kaizen Query</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="FoodQueryForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Food Query</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="VMFQueryForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>VMF Query</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ExpenseQuery" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Expense Issue/Return</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ITSERVICEQUERY" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>IT SERVICE</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ResignationQueryForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Resignation Query</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="efihpayqueryform" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>TNS Payment Query</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="MMPriceQuery" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>MMPrice Query</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ePayQueryForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Payment Query</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="EDCSQuery" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>EDCS Query</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="AODQuery" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>AOD Query</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="P2PQuery" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>P2P Query</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-treeview">
+                            <a href="#" id="Help_Document" class="nav-link Main_Menu">
+                                <i class="nav-icon fa fa-fw fa-edit"></i>
+                                <p>
+                                    Help Document
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" id="AdminMain" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    Admin
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="display: none;">
+                                <li class="nav-item">
+                                    <a href="#" id="PID_Status" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>PID Status</p>
+                                    </a>
+                                </li>
+                            </ul>
+
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" id="HRService" class="nav-link MainMenu">
+                                <i class="nav-icon fa fa-th"></i>
+                                <p>
+                                    HR Service
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="#" id="HandBook" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>HR HandBook</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ProbationEvaluation" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Probation Evaluation</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ResignationFormReqForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Resignation Form</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ResignationHandOverReqForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Resignation HandOver </p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" id="ExitInterviewFormReqForm" class="nav-link">
+                                        <i class="fa fa-circle-o nav-icon"></i>
+                                        <p>Exit Interview Form</p>
+                                    </a>
+                                </li>
+                            </ul>
+
+                        </li>
+                    </ul>
+                </nav>
+                <!-- /.sidebar-menu -->
+            </div>
+            <!-- /.sidebar -->
+        </aside>
+        <!-- Content Wrapper. Contains page content -->
+        <div class="content-wrapper">
+            <!-- Content Header (Page header) -->
+            <div class="content-header">
+                <div class="container-fluid">
+                    <div class="row">
+
+                    </div>
+                    <div class=" row mb-2">
+                        <div class="" id="" style="width: 10%; float: left; padding-right: 1%;">
+                            <a href="#" id="home" style="float: left;"><i class="icon fa fa-home"></i>Home</a>
+                        </div>
+                        <div style="width: 70%; float: left; text-align: center;" id="dvTitle">
+
+                        </div>
+                        <div class="" id="" style="width: 20%; float: right; text-align: right; padding-right: 1%;">
+                            <div class="dropdown">
+                                <a href="#" id="TOSuserName" class="dropbtn" style="float: right;"><i class="icon fa fa-user-md"></i> @Request.RequestContext.HttpContext.Session["UserName"] </a>
+                                <div id="myDropdown" class="dropdown-content">
+                                    <a href="#" id="changepassword"><i class="icon fa fa-wrench"></i> Change Password</a>
+                                    <a href="#" id="logout"><i class="icon fa fa-key"></i> Log Out</a>
+                                </div>
+                            </div>
+
+                            @*<a href="#" id="logout" style="float: right;"><i class="icon fa fa-key"></i>Log Out</a>*@
+                        </div>
+                    </div><!-- /.row -->
+
+                </div><!-- /.container-fluid -->
+                <div id="dvBulletin" style="color: red;font-style: italic;"><marquee><label id="lblmessage"></label></marquee></div>
+            </div>
+            <!-- /.content-header -->
+            <!-- Main content -->
+            <div id="renderViews">
+                @RenderBody()
+            </div>
+            @*<section class="content">
+                    @RenderBody()
+                </section>*@
+            <!-- /.content -->
+        </div>
+        <!-- /.content-wrapper -->
+        <footer class="main-footer">
+            <strong>Copyright &copy; 2021 <a href="#">BHARATFIH</a>.</strong>
+            All rights reserved.
+            <div class="float-right d-none d-sm-inline-block">
+                <b>Version</b> 1.0.0
+            </div>
+        </footer>
+        <!-- Control Sidebar -->
+        <aside class="control-sidebar control-sidebar-dark">
+            <!-- Control sidebar content goes here -->
+        </aside>
+        <!-- /.control-sidebar -->
+    </div>
+    <div class="lod" style="display: none;">
+        <div class="overlayLogin" style="display: none;">
+            <div class="loader"></div>
+        </div>
+    </div>
+    <div class="overlay" style="display: none;">
+        <div class="loader"></div>
+    </div>
+    <style>
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 5;
+            width: 100%;
+            height: 100%;
+            display: none;
+        }
+
+        .overlayLogin {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 5;
+            width: 100%;
+            height: 100%;
+            display: none;
+            background-size: cover;
+        }
+
+        #loading-img {
+            background: url(/admin-lte/img/Loading.gif) center center no-repeat;
+            height: 100%;
+            z-index: 20;
+        }
+
+        .dropbtn {
+            color: #003b7f;
+            padding: 5px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+            .dropbtn:hover, .dropbtn:focus {
+                background-color: #2980B9;
+            }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            /*display: none;
+            position: absolute;
+            background-color: #f1f1f1;
+            min-width: 120%;
+            overflow: auto;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            margin-top: 30%;*/
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 1000;
+            display: none;
+            float: left;
+            min-width: 160px;
+            margin: 2px 0 0;
+            list-style: none;
+            font-size: 14px;
+            text-align: left;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border: 1px solid rgba(0,0,0,0.15);
+            border-radius: 0px;
+            -webkit-box-shadow: 0 6px 12px rgba(0,0,0,0.175);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.175);
+            background-clip: padding-box;
+            right: 0;
+            /* min-width: 200px; */
+            left: inherit;
+            /* box-shadow: 1px 10px 26px #ABABAB; */
+            -webkit-box-shadow: 1px 10px 26px #ABABAB;
+            -moz-box-shadow: 1px 10px 26px #ABABAB;
+            border-radius: 4px;
+        }
+
+            .dropdown-content a {
+                color: black;
+                padding: 5px 5px;
+                text-decoration: none;
+                display: block;
+            }
+
+        .dropdown a:hover {
+            background-color: #ddd;
+        }
+
+        .show {
+            display: block;
+        }
+    </style>
+    <div id="AddMasterData" class="modal fade" role="dialog" data-toggle="modal" aria-hidden="true" data-backdrop="static"
+         data-keyboard="false">
+        <div class="modal-dialog modal-dialog-popup" style="color: black;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
+                    <h4 class="modal-title"><label id="lblPopupmenuTitle"></label></h4>
+                </div>
+                <div class="modal-body">
+                    <!-- form start -->
+                    <form class="form-horizontal" id="frmMasterPopup">
+                        <div class="box-body" id="dvpopuprender">
+                        </div><!-- /.box-body -->
+                        <div class="box-footer">
+                            <input type="button" value="Cancel" class="btn btn-default pull-right" tabindex="6" data-dismiss="modal" />
+                            <input type="button" value="WindowClose" class="btn btn-default pull-right WindowClose nodisp" tabindex="6" />
+                            <input type="button" value="Save" tabindex="5" onclick="$masterGrid.save();" class="btn btn-primary col-md-offset-9" />
+                        </div><!-- /.box-footer -->
+                    </form>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+    <div id="FlowData" class="modal fade" role="dialog" data-toggle="modal" aria-hidden="true" data-backdrop="static"
+         data-keyboard="false">
+        <div class="modal-dialog " style="color: black;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i></button>
+                    <h4 class="modal-title"><label id="lblFlowDataTitle"></label></h4>
+                </div>
+                <div class="modal-body">
+                    <!-- form start -->
+                    <form class="form-horizontal" id="frmMasterFlowData">
+                        <div class="box-body" id="dvFlowData">
+                        </div><!-- /.box-body -->
+                        <div class="box-footer">
+                            <input type="button" value="Close" class="btn btn-default pull-right" tabindex="6" data-dismiss="modal" />
+                        </div><!-- /.box-footer -->
+                    </form>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+
+    <script>
+        //Array of images which you want to show: Use path you want.
+        var images = new Array('admin-lte/img/001.jpg', 'admin-lte/img/003.jpg', 'admin-lte/img/005.jpg', 'admin-lte/img/007.jpg', 'admin-lte/img/010.jpg', 'admin-lte/img/011.jpg', 'admin-lte/img/012.jpg');
+        var nextimage = 0;
+        doSlideshow();
+
+        function doSlideshow() {
+            if (nextimage >= images.length) { nextimage = 0; }
+            $('.overlayLogin')
+            .css('background-image', 'url("' + images[nextimage++] + '")')
+            .fadeIn(500, function () {
+                setTimeout(doSlideshow, 2000);
+            });
+        }
+    </script>
+    <script>
+        $('.mt-2 ul li a').click(function () {
+
+            var clk = $(this)
+            if ($(clk).hasClass("MainMenu") || $(clk).hasClass("Main_Menu")) {
+                $('.mt-2 ul li a').removeClass('active');
+                $('.mt-2').find('.menu-open').each(function () {
+                    $(this).removeClass('menu-open');
+                    $(this).find('.nav-treeview').hide();
+                });
+            } else {
+
+                $('.mt-2 ul li ul a').removeClass('active');
+            }
+
+            $(clk).addClass('active');
+            if (!$(clk).hasClass("MainMenu")) {
+                //if (this.id == "LeaveRequest" || this.id == "OTRequest" || this.id == "ESwipeRequest" || this.id == "ShiftChangeMaster") {
+                $app.WFSingle = "No";
+                // }
+                $app.CallControler(this);
+            }
+        });
+    </script>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $('#logout').on("click", function (e) {
+
+                $.ajax({
+                    url: window.location.origin + '/Authentication/Logout',
+                    data: null,
+                    dataType: "json",
+                    contentType: "application/json",
+                    type: "POST",
+                    async: false,
+                    success: function (jsonResult) {
+                        switch (jsonResult.success) {
+                            case true:
+                                $app.Luser = '';
+                                $app.Lrole = '';
+                                window.location = window.location.origin;
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+
+                    }
+                });
+            });
+            $('#home').on("click", function (e) {
+
+                window.location = window.location.origin + '/Home/Index';
+
+            });
+            $('#TOSuserName').on("click", function (e) {
+
+                document.getElementById("myDropdown").classList.toggle("show");
+                // Close the dropdown if the user clicks outside of it
+                window.onclick = function (event) {
+                    if (!event.target.matches('.dropbtn')) {
+
+                        var dropdowns = document.getElementsByClassName("dropdown-content");
+                        var i;
+                        for (i = 0; i < dropdowns.length; i++) {
+                            var openDropdown = dropdowns[i];
+                            if (openDropdown.classList.contains('show')) {
+                                openDropdown.classList.remove('show');
+                            }
+                        }
+                    }
+                }
+            });
+            $('#changepassword').on("click", function (e) {
+
+                $app.fileName = "ChangePassword";
+                $masterGrid.AddInitialize();
+
+            });
+            $('.WindowClose').on("click", function (e) {
+                $('#logout').click();
+            });
+
+        });
+    </script>
+    <script type="text/javascript" language="javascript">
+
+        function DisableBackButton() {
+            window.history.forward()
+        }
+        DisableBackButton();
+        window.onload = DisableBackButton;
+        window.onpageshow = function (evt) { if (evt.persisted) DisableBackButton() }
+        window.onunload = function () { void (0) }
+
+        function testalert(para) {
+
+            alert(para);
+        }
+    </script>
+    @this.RenderJavaScriptModelContainer()
+</body>
+</html>

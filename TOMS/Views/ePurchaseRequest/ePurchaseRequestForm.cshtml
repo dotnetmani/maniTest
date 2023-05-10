@@ -1,0 +1,972 @@
+﻿@*<script src="~/Js/excelimport.js"></script>*@
+<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ePurchaseRequestTemplateEPRS_WF">
+                                    Request Information
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_ePurchaseRequestTemplateEPRS_WF" class="panel-collapse collapse ">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+                                <div class="col-sm-12 col-md-12 EmpInfo">
+                                    <div class="row">
+                                        <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                            <label>Copy Items From OLD-PR/SR</label>
+                                            <input class="form-control txtOldPRNo" type="text" placeholder="PRNo/PID">
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                            <label>&nbsp;</label>
+                                            <button class="btn btn-block btncopyPR  btn-success">Get</button>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                                <label class="fnt17">Dept Name : &nbsp;</label>
+                                                <label id="lblApplicantDeptName"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                                <label class="fnt17">BU : &nbsp;</label>
+                                                <label id="lblApplicantBU"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-4 enbborder ">
+                                                <label class="fnt17">Apply Date : &nbsp;</label>
+                                                <label id="lblRequestDate"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                                <label class="fnt17">Applicant ID : &nbsp;</label>
+                                                <label id="lblApplicantID"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-6 enbborder">
+                                                <label class="fnt17">Applicant Name : &nbsp;</label>
+                                                <label id="lblApplicantName"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+
+                                    <div class="row inputrow">
+                                        <div class="form-group col-md-6 col-md-offset-6">
+                                            <label>Legal Entity<label style="color:red">*</label></label>
+                                            <select id="ddlLegalEntity" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtLegalEntity" class="form-control hide" type="text" readonly>
+
+                                        </div>
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <label>Purchase Request Type<label style="color:red">*</label></label>
+                                            <select id="ddlReqType" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtReqType" class="form-control hide" type="text" readonly>
+
+                                        </div>
+                                    </div>
+                                    <div class="row inputrow">
+                                       
+
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <label class="control-label">Purchase Items <label style="color:red">*</label></label>
+                                            <div class="text-left" id="dvRadioOption">
+                                                <input id="rbtnNon-BOM-Material" type="radio" class="Category" name="field" value="Non-BOM-Material">
+                                                <label for="Non-BOM-Material">Non-BOM-Material</label>
+                                                <input id="rbtnNon-BOM-Asset" type="radio" class="Category" name="field" value="Non-BOM-Asset">
+                                                <label for="Non-BOM-Asset">Non-BOM-Asset</label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>User Department<label style="color:red">*</label></label>
+                                            <select id="ddlUserDeptName" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtUserDeptName" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Purchase Department<label style="color:red">*</label></label>
+                                            <select id="ddlPurchaseDeptName" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtPurchaseDeptName" class="form-control hide" type="text" readonly>
+                                        </div>
+                                    </div>
+
+                                    <div class="row inputrow">
+
+                                       
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Applicant Department Leader<label style="color:red">*</label></label>
+                                            <select id="ddlUserDeptLeader" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtUserDeptLeader" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>User Department Manager<label style="color:red">*</label></label>
+                                            <select id="ddlUserDeptManager" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtUserDeptManager" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>PR Head<label style="color:red">*</label></label>
+                                            <select id="ddlPurchaseHead" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtPurchaseHead" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Currency<label style="color:red">*</label></label>
+                                            <select id="ddlCurrency" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtCurrency" class="form-control hide" type="text" readonly>
+                                        </div>
+                                    </div>
+
+                                    <div class="row inputrow">
+                                       
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>User Dept Extn.<label style="color:red">*</label></label>
+                                            <input id="txtUserDeptExtn" class="form-control Reqrd" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="12" type="text" placeholder="Extn.No">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Purchase Dept Extn.<label style="color:red">*</label></label>
+                                            <input id="txtPurchaseDeptExtn" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="12" class="form-control Reqrd " type="text" placeholder="Extn.No">
+                                        </div>
+
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Lead Time<label style="color:red">*</label></label>
+                                            <input id="txtLeadTime" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="3" class="form-control Reqrd " type="text" placeholder="Input PR Lead Days">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Demand Date<label style="color:red">*</label></label>
+                                            <div class="input-group">
+                                                <input id="txtDemandDate" type="text" class="form-control daterangepicker_Single Reqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>Purchase Request No<label style="color:red">*</label></label>
+                                            <input id="txtPurchaseRequestNo" class="form-control DISPONLY" type="text">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>INR Total<label style="color:red">*</label></label>
+                                            <input id="txtINRTotal" style="background: YELLOW;" class="form-control DISPONLY" type="text">
+                                        </div>
+
+                                        @*<div class="form-group col-md-3 col-md-offset-3">
+                                                <label>Purchase Request No.<label style="color:red">*</label></label>
+                                                <input id="txtPurchaseRequestNo"  disabled="disabled" class="form-control" type="text" placeholder="">
+                                            </div>*@
+
+                                        @*<div class="form-group col-md-3 col-md-offset-3">
+                                                <label>Total Amount in INR.<label style="color:red">*</label></label>
+                                                <input id="txtINRTotal" disabled="disabled" style="background-color: yellow" class="form-control" type="text" placeholder="">
+                                            </div>*@
+
+                                    </div>
+
+
+
+                                </div>
+
+
+                                <div class="row">
+
+
+                                </div>
+
+                                <div id="divdoc">
+                                    <br />
+                                    <div class="box-header DocUpload prheadercss">
+                                        @Html.Partial("~/Views/Master/Documentupload.cshtml")
+                                    </div>
+                                </div>
+
+                                <div id="RequestPage">
+
+                                    <br />
+                                    <div class="box-header prheadercss">
+                                        @Html.Partial("~/Views/Master/Excelimport-FIH.cshtml")
+
+                                        <div class="row inputrow">
+                                            <div class="col-md-6 ">
+                                            </div>
+                                            <div class="form-group col-md-6 col-md-offset-3">
+                                                <button id="btnPurchaseSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Send</button>
+                                                <button class="btn btn-primary" id="btnClear" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Clear</button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="ApprovePage" class="nodisp">
+                                    <h5 class="box-title text-center">Approve Details</h5>
+                                    <div id="DataShow">
+                                        <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
+                                        </div>
+                                    </div>
+                                    <div id="AssetData">
+                                        <h5 class="box-title text-center">Assest Details</h5>
+                                        <div class="col-sm-12 col-md-12 HeaderAssetData">
+                                            <div class="row inputrow">
+
+                                                <div class="form-group col-md-2 col-md-offset-3">
+                                                    <label>Idle Asset<label style="color:red">*</label></label>
+                                                    <select id="ddlIdleAsset" class="form-control S2Opt AReqrd"></select>
+                                                </div>
+                                                <div class="form-group col-md-2 col-md-offset-3">
+                                                    <label>Second Hand M/C<label style="color:red">*</label></label>
+                                                    <select id="ddlSecondHandMC" class="form-control S2Opt AReqrd"></select>
+                                                </div>
+                                                <div class="form-group col-md-2 col-md-offset-3">
+                                                    <label>Asset Type<label style="color:red">*</label></label>
+                                                    <select id="ddlAssetType" class="form-control S2Opt AReqrd"></select>
+                                                </div>
+
+
+                                                <div class="form-group col-md-3 col-md-offset-3">
+                                                    <label>&nbsp;<label style="color:white">*</label></label><br />
+                                                    <input type="file" id="excelfile" class="btn btn-success" />
+                                                </div>
+                                                <div class="form-group col-md-1 col-md-offset-3">
+                                                    <label>&nbsp;<label style="color:white">*</label></label>
+                                                    <input type="button" id="viewfile" value="Upload Data" onclick="ExportToTable()" class="btn btn-success" />
+                                                </div>
+
+
+                                            </div>
+
+                                            <div id="Assetitems" class="table-responsive">
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <h5 class="box-title text-center">Attached Documents</h5>
+                                    <div id="AttachedDocument">
+
+                                    </div>
+
+                                    <h5 class="box-title text-center">Approve History</h5>
+                                    <div id="HistoryData">
+                                        @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
+                                    </div>
+                                    <div class="ApproverUC">
+                                        @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
+                                    </div>
+                                    <br />
+                                    <br />
+                                    <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+
+                                    <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+    <input type="hidden" id="htnAppID" value="ePR" />
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+    $('.lod').hide();
+    function GetEmpInfo() {
+        var value = $app.Luser;
+
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Application/GetApplicantInformation',
+            data: { "Empid": value },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                var out = JSON.parse(jsonResult.result[0]);
+
+                //Information about Employee
+                var info = JSON.parse(jsonResult.result[2]);
+                $.each(info, function (index, Master) {
+                    for (var key in Master) {
+                        $('#lbl' + key).text(Master[key]);
+                    }
+                });
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+            }
+        });
+    }
+
+    $(function () {
+        $('#divdoc').hide();
+        $('.btnFIHSubmit').hide();
+
+        if ($app.WFTask_Name != null) {
+            if ($app.WFTask_Name.toLowerCase() == "user" || $app.WFTask_Name.toLowerCase() == "" || $app.WFTask_Name.toLowerCase() == "bm executive") {
+                $('#divdoc').show();
+            }
+        }
+        //$('.DocUpload').hide();
+        GetEmpInfo();
+        var dt = new Date();
+        var month = (dt.getMonth() + 1) < 10 ? '0' + (dt.getMonth() + 1) : (dt.getMonth() + 1);
+        var day = (dt.getDate() < 10) ? '0' + dt.getDate() : dt.getDate();
+        $('#txtReqDate').val(month + '/' + day + '/' + dt.getFullYear());
+
+        @*var Typevalue = '@Request.RequestContext.HttpContext.Session["ListType"]';
+        if (Typevalue == "FINISHED") {
+            $('#home').remove();
+            $('#btnBack').remove();
+            $('#btnInboxBack').remove();
+        } else if (Typevalue == "TODO") {
+            $('#home').remove();
+            $('#btnBack').remove();
+            $('#btnInboxBack').remove();
+        }*@
+        if ($app.WFSingle != "Yes") {
+
+            $common.loadPRDropdown({ id: 'ddlReqType', Field: 'GetePRTypeList', DispKey: 'CategoryTypesdetails', DispCol: 'CategoryTypesdetails' });
+            $common.loadPRDropdown({ id: 'ddlUserDeptName', Field: 'GetePRUserDeptList', DispKey: 'UserDeptName', DispCol: 'UserDeptName' });
+            $common.loadPRDropdown({ id: 'ddlPurchaseDeptName', Field: 'GetePRPurchseDeptList', DispKey: 'PurchaseDeptName', DispCol: 'PurchaseDeptName' });
+            $common.loadPRDropdown({ id: 'ddlCurrency', Field: 'GetePRCurrencyType', DispKey: 'Currency', DispCol: 'Currency' });
+            $common.loadVMFMasterData({ id: 'ddlLegalEntity', value: "LegalEntity" });
+            $('#txtLegalEntity,#txtReqType,#txtUserDeptName,#txtPurchaseDeptName,#txtCurrency,#txtUserDeptManager,#txtUserDeptLeader,#txtPurchaseHead').remove();
+
+        } else {
+            $('#ddlLegalEntity,#ddlReqType,#ddlUserDeptName,#ddlPurchaseDeptName,#ddlCurrency,#ddlUserDeptManager,#ddlUserDeptLeader,#ddlPurchaseHead').remove();
+
+            $('#txtLegalEntity,#txtReqType,#txtUserDeptName,#txtPurchaseDeptName,#txtCurrency,#txtUserDeptManager,#txtUserDeptLeader,#txtPurchaseHead').removeClass('hide');
+        }
+        //$common.loadePRTypeList({ id: 'ddlPurchaseRequestType' });
+        //$common.loadePRUserDeptList({ id: 'ddlUserdeptname' });
+        //$common.loadePRPurchaseDeptList({ id: 'ddlPurchaseDeptname' });
+        //$common.loadePRCurrency({ id: 'ddlCurrency' });
+
+        $common.loadPRDropdown({ id: 'ddlIdleAsset', Field: 'GetePRIdleAssetList', DispKey: 'IdleAssetType', DispCol: 'IdleAssetType' });
+        $common.loadPRDropdown({ id: 'ddlSecondHandMC', Field: 'GetePRSecondHandMCList', DispKey: 'SecondHandMC', DispCol: 'SecondHandMC' });
+        $common.loadPRDropdown({ id: 'ddlAssetType', Field: 'GetePRAssetTypeDetails', DispKey: 'AssetType', DispCol: 'AssetType' });
+
+
+        $("#dvRadioOption").change(function () {
+
+            $("#ddlUserDeptName").val('0');
+            $("#ddlUserDeptName").change();
+        });
+
+        $("#ddlUserDeptName").change(function () {
+
+            $common.loadUserDepartCodeManager({ id: 'ddlUserDeptManager', value: $("#ddlUserDeptName").val() });
+            $common.loadUserDepartPurchaseHead({ id: 'ddlPurchaseHead', value: $("#ddlUserDeptName").val() });
+
+            var strCheck = "";
+            if ($("#rbtnNon-BOM-Material").prop("checked")) {
+                strCheck = $("#rbtnNon-BOM-Material").val()
+
+            }
+            else if ($("#rbtnNon-BOM-Asset").prop("checked")) {
+                strCheck = $("#rbtnNon-BOM-Asset").val()
+
+            }
+
+            $common.loadDeptCodeLeaderNew({ id: 'ddlUserDeptLeader', checkvalue: strCheck, value: $("#ddlUserDeptName").val() });
+
+
+
+        });
+
+
+        $('#btnPurchaseSubmit').click(function () {
+
+            var PurchaseRequestTemplate = $('#tblMasterGirdePurchaseRequestTemplateEPRS_WF').dataTable().fnGetNodes();
+
+            var INRTotal = $(PurchaseRequestTemplate).find('td').eq(11).text();
+
+            if ($('#rbtnNon-BOM-Asset').prop('checked')) {
+
+                if (INRTotal > 10000000) {
+                    $app.showAlert("INR Total amount should not be more than 10000000 for Non-BOM-Asset", 4);
+                    $(".overlay").hide();
+                    return false;
+
+                }
+            }
+
+
+            $(".overlay").show();
+            setTimeout(function () {
+
+                var DocTable = $('#tblMasterGirdtblDocTable').dataTable().fnGetNodes();
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'PID';
+                var ColVal = '~$PID~';
+                var row = '';
+                var err = 0;
+
+                if (DocTable.length == 0) {
+                    err = 1;
+                    $app.showAlert("Please upload the required document ", 4);
+                    $(".overlay").hide();
+                    return false;
+                }
+
+
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+                    }
+                    else {
+
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($(this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $(this.id).parent().find('label').text().replace('**', '').replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+
+                            }
+                        }
+
+                        else if (this.name.indexOf("_Appsel") >= 0) {
+
+                            if ($(this).val() == 0) {
+                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+
+                        }
+
+
+                    }
+
+                });
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("_Appsel") >= 0) {
+                        if ($('#' + this.id).val() == 0) {
+                            $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 'danger');
+                            $(this).focus();
+                            err = 1;
+                            return false;
+                        }
+                    }
+                });
+
+                if (err == 1) {
+                    return false;
+                }
+
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+                            if (this.id.indexOf("rbtn") >= 0) {
+                                if ($("#" + this.id).prop("checked")) {
+                                    if (Col == "") {
+                                        Col = $("#" + this.id).attr("class");
+                                        ColVal = "~" + $(this).val() + "~";
+                                    } else {
+                                        Col = Col + "," + $("#" + this.id).attr("class");
+                                        ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                    }
+                                }
+
+                            }
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                if (Col == "") {
+                                    Col = this.id.replace('txt', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + this.id.replace('txt', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+                            else if (this.id.indexOf("ddl") >= 0) {
+                                if (Col == "") {
+                                    Col = this.id.replace('ddl', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                }
+                                else {
+                                    Col = Col + "," + this.id.replace('ddl', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+
+                            }
+                        }
+                    }
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+
+                var data1 = [];
+                var res = $('#ddlUserDeptLeader').val().split("-");
+                var res1 = $('#ddlUserDeptManager').val().split("-");
+                var res2 = $('#ddlPurchaseHead').val().split("-");
+
+                //if ($('#rbtnNon-BOM-Asset').prop('checked')) {
+                //    data1.push('Applicant Department Leader:' + res[0])//First Level
+                //}
+
+                if (res[0].trim() != "SystemUser") {
+                    data1.push('Applicant Department Leader:' + res[0].trim())//First Level 6/27/2019
+                }
+
+                data1.push('User Department Manager:' + res1[0].trim()) //Second Level
+
+                if (res2[0].trim() != "SystemUser") {
+
+                    data1.push('PR Head:' + res2[0].trim())//Third Level 12/21/2020
+
+                }
+                $($app.fileName + " .DivApporver *").filter('select').each(function () {
+
+                    if (this.id != '') {
+                        if (this.name.indexOf("_Appsel") >= 0) {
+                            if ($(this).val() != "SystemUser") {
+                                data1.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                            }
+                        }
+                    }
+                });
+                if (row == "") {
+                    $app.showAlert('Select aleast one Date', 4);
+                    return false;
+                }
+
+                $.ajax({
+                    url: window.location.origin + '/Master/ePurchaseEntryUpload',
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_ePurchaseRequestTemplateEPRS_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID(), xlImport: $importscreen.fileResponseData }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        $app.CheckSessionExpired(jsonResult);
+                        switch (jsonResult.Status) {
+                            case true:
+
+
+                                if (jsonResult.result.length > 0) {
+
+
+                                    $masterGrid.gridObject = jsonResult.result[0];
+                                    $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                    var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                                    $($app.fileName + ' .dvTable').html('');
+                                    $($app.fileName + ' .dvTable').html(modelContent);
+                                    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                    if (jsonResult.result[2] == "Yes")
+                                        $($app.fileName + ' .btnFIHSubmit').show();
+                                    else
+                                        $($app.fileName + ' .btnFIHSubmit').hide();
+
+                                    $masterGrid.SPID = jsonResult.result[3];
+                                    $APPmasterGrid.UpdatePID($masterGrid.SPID);
+                                    var SPID = jsonResult.result[3];
+                                    $app.showAlert('ePR Request created successfully PID - ' + SPID, 2);
+                                    $masterGrid.ImportDoc("CD", "0", SPID, $app.getAppID(), "tblDocTable");
+                                    $('#WFI_WorkflowIndex_Outbox').click();
+                                    $masterGrid.SPID = '';
+
+                                }
+                                else {
+                                    $app.showAlert('There is some error while importing the Excel File.', 3);
+                                }
+
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $('#btnDocUpload').hide();
+                        $(".overlay").hide();
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+            }, 5);
+
+        });
+
+        $('#btnBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Outbox').click();
+            $masterGrid.SPID = '';
+
+            setTimeout(function () {
+
+
+                $("#ddloutboxApplication").val($app.WFAppId);
+                $("#txtoutboxfromdate").val($app.Fromdt);
+                $("#txtoutboxtodate").val($app.Todt);
+                $('#dvTitle').html('<h4>' + 'Finished Tasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('#btnClear').click(function () {
+            $masterGrid.SPID = '';
+            $('#ePRApplyForm').click();
+            setTimeout(function () {
+                $('.ReqSingle').click();
+            }, 40);
+        });
+
+
+        $('#btnInboxBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Inbox').click();
+            $masterGrid.SPID = '';
+            setTimeout(function () {
+
+
+                $("#ddlInboxApplication").val($app.WFAppId);
+                $("#txtInboxfromdate").val($app.Fromdt);
+                $("#txtInboxtodate").val($app.Todt);
+
+                $("#ddlBInboxApplication").val($app.WFAppId);
+                $("#txtBInboxfromdate").val($app.Fromdt);
+                $("#txtBInboxtodate").val($app.Todt);
+
+                $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('.btncopyPR').click(function () {
+            $('.btnRemovefile').click();
+
+
+            $.ajax({
+                url: window.location.origin + '/Purchase/GetCopyPR',
+                data: JSON.stringify({ PRNo: $(".txtOldPRNo").val() }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                success: function (jsonResult) {
+
+                    switch (jsonResult.success) {
+                        case true:
+
+
+                            if (jsonResult.result.length > 0) {
+
+
+                                var resultsHeader = JSON.parse(jsonResult.result[0]);
+                                $masterGrid.LoadHeaderData(resultsHeader[0]);
+                                $('.HeaderData *').filter(':input').each(function () {
+                                    $('#' + this.id).prop("disabled", false)
+                                    if ($('#' + this.id).hasClass('DISPONLY')) {
+                                        $('.DISPONLY').hide();
+                                    }
+                                });
+                                //$('.dvRecord').removeClass('nodisp');
+                                //$('#dvInfo').hide();
+                                var resultsDetail = JSON.parse(jsonResult.result[1]);
+                                var columnsIn = resultsDetail[0];
+                                var gridObject = [];
+                                for (var key in columnsIn) {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': ''
+                                    });
+                                }
+                                $masterGrid.gridObject = gridObject;
+                                $masterGrid.gridData = resultsDetail;
+                                var modelContent = $masterGrid.createTable($masterGrid.gridObject, "CopyPR");
+                                $('.dvTable').html('');
+                                $('.dvTable').html(modelContent);
+                                $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                                $app.showAlert('Download and re-upload the Purchase line items', 1);
+                            }
+                            else {
+                                $app.showAlert('This OLD-PR/SR number is not exist.Please give valid number.', 4);
+                            }
+
+                            break;
+                        case false:
+                            $app.showAlert(jsonResult.Message, 4);
+                            break;
+                    }
+                },
+                complete: function () {
+                    // $('#Progress').modal('toggle');  //Hide Progress
+                    $('#tblMasterGirdCopyPR').DataTable().page.len(-1).draw();
+                    $('#tblMasterGirdCopyPR_length').hide();
+                    $('#tblMasterGirdCopyPR_filter').html($('#tblMasterGirdtblMasterGirdCopyPR_filter').html());
+                    $('#tblMasterGirdCopyPR_filter').css('float', 'right');
+                    $('#tblMasterGirdCopyPR_wrapper').css('overflow', 'auto');
+                    //Hide Pagenation
+                    $('.dataTables_paginate').hide();
+                    //$('.DocUpload').show();
+
+                    $(".overlay").hide();
+
+                },
+                error: function () {
+
+                    //     $('#Progress').modal('toggle');  //Hide Progress
+                    $(".overlay").hide();
+                }
+
+            });
+
+        });
+    });
+
+
+    $('.DISPONLY').hide();
+
+    function ExportToTable() {
+        $(".overlay").show();
+        setTimeout(function () {
+            var regex = /^([a-zA-Z0-9\s_\\.\-:])+(.xlsx|.xls)$/;
+            /*Checks whether the file is a valid excel file*/
+            if (regex.test($("#excelfile").val().toLowerCase())) {
+                var xlsxflag = false; /*Flag for checking whether excel is .xls format or .xlsx format*/
+                if ($("#excelfile").val().toLowerCase().indexOf(".xlsx") > 0) {
+                    xlsxflag = true;
+                }
+                /*Checks whether the browser supports HTML5*/
+                if (typeof (FileReader) != "undefined") {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        var data = e.target.result;
+                        /*Converts the excel data in to object*/
+                        if (xlsxflag) {
+                            var workbook = XLSX.read(data, { type: 'binary' });
+                        }
+                        else {
+                            var workbook = XLS.read(data, { type: 'binary' });
+                        }
+                        /*Gets all the sheetnames of excel in to a variable*/
+                        var sheet_name_list = workbook.SheetNames;
+
+                        var cnt = 0; /*This is used for restricting the script to consider only first sheet of excel*/
+                        sheet_name_list.forEach(function (y) { /*Iterate through all sheets*/
+                            /*Convert the cell value to Json*/
+                            if (xlsxflag) {
+                                var exceljson = XLSX.utils.sheet_to_json(workbook.Sheets[y]);
+                            }
+                            else {
+                                var exceljson = XLS.utils.sheet_to_row_object_array(workbook.Sheets[y]);
+                            }
+                            if (exceljson.length > 0 && cnt == 0) {
+                                BindTable(exceljson, '#exceltable');
+                                cnt++;
+                            } else {
+                                $app.showAlert("Please ensure first row (Employee | Dashboard) is deleted before upload!", 4);
+                            }
+                        });
+                        $('#exceltable').show();
+                    }
+                    if (xlsxflag) {/*If excel file is .xlsx extension than creates a Array Buffer from excel*/
+                        reader.readAsArrayBuffer($("#excelfile")[0].files[0]);
+                    }
+                    else {
+                        reader.readAsBinaryString($("#excelfile")[0].files[0]);
+                    }
+                }
+                else {
+                    $app.showAlert("Sorry! Your browser does not support HTML5!", 4);
+                }
+            }
+            else {
+                $app.showAlert("Please upload a valid Excel file & file name should not contain special character", 4);
+                //alert("Please upload a valid Excel file & frile name should not contail special character!");
+            }
+            $(".overlay").hide();
+        }, 400);
+
+
+    }
+    function BindTable(jsondata, tableid) {/*Function used to convert the JSON array to Html Table*/
+        //var columns = BindTableHeader(jsondata, tableid); /*Gets all the column headings of Excel*/
+
+
+
+        $('#tblMasterGirdAssetitems').DataTable().page.len(-1).draw();
+        $('#tblMasterGirdAssetitems_length').hide();
+        var err = 0;
+        for (var i = 0; i < jsondata.length; i++) {
+            var regex = new RegExp("^[a-zA-Z0-9 +-]+$");
+            if (regex.test(jsondata[i]["AssetNo"]) && regex.test(jsondata[i]["AssetClass"]) && regex.test(jsondata[i]["WBSID"]) && regex.test(jsondata[i]["GLCode"])) {
+                $('.RID' + jsondata[i]["RowID"]).parent().find('.AssetNo_TB').val(jsondata[i]["AssetNo"]);
+                $('.RID' + jsondata[i]["RowID"]).parent().find('.SubNo_TB').val(jsondata[i]["SubNo"]);
+                $('.RID' + jsondata[i]["RowID"]).parent().find('.AssetClass_TB').val(jsondata[i]["AssetClass"]);
+                $('.RID' + jsondata[i]["RowID"]).parent().find('.WBSID_TB').val(jsondata[i]["WBSID"]);
+                $('.RID' + jsondata[i]["RowID"]).parent().find('.GLCode_TB').val(jsondata[i]["GLCode"]);
+            }
+            else {
+                err = 1;
+                i = jsondata.length;
+            }
+            //var row$ = $('<tr/>');
+            //for (var colIndex = 0; colIndex < columns.length; colIndex++) {
+            //    var cellValue = jsondata[i][columns[colIndex]];
+            //    if (cellValue == null)
+            //        cellValue = "";
+            //    row$.append($('<td/>').html(cellValue));
+            //}
+            //$(tableid).append(row$);
+        }
+
+        if (err == 1) {
+            $app.showAlert("Invalid Character uploading in (RowID - " + jsondata[i]["RowID"] + ") for Asset No / Asset Class", 4);
+            // $app.showAlert("Invalid File", 4)
+        } else {
+            $app.showAlert("File uploaded successfully Please verify!!!", 2);
+        }
+
+    }
+
+    if ($('#ApprovePage').css('display') == "block") {
+        if ($app.WFPanel.toLowerCase().indexOf("inbox") > 0) {
+            $('#btnBack').hide();
+        }
+
+        if ($app.WFPanel.toLowerCase().indexOf("outbox") > 0) {
+            $('#btnInboxBack').hide();
+            console.log($('.ApproverUC').html());
+            $('.ApproverUC').remove();
+        }
+    }
+
+    if ($app.WFSingle == "Yes") {
+        $masterGrid.HideProcess();
+    }
+
+</script>
+<style>
+    .prheadercss {
+        min-height: 36px;
+        background-position-x: right 6px !important;
+        background-position-y: 15% !important;
+        background-position-x: 98% !important;
+        background: url(/admin-lte/img/globe24x24.png) no-repeat 10% 15%;
+        background-position: right 3px;
+        text-align: left;
+        padding-top: 7px;
+        border: 0;
+        vertical-align: baseline;
+        display: block;
+        background-color: #ffffff;
+        text-shadow: none;
+        box-shadow: 0 2px 15px #000;
+        border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border: 2px solid #003b7f;
+        color: #0d0c0c;
+        padding-bottom: 1%;
+        margin-right: 1%;
+    }
+</style>

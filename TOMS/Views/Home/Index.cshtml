@@ -1,0 +1,896 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@*<link href="~/admin-lte/Animate/css/particles.css" rel="stylesheet" />
+    <link href="~/admin-lte/Animate/css/base.css" rel="stylesheet" />*@
+<div class="box-header with-border box-info bg17a2b8color active h5px">
+    <h4 class="box-title">
+        Home
+    </h4>
+    <a href="#" id="TimeSheetChart" style="float: right; margin-top: -3%; margin-right: 52%;">
+
+        <i class="nav-icon fa fa-fw fa-clock-o"></i>
+        TimeSheet
+    </a>
+    <a href="#" id="HRPPChart" style="float: right; margin-top: -3%; margin-right: 35%;">
+
+        <i class="nav-icon fa fa-fw fa-calendar-check-o"></i>
+        HR PP Head Count
+    </a>
+    <a href="#" id="WFChart" style="float: right; margin-top: -3%; margin-right: 20%;">
+        <i class="nav-icon fa fa-fw fa-arrow-left"></i>
+        WorkFlow
+        <i class="nav-icon fa fa-fw fa-arrow-right"></i>
+
+    </a>
+    <a href="#" id="SCChart" style="float: right; margin-top: -3%; margin-right: 5%;">
+        Shift Change
+        <i class="nav-icon fa fa-fw fa-repeat"></i>
+
+    </a>
+</div>
+<div class="contentdiv" style="overflow: hidden;">
+    @*<div class="grid__item">
+            <button class="action"><svg class="icon icon--rewind"><use xlink:href="#icon-rewind"></use></svg></button>
+            <button class="particles-button">Upload</button>
+        </div>*@
+    <div class="div1">
+        <div class="div1nested nesteddiv">
+            <span class="spanfnt">
+                <a class="afnt" href="#"></a>
+            </span>
+        </div>
+    </div>
+    <div class="div2">
+        <div class="div2nested nesteddiv">
+            <span class="spanfnt">
+                <a class="afnt" href="#"></a>
+            </span>
+        </div>
+    </div>
+    <div class="div3">
+        <div class="div3nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div4">
+        <div class="div4nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div5">
+        <div class="div5nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div6">
+        <div class="div6nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div7">
+        <div class="div7nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div8">
+        <div class="div8nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div9">
+        <div class="nesteddiv div9nested">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div10">
+        <div class="div10nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div11">
+        <div class="div11nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div12">
+        <div class="div12nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div13">
+        <div class="div13nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div14">
+        <div class="div14nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div15">
+        <div class="div15nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+    <div class="div16">
+        <div class="div16nested nesteddiv">
+            <span class="spanfnt"><a class="afnt" href="#"></a></span>
+        </div>
+    </div>
+</div>
+<div id="dvWFChart" class="box-body WFChart table-responsive left25padding">
+    <div class="row">
+        <br />
+        <div class="col-md-6">
+            <div id="container" style="width:100%;height:400px;border:1px solid double"></div>
+        </div>
+        <div class="col-md-6">
+            <div id="container2" style="width:100%;height:400px;border:1px solid double"></div>
+        </div>
+    </div>
+    <div class="row">
+        <br />
+        <div class="col-md-6">
+            <div id="container3" style="width:100%;height:400px;border:1px solid double"></div>
+        </div>
+        <div class="col-md-6">
+            <div id="container4" style="width:100%;height:400px;border:1px solid double"></div>
+        </div>
+    </div>
+</div>
+<div id="dvTimeSheetChart" class="box-body TimeSheetChart table-responsive left25padding">
+    <div class="row">
+        <div class="col-md-12">
+            <div id="container_ts" style="width:100%;height:400px;border:1px solid double"></div>
+        </div>
+    </div>
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+@Scripts.Render("~/admin-lte/js/plugins/echarts.min.js")
+@*<script src="~/admin-lte/Animate/js/anime.min.js"></script>
+    <script src="~/admin-lte/Animate/js/particles.js"></script>
+    <script src="~/admin-lte/Animate/js/demo.js"></script>*@
+<script>  
+    $('#home,#WFChart,#SCChart,#HRPPChart,#TimeSheetChart').hide();
+    var WFjsonData = {};
+    var value = $app.Luser;
+    $('.d-block').text(value);
+    //var Hvalue = $app.Lrole;
+    //var Uservalue = $app.Luser;
+    var Hvalue = '@Request.RequestContext.HttpContext.Session["UserRole"]';
+    var Uservalue = '@Request.RequestContext.HttpContext.Session["UserID"]';
+
+    @*var UserName = '@Request.RequestContext.HttpContext.Session["UserName"]';
+    $('#TOSuserName1').text(UserName);*@
+
+    var Picvalue = '@Request.RequestContext.HttpContext.Session["UserPIC"]';
+    $('.img-circle').attr("src", Picvalue);
+    var wfurl = '@Request.RequestContext.HttpContext.Session["WFUrl"]';
+    if (wfurl != "") {
+        $('.content-wrapper').addClass('SideBarDisp');
+        $('.SideBarDisp').removeClass('content-wrapper');
+        $('.main-sidebar').hide();
+        $('.lod').show();
+    } else {
+        $('.lod').hide();
+    }    
+    if (window.location.href.indexOf('?') >= 0) {
+        setTimeout(function () {
+            $('#Attendance').click();
+        }, 50)
+    }
+    $('.contentdiv a').click(function () {
+        var te = $(this).attr('href');
+        $(te).click();
+    });
+
+
+    if (window.location.href.indexOf('SSO') >= 0) {
+        setTimeout(function () {
+            var str = window.location.href;
+            var res1 = str.split("#");
+            var res = res1[1].split("/");
+            $('#' + res[0]).click();
+        }, 50)
+    }
+    else if (window.location.href.indexOf('iProud') >= 0) {
+            setTimeout(function () {
+                var str = window.location.href;
+                var res1 = str.split("#");
+                var res = res1[1].split("/");
+               
+                $('#' + res[0]).click();
+            }, 50)
+        }
+
+
+
+
+    //////////////////////// Start Check Role////////////////////
+    setTimeout(function () {
+        $.ajax({
+            url: window.location.origin + '/Home/CheckRole',
+            data: null,
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.success) {
+                    case true:
+                        var out = jsonResult.result[0];
+                        if (out.length == 0) {
+                            $('.contentdiv').html('');
+                            $app.showAlert('Access Denied', 4);
+                            window.location = window.location.origin;
+                            return false;
+                        }
+                        $('#EmpProfile').html(jsonResult.result[1]);
+                        $app.Luser = jsonResult.result[1];
+                        $app.Lrole = jsonResult.result[4];
+                        $('.img-circle').attr("src", jsonResult.result[2]);
+                        if (jsonResult.result[1] != "Admin") {
+                            $('.mt-2 ul li a').each(function () {
+                                $(this).addClass('hide');
+                            });
+                            $(out).each(function () {
+                                $('#' + this.MenuValue).removeClass('hide');
+                                $('#' + this.MenuValue).parent().removeClass('hide');
+                            });
+                            var LMenu = 0;
+                            var Menu = 0;
+                            var MSet = [];
+                            var myarr = ["Master", "Role", "EmployeeDetails", "Report", "WorkFlow", "QUERYFORMS", "Inbox", "Outbox"];
+                            $('.contentdiv a').each(function () {
+                                start: while (true) {
+                                    if (out.length == Menu) {
+                                        if (LMenu < 200) {
+                                            Menu = 0;
+                                        } else {
+                                            Menu = 0;
+                                            break;
+                                        }
+                                    }
+                                    LMenu = LMenu + 1;
+                                    if (MSet.indexOf(out[Menu].MenuValue) < 0 && myarr.indexOf(out[Menu].MenuValue) <= 0 && out[Menu].MenuName != "Attendance" && $(this).width() >= out[Menu].MenuName.length * 10) {
+                                        $(this).attr('href', '#' + out[Menu].MenuValue);
+                                        $(this).html(out[Menu].MenuName);//.replace('EMP','Employee'));
+                                        MSet.push(out[Menu].MenuValue);
+                                        break;
+                                        // console.log(out[Menu].MenuName+'--->'+$(this).width() + '--' + out[Menu].MenuName.length)
+                                    }
+                                    else {
+                                        Menu = Menu + 1;
+                                        continue start;
+                                    }
+                                }
+                                Menu = Menu + 1;
+
+                            });
+                            $('.contentdiv a').each(function () {
+                                if ($(this).html() == "") {
+                                    $(this).parent().parent().parent().html('');
+                                }
+                            });
+                            $('.hide').each(function () {
+                                if ($(this).attr("id") != 'ShiftChangeMaster') {
+                                    $(this).parent().remove();
+                                }
+                            });
+                        }
+                        if (jsonResult.result[3].length > 5) {
+                            var out1 = JSON.parse(jsonResult.result[3]);
+                            $('#lblmessage').text(out1[0].Msg);
+                        } else {
+                            $('#dvBulletin').remove();
+                        }
+                        break;
+                    case false:
+                        var LPass = '@Request.RequestContext.HttpContext.Session["UserPwdChange"]';
+                        if (LPass == "Yes") {
+                            $('.wrapper').css('opacity', 0);
+                            $app.fileName = "ChangePassword";
+                            $masterGrid.AddInitialize();
+                            $('.close').hide();
+                            $(".btn").each(function () { if (this.value == "Save") { } else { $(this).hide() } })
+                            $('.WindowClose').removeClass('nodisp');
+                            $('.WindowClose').show();
+                            $('.mt-2 ul li a').each(function () {
+                                $(this).remove();
+                            });
+                        }
+                        break;
+                }
+            },
+            complete: function () {
+                var WFUrl = '@Request.RequestContext.HttpContext.Session["WFUrl"]';
+                if (WFUrl != '') {
+                    setTimeout(function () {
+
+                        var Typevalue = '@Request.RequestContext.HttpContext.Session["ListType"]';
+                        $app.ChinaWF = Typevalue;
+                        if (WFUrl.indexOf("PID=") >= 0) {
+                            $('#WorkFlow').click();
+                            if (Typevalue == "FINISHED") {
+                                $('#Outbox').click();
+                            } else {
+                                $('#Inbox').click();
+                            }
+                            getInfo(WFUrl);
+                        }
+                        else {
+                            $('#WorkFlow').click();
+                            if (Typevalue == "FINISHED") {
+                                $('#WFI_WorkflowIndex_Outbox').click();
+                            } else {
+                                $('#WFI_WorkflowIndex').click();
+                            }
+                        }
+
+                    }, 10);
+                } else {
+                    $app.ChinaWF = "";
+                }
+            }
+        });
+
+        if ($app.hisClr != '20220720') {
+            $app.showAlert("Kindly Clear browser history using (Ctrl + F5)", 3);
+            $('.wrapper').html('');
+            setTimeout(function () {
+                $app.showAlert("Kindly Clear browser history using (Ctrl + F5)", 1);
+            }, 150)
+        }
+    }, 150);
+    ////////////////////////End Check Role////////////////////
+
+    if (Uservalue == "RS0002953" || Uservalue == "RS0000162" || Uservalue == "RS0002679" || Uservalue == "RS0002348") {
+        getTimesheet();
+        $('#home,#WFChart,#SCChart,#HRPPChart,#TimeSheetChart').show();
+        $('.contentdiv,.WFChart').hide();
+    }
+    else if (Uservalue == "RS0003054" || Uservalue == "RS0002676") {
+        setTimeout(function () {
+            getWFChart();
+            getDChart();
+            $('.contentdiv,.TimeSheetChart').hide();
+            $('#home,#WFChart,#SCChart').show();
+        }, 500)
+    }
+    else if (Uservalue == "RS0002953") {
+        getDynamicChart();
+        $('.contentdiv,.TimeSheetChart').hide();
+        $('#home,#WFChart,#SCChart,#HRPPChart').show();
+    }
+    else {
+        $('.WFChart,.TimeSheetChart').hide();
+        $('#home,#WFChart,#SCChart,#HRPPChart,#TimeSheetChart').hide();
+    }
+    $('#WFChart').click(function () {
+        getWFChart();
+        getDChart();
+        $('.contentdiv,.TimeSheetChart').hide();
+        $('.WFChart').show();
+    });
+    $('#SCChart').click(function () {
+        getDynamicChart();
+        $('.contentdiv,.TimeSheetChart').hide();
+        $('.WFChart').show();
+    });
+    $('#TimeSheetChart').click(function () {
+        getTimesheet();
+        $('.contentdiv,.WFChart').hide();
+        $('.TimeSheetChart').show();
+    });
+    $('#HRPPChart').click(function () {
+        window.location.href = window.location.origin + "/Home/HRPPCount";
+    });
+    function getInfo(strWFUrl) {
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + "/Home/WFUserInfo",
+            data: { "URL": strWFUrl },
+            async: false,
+            //dataType: "text/html",
+            success: function (data) {
+                //  $app.CheckSessionExpired(data);
+                WFjsonData["PID"] = data.result[0];
+                $custom.loadAppID({ PID: data.result[0] });
+                WFjsonData["AppCode"] = $custom.WFAppID;
+                WFjsonData["TaskName"] = $app.WFTask_Name;
+                WFjsonData["APP_NAME"] = $app.WFApp_Name;
+                WFjsonData["FormID"] = $app.CommonWF;
+                if (data.result[5] == "FINISHED") {
+                    $app.fileName = "#P_Outbox";
+                } else {
+                    $app.fileName = "#P_Inbox";
+                }
+                $masterGrid.EditMasterData_WF(WFjsonData);
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                alert("error");
+            },
+            complete: function () {
+            }
+        });
+    }
+    function getWFChart() {
+        var err = 0;
+        if (err == 1) {
+            return false;
+        }
+        var spname = 'SP_Chart_Select';
+        var parameter = 'Rep@empid)~Date@PDate)~Site@sltSite)~Lcat@sltLcat)';
+        parameter = parameter.replace('empid)', Uservalue);
+        parameter = parameter.replace('PDate)', $($app.fileName + ' .PDate').val() == undefined ? '' : $($app.fileName + ' .PDate').val());
+        parameter = parameter.replace('sltSite)', $($app.fileName + ' .sltSite').val() == undefined ? '0' : $($app.fileName + ' .sltSite').val());
+        parameter = parameter.replace('sltLcat)', $($app.fileName + ' .sltLcat').val() == undefined ? '0' : $($app.fileName + ' .sltLcat').val());
+        $(".overlay").show();
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: 'wf' }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        Graph_pie(JSON.parse(jsonResult.result), 'container', 'Workflow Raised ', 'From their login for others', 'PID');
+                        Graph_bar(JSON.parse(jsonResult.result), 'container2', 'Workflow');
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                //  $('#Progress').modal('toggle');  //Hide Progress
+                if ($(window).width() < 600) {
+                    $('.dataTables_filter').addClass('nodisp');
+                    $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                } else {
+                    $('.dataTables_filter').removeClass('nodisp');
+                }
+                $(".overlay").hide();
+            }
+
+        });
+    }
+    function getDChart() {
+        var err = 0;
+        if (err == 1) {
+            return false;
+        }
+        var spname = 'SP_Chart_D_Select';
+        var parameter = 'Rep@empid)~Date@PDate)~Site@sltSite)~Lcat@sltLcat)';
+        parameter = parameter.replace('empid)', Uservalue);
+        parameter = parameter.replace('PDate)', $($app.fileName + ' .PDate').val() == undefined ? '' : $($app.fileName + ' .PDate').val());
+        parameter = parameter.replace('sltSite)', $($app.fileName + ' .sltSite').val() == undefined ? '0' : $($app.fileName + ' .sltSite').val());
+        parameter = parameter.replace('sltLcat)', $($app.fileName + ' .sltLcat').val() == undefined ? '0' : $($app.fileName + ' .sltLcat').val());
+        $(".overlay").show();
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: 'wf' }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        Graph_pie(JSON.parse(jsonResult.result), 'container3', 'Direct Upload', 'HR Special', 'Records');
+                        Graph_bar(JSON.parse(jsonResult.result), 'container4', 'HR Direct Upload');
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                //  $('#Progress').modal('toggle');  //Hide Progress
+                if ($(window).width() < 600) {
+                    $('.dataTables_filter').addClass('nodisp');
+                    $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                } else {
+                    $('.dataTables_filter').removeClass('nodisp');
+                }
+                $(".overlay").hide();
+            }
+
+        });
+    }
+    function getDynamicChart() {
+        var err = 0;
+        if (err == 1) {
+            return false;
+        }
+        var spname = 'SP_Chart_SC_Select';
+        var parameter = 'Rep@empid)~Date@PDate)~Site@sltSite)~Lcat@sltLcat)';
+        parameter = parameter.replace('empid)', Uservalue);
+        parameter = parameter.replace('PDate)', $($app.fileName + ' .PDate').val() == undefined ? '' : $($app.fileName + ' .PDate').val());
+        parameter = parameter.replace('sltSite)', $($app.fileName + ' .sltSite').val() == undefined ? '0' : $($app.fileName + ' .sltSite').val());
+        parameter = parameter.replace('sltLcat)', $($app.fileName + ' .sltLcat').val() == undefined ? '0' : $($app.fileName + ' .sltLcat').val());
+        $(".overlay").show();
+
+    }
+    function getTimesheet() {
+        var err = 0;
+        if (err == 1) {
+            return false;
+        }
+        var spname = 'SP_Chart_TimeSheet_Select';
+        var parameter = 'Rep@empid)';
+        parameter = parameter.replace('empid)', Uservalue);
+        $(".overlay").show();
+        $.ajax({
+            url: window.location.origin + "/Application/DynamicaccessList",
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: 'wf' }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        Graph_bar_TS(JSON.parse(jsonResult.result[0][0]), 'container_ts', 'Yesterday Timesheet', 'Timesheet', '', '');
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+
+                $(".overlay").hide();
+            }
+        });
+    }
+    function Graph_pie(obj, div, title, sub, vallabel) {
+        var myChart = echarts.init(document.getElementById(div));
+        var Names = [];
+        var seriess = [];
+        var result = [];
+        obj.reduce(function (res, value) {
+            if (!res[value.Name]) {
+                res[value.Name] = { Name: value.Name, Value: 0 };
+                result.push(res[value.Name])
+            }
+            res[value.Name].Value += value.Value;
+            return res;
+        }, {});
+
+        $.each(result.reverse(), function (i, item) {
+            Names.push(item.Name);
+            seriess.push({
+                value: item.Value,
+                name: item.Name
+            });
+        })
+        option = {
+            title: {
+                text: title,
+                subtext: sub,
+                x: 'left'
+            },
+            toolbox: { //可视化的工具箱
+                show: true,
+                feature: {
+                    saveAsImage: {//保存图片
+                        show: true
+                    }
+
+                }
+            },
+            tooltip: {
+                trigger: 'item',
+                formatter: "{a} <br/>{b} : {c} ({d}%)"
+            },
+            //legend: {
+            //    orient: 'vertical',
+            //    left: 'left',
+            //    data: Names
+            //},
+            series: [
+                {
+                    name: title,
+                    type: 'pie',
+                    radius: '50%',
+                    center: ['40%', '50%'],
+                    data: seriess,
+                    itemStyle: {
+                        emphasis: {
+                            shadowBlur: 2,
+                            shadowOffsetX: 0,
+                            shadowColor: 'rgba(0, 0, 0, 0.5)'
+                        },
+                        normal: {
+                            label: {
+                                show: true,
+                                formatter: "{b}:\n" + vallabel + " {c}\n"
+                            }
+                        }
+                    }
+                }
+            ]
+        };
+        myChart.setOption(option);
+    }
+    function Graph_bar(obj, div, title) {
+        // based on prepared DOM, initialize echarts instance
+        var myChart = echarts.init(document.getElementById(div));
+
+        var Names = [];
+        var seriess = [];
+        var leave = [];
+        var eswipe = [];
+        var overtime = [];
+        $.each(obj, function (i, item) {
+            if (Names.indexOf(item.Name) < 0) {
+                Names.push(item.Name);
+
+                var l = false;
+                var e = false;
+                var o = false;
+
+                $.each(obj.reverse(), function (j, detail) {
+                    if (item.Name == detail.Name && detail.Workflow == "Leave") {
+                        leave.push(detail.Value);
+                        l = true;
+                    }
+                    else if (item.Name == detail.Name && detail.Workflow == "eswipe") {
+                        eswipe.push(detail.Value);
+                        e = true;
+                    }
+                    else if (item.Name == detail.Name && detail.Workflow == "Overtime") {
+                        overtime.push(detail.Value);
+                        o = true;
+                    }
+                });
+
+                if (!l) {
+                    leave.push(0);
+                }
+                if (!e) {
+                    eswipe.push(0);
+                }
+                if (!o) {
+                    overtime.push(0);
+                }
+            }
+        });
+
+
+        option = {
+            title: {
+                text: title
+            },
+            tooltip: {},
+            legend: {
+                data: ['Leave', 'eswipe', 'Overtime']
+            },
+            xAxis: {
+                axisLabel: { rotate: -45 },
+                data: Names
+            },
+
+            yAxis: {},
+            series: [{
+                name: 'Leave',
+                type: 'bar',
+                color: 'gold',
+                data: leave
+            }, {
+                name: 'eswipe',
+                type: 'bar',
+                color: 'green',
+                data: eswipe
+            }, {
+                name: 'Overtime',
+                type: 'bar',
+                color: 'red',
+                data: overtime
+            }]
+        };
+
+        // use configuration item and data specified to show chart
+        myChart.setOption(option);
+    }
+    function Graph_bar_SC(obj, div, title, Cat1, Cat2, Cat3) {
+        // based on prepared DOM, initialize echarts instance
+
+        var myChart = echarts.init(document.getElementById(div));
+
+        var Names = [];
+        var seriess = [];
+        var Bar1 = [];
+        var Bar2 = [];
+        var Bar3 = [];
+        $.each(obj, function (i, item) {
+            if (Names.indexOf(item.Name) < 0) {
+                Names.push(item.Name);
+
+                var B1 = false;
+                var B2 = false;
+                var B3 = false;
+
+                $.each(obj, function (j, detail) {
+                    if (item.Name == detail.Name && detail.Workflow == Cat1) {
+                        Bar1.push(detail.Value);
+                        B1 = true;
+                    }
+                    else if (item.Name == detail.Name && detail.Workflow == Cat2) {
+                        Bar2.push(detail.Value);
+                        B2 = true;
+                    }
+                    else if (item.Name == detail.Name && detail.Workflow == Cat3) {
+                        Bar3.push(detail.Value);
+                        B3 = true;
+                    }
+                });
+
+                if (!B1) {
+                    Bar1.push(0);
+                }
+                if (!B2) {
+                    Bar2.push(0);
+                }
+                if (!B3) {
+                    Bar3.push(0);
+                }
+
+            }
+        });
+
+        option = {
+            title: {
+                text: title
+            },
+            tooltip: {
+                trigger: 'item',
+                formatter: "{b} : {c}"
+            },
+            legend: {
+                data: [Cat1, Cat2, Cat3]
+            },
+            xAxis: {
+                axisLabel: { rotate: -45 },
+                data: Names
+            },
+
+            yAxis: {},
+            series: [{
+                name: Cat1,
+                type: 'bar',
+                color: 'gold',
+                data: Bar1
+            }, {
+                name: Cat2,
+                type: 'bar',
+                color: 'red',
+                data: Bar2
+            },
+            {
+                name: Cat3,
+                type: 'bar',
+                color: 'blue',
+                data: Bar3
+            }]
+        };
+
+        // use configuration item and data specified to show chart
+        myChart.setOption(option);
+    }
+    function Graph_bar_TS(obj, div, title, Cat1, Cat2, Cat3) {
+        // based on prepared DOM, initialize echarts instance
+        var myChart = echarts.init(document.getElementById(div));
+        var Names = [];
+        var seriess = [];
+        var Bar1 = [];
+        var Bar2 = [];
+        var Bar3 = [];
+        $.each(obj, function (i, item) {
+            if (Names.indexOf(item.Name) < 0) {
+                Names.push(item.Name);
+
+                var B1 = false;
+                var B2 = false;
+                var B3 = false;
+
+                $.each(obj, function (j, detail) {
+                    if (item.Name == detail.Name && detail.Workflow == Cat1) {
+                        Bar1.push(detail.Value);
+                        B1 = true;
+                    }
+                    else if (item.Name == detail.Name && detail.Workflow == Cat2) {
+                        Bar2.push(detail.Value);
+                        B2 = true;
+                    }
+                    else if (item.Name == detail.Name && detail.Workflow == Cat3) {
+                        Bar3.push(detail.Value);
+                        B3 = true;
+                    }
+                });
+
+                if (!B1) {
+                    Bar1.push(0);
+                }
+                if (!B2) {
+                    Bar2.push(0);
+                }
+                if (!B3) {
+                    Bar3.push(0);
+                }
+
+            }
+        });
+        option = {
+            title: {
+                text: title
+            },
+            tooltip: {
+                "show": true,
+                formatter: function (tooltipItems, data) {
+                    console.log(tooltipItems);
+                    return tooltipItems.name + " : " + tooltipItems.value.replace('.', ' hrs ') + ' mins';
+
+                }
+            },
+            legend: {
+                data: [Cat1, Cat2, Cat3]
+            },
+            xAxis: {
+                axisLabel: { rotate: -45 },
+                data: Names
+            },
+
+            yAxis: {},
+            series: [{
+                name: Cat1,
+                type: 'bar',
+                color: 'gold',
+                data: Bar1
+            }, {
+                name: Cat2,
+                type: 'bar',
+                color: 'red',
+                data: Bar2
+            },
+            {
+                name: Cat3,
+                type: 'bar',
+                color: 'blue',
+                data: Bar3
+            }]
+        };
+        // use configuration item and data specified to show chart
+        myChart.setOption(option);
+    }
+</script>
+
+<script src="~/Scripts/mcur.js"></script>
+<style>
+    .contentdiv a {
+        color: white !important;
+        display: inline-block;
+        width: 100%;
+    }
+</style>

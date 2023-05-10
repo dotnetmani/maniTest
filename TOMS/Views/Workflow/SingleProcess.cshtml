@@ -1,0 +1,74 @@
+﻿
+<input style="display:none" type="button"  />
+<div class="row">
+    <div id="tblSingleProcess" class="box-body table-responsive left25padding">
+
+    </div>
+    <div id="Con_Inbox" class="row">
+        @*<div class="form-group col-md-12 col-md-2 left_right_2padding">*@
+        <div id="CSQueryTo" class="nodisp">
+            <label>Query To<label style="color:red">*</label></label>
+            <select id="shiftchangemaster_sltQueryTo" class="form-control Reqrd"></select>
+        </div>
+        <div id="divCommands" class="form-group col-md-12 col-md-2 left_right_2padding">
+            <label>Comments<label style="color:red">*</label><span>( Optional for approval )</span></label>
+            <textarea id="shiftchangemaster_txtIntReason" class="form-control Reqrd" rows="4"> </textarea>
+        </div>
+        <div id="btnStaysave" class="form-group col-xs-3 left_right_2padding nodisp">
+            <input type="button" value="Stay save" class="btn btn-success" id="btne-Approvedopex" />
+        </div>
+     
+        <div class="form-group col-xs-3 left_right_2padding ">
+            
+            @*<button id="btne-Approved" onclick="$masterGrid.Approve();" class="btn btn-success">Approve</button>*@
+            <input type="button" value="Approve" class="btn btn-success" id="btne-Approved" onclick="$masterGrid.Approve();" />
+            <input type="button" value="Approve" class="btn btn-success" id="btne-Approve-Gen-Validation"  style="display:none;" />
+            
+          
+        </div>
+        <div class="form-group col-xs-3 left_right_2padding">
+            <input type="button" value="Reject" class="btn btn-success" id="btne-Reject" onclick="$masterGrid.Reject();" />
+
+            @*<button id="btne-Reject" onclick="$masterGrid.Reject();" class="btn btn-success ">Reject</button>*@
+        </div>
+        <div class="form-group col-xs-3 left_right_2padding">
+            <input type="button" value="Query" class="btn btn-success" id="btne-Query"  onclick="$masterGrid.Query();" />
+            <input type="button" value="Send Query" class="nodisp" id="btne-SendQuery" onclick="$masterGrid.SendQuery();" />
+
+
+            @*<button id="btne-Query" onclick="$masterGrid.Query();" class="btn btn-success">Query</button>
+            <button id="btne-SendQuery" onclick="$masterGrid.SendQuery();" class="nodisp">Send Query</button>*@
+        </div>
+        @*<div class="form-group col-xs-3 left_right_2padding">*@
+        <div class="form-group col-xs-3 left_right_2padding">
+            <input type="button" value="Reply" class="nodisp" id="btne-Reply" onclick="$masterGrid.Reply();" />
+
+            @*<button id="btne-Reply" onclick="$masterGrid.Reply();" class="btn btn-success ">Reply</button>*@
+        </div>
+
+
+
+
+
+        <input type="hidden" id="ApprovalApi" name="ApprovalApi" value="" />
+        <!-- /.box -->
+    </div>
+</div>
+
+<script type="text/javascript">
+  
+   
+
+    $(function () {
+
+        $("#shiftchangemaster_sltQueryTo").change(function () {
+            //    $APPmasterGrid.LoadGirg();
+        });
+
+
+    })
+</script>
+@*<div class="overlay">
+    <div id="loading-img"></div>
+</div>*@
+

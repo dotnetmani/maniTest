@@ -1,0 +1,216 @@
+﻿
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_EmpOvertimeDetails">
+                                    Overtime Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_EmpOvertimeDetails" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtEmpOvertimeDetailsEmpid" placeholder="Enter the Employee Id">
+                                </div>
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>From Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtEmpOvertimeDetailsfromdate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>To Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtEmpOvertimeDetailstodate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnEmpOvertimeDetails" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblEmpOvertimeDetails" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_EmpOvertimeUpload">
+                                    Overtime Upload
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_EmpOvertimeUpload" class="panel-collapse collapse">
+                            <div class="box-header">
+                                @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblEmpOvertimeUpload" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>      
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_SplOTReleaseUpload">
+                                    Special OT Release Upload
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_SplOTReleaseUpload" class="panel-collapse collapse">
+                            <div class="box-header">
+                                @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblSplOTReleaseUpload" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_EmpOverTimeCancelDetails">
+                                    OverTime Cancellation Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_EmpOverTimeCancelDetails" class="panel-collapse collapse">
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtEmpOverTimeCancelDetailsEmpid" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>From Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtEmpOverTimeCancelDetailsfromdate" disabled>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>To Date</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtEmpOverTimeCancelDetailstodate" disabled>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnEmpOverTimeCancelDetails" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+                            <div id="tblEmpOverTimeCancelDetails" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_EmpOverTimeCancel">
+                                    OverTime Cancellation Upload
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_EmpOverTimeCancel" class="panel-collapse collapse">
+                            <div class="box-header">
+                                @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblOverTimeCancel" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>   
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_OvertimeConvert">
+                                    Overtime Convert Upload
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_OvertimeConvert" class="panel-collapse collapse">
+                            <div class="box-header">
+                                @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblOvertimeConvert" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>             
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+<script>
+    $common.loadLockDate({ id: 'txtEmpOvertimeDetailsfromdate', tbName: 'From' });
+    $common.loadLockDate({ id: 'txtEmpOvertimeDetailstodate', tbName: 'To' });
+    $('#txtEmpOverTimeCancelDetailsfromdate').val($('#txtEmpOvertimeDetailsfromdate').val());
+    $('#txtEmpOverTimeCancelDetailstodate').val($('#txtEmpOvertimeDetailstodate').val());
+
+    var value = $app.Lrole;
+    
+    if (value == "USER" || value.substr(0, 3)=='WIN') {
+        $('.BulkProcess').html('');
+    }
+
+    if (value == "USER") {
+        $('.Emp').hide();
+    }
+
+    var value1 = $app.Luser;
+    $('[id*="Empid"]').val(value1);
+</script>
+@Scripts.Render("~/admin-lte/js/custom.js")

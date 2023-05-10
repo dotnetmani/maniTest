@@ -1,0 +1,39 @@
+﻿
+<div class="form-group">
+    <label for="Code" class="col-sm-5 control-label">HelpDocument Name <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="2" readonly="readonly" onkeypress="return $validator.alphaonly(event, this.id);" id="helpdocument_txtFileName" placeholder="Enter the Help Document Name" autofocus>
+    </div>
+</div>
+<div class="form-group nodisp" >    
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="2" readonly="readonly" id="helpdocument_txtRollID" placeholder="Enter the Help Roll ID" autofocus>
+    </div>
+</div>
+<div class="form-group">
+    <label for="IsActive" class="col-sm-4 control-label">Active</label>
+    <div class="col-sm-6">
+        <select id="helpdocument_sltIsActive" class="form-control Reqrd" tabindex="4">
+            <option value="1">True</option>
+            <option value="0">False</option>
+        </select>
+    </div>
+</div>
+<script>   
+    $("#HelpDocument_txtOTGroup").change(function () {
+
+        if ($("#HelpDocument_txtHelpDocument").val() == 0)
+        {
+            $("#HelpDocument_txtHelpDocument").val('');
+        }
+        var RowsDateCheck = $("#tblMasterGirdHelpDocument").dataTable().fnGetNodes();
+        for (i = 0; i < RowsDateCheck.length; i++) {
+            if ($(RowsDateCheck[i]).find("td:nth-child(2)").html().trim().toLowerCase() == $("#HelpDocument_txtOTGroup").val().trim().toLowerCase()) {
+                $app.showAlert("Already Exist " + $("#HelpDocument_txtHelpDocument").val(), 4);
+                $("#HelpDocument_txtHelpDocument").val('');
+                $("#HelpDocument_txtHelpDocument").focus();
+                return false;
+            }
+        }
+    });
+</script>

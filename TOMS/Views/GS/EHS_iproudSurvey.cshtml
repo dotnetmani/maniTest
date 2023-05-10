@@ -1,0 +1,521 @@
+﻿<style>
+    .next {
+        background-color: #04AA6D;
+        color: white;
+    }
+</style>
+
+    <div class="box-group" id="accordion">
+        <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+        <div class="panel box box-primary card-title">
+            <div class="box-header with-border box-info bg17a2b8color active">
+                <h4 class="box-title">
+                    <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#EHS_iproudSurvey">
+                        EHS SAFETY SURVEY
+                    </a>
+                </h4>
+            </div>
+
+            <div class="form-group col-sm-12 col-md-2 left_right_2padding nodisp">
+                <label>Emp ID</label>
+                <input class="form-control Reqrd" id="Empid" readonly type="text" placeholder="Emp ID">
+            </div>
+            <div class="form-group col-sm-12 col-md-2 left_right_2padding nodisp">
+                <label>&nbsp;</label>
+                <button id="btnGo" class="btn btn-block  btn-success">Refresh</button>
+            </div>
+
+
+            <div id="EHS_iproudSurvey" class="panel-collapse collapse show ">
+                <div class="col-sm-12 col-md-12 ">
+
+                    <div class="col-sm-12 col-md-12 EmpInfo">
+                        <div class="row">
+
+                            <div class="row EmpInfodetails">
+                                <div class="form-group col-sm-12 col-md-6 enbborder">
+                                    <label class="fnt17">Emp ID : &nbsp;</label>
+                                    <label id="lblApplicantID"></label>
+                                </div>
+                                <div class="form-group col-sm-12 col-md-6 enbborder">
+                                    <label class="fnt17">Name : &nbsp;</label>
+                                    <label id="lblApplicantName"></label>
+                                </div>
+                                <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                    <label class="fnt17">Dept Name : &nbsp;</label>
+                                    <label id="lblApplicantDeptName"></label>
+                                </div>
+                                <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                    <label class="fnt17">BU : &nbsp;</label>
+                                    <label id="lblApplicantBU"></label>
+                                </div>
+
+                                <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                    <label class="fnt17">Section : &nbsp;</label>
+                                    <label id="lblSectionName">Software Developer</label>
+                                </div>
+
+                            </div>
+                            <div id="ConTbl" class="col-sm-12 col-md-6">
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="RequestPage" class="zero">
+                        <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+                            <div id="reqpage" class="form-group text-center">
+                                <div class="col-sm-12 col-md-12 ">
+                                    <h4 style="color:green"><b>SAFETY WEEK QUIZ PROGRAM</b></h4>
+                                </div>
+                                <div class="row">
+                                    <button class="next" id="btnEHSstart" type="button" onclick="showhide0()" style="background-color: green; margin: auto; display: block">START</button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="RequestPage1" class="one">
+                        <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+
+                            <div id="reqpage" class="form-group text-center">
+                                <div class="col-sm-12 col-md-12 ">
+                                    <b style="color:green">Thanks for your interest towards protection of Environment, Health & Safety!!!</b>
+                                </div>
+                                <div class="row">
+                                    <button class="next" id="btnEHSnext" type="button" onclick="showhide1()" style="background-color:green;margin:auto;display:block">NEXT &raquo;</button>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div id="RequestPage2" class="two">
+                        <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+                            <div id="reqpage" class="form-group text-center">
+                                <div class="col-sm-12 col-md-12 ">
+                                    <b style="color:green">Work safely…</b>
+                                </div>
+                                <div class="row">
+                                    <button class="next" id="btnEHScontinue" type="button" onclick="showhide2()" style="background-color:green;margin:auto;display:block">Continue &raquo;</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="RequestPage3" class="three">
+                        <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+                            <div id="reqpage" class="form-group text-center">
+                                <div class="col-sm-12 col-md-12 ">
+                                    <b style="color:green">Spread Safety Culture & Safe Behaviour…</b>
+                                </div>
+                                <div class="row">
+                                    <button class="next" id="btnEHScontinue1" type="button" onclick="showhide3()" style="background-color:green;margin:auto;display:block">Continue &raquo;</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="RequestPage4" class="four">
+                        <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+                            <div id="reqpage" class="form-group text-center">
+                                <div class="col-sm-12 col-md-12 ">
+                                    <b style="color:green">Make Everyday a Safer day for All BFIHians!!!</b>
+                                    <b style="color:green">Let’s start the quiz program</b>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12 ">
+                                    @*<lable> Let’s start the quiz program</lable>*@
+                                    <div class="row">
+                                        <button class="next" id="btnEHSstart1" type="button" onclick="showhide4()" style="background-color: green; margin: auto; display: block">START</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div id="RequestPage5" class="five">
+                        <div class="row">
+
+                            <button class="btn btn-block  btn-success submit">Submit</button>
+                        </div>
+                    </div>
+
+                    <div id="RequestPage6" class="six">
+                        <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+                            <div id="reqpage" class="form-group text-center">
+                                <div class="col-sm-12 col-md-12 ">
+                                    <b style="color:green">Thanks for your valuable participation !!!</b>
+                                </div>
+                                </br>
+                                <div class="col-sm-12 col-md-12 ">
+                                    <b style="color:green">
+                                        OUR AIM - ZERO HARM
+                                        AT WORKPLACE
+                                    </b>
+                                    </br>
+                                    
+                                    <img src="~/admin-lte/img/vision%20zero%20with%20dept%20bfih.png" />
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+              
+
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+
+<div class="form-group col-xs-3 left_right_2padding">
+    <div class="spname nodisp">Check_EHS_Survey</div>
+    <div class="parameter nodisp">Modifiedby@Modifiedby)</div>
+    <div class="sapp nodisp">wf</div>
+    <label>&nbsp;</label>
+ 
+</div>
+    <!-- /.col -->
+
+
+
+@Scripts.Render("~/admin-lte/js/custom.js")
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+<script type="text/javascript">
+    var value = "";
+
+    var div1 = document.querySelector('.zero');
+    var div2 = document.querySelector('.two');
+    var div3 = document.querySelector('.three');
+    var div4 = document.querySelector('.four');
+    var div5 = document.querySelector('.five');
+    var div6 = document.querySelector('.six');
+
+
+    $(document).ready(function () {
+        $(".zero").show();
+        $(".one").hide();
+        $(".two").hide();
+        $(".three").hide();
+        $(".four").hide();
+        $(".five").hide();
+        $(".six").hide();
+
+    });
+
+
+    if (window.location.href.indexOf('iProud') >= 0) {
+        //value = $('#Empid').val();
+        value = '@Request.RequestContext.HttpContext.Session["UserID"]';
+    }
+    else {
+
+        value = '@Request.RequestContext.HttpContext.Session["UserID"]';
+    }
+
+
+    checkAlready();
+
+    function showhide0() {
+        $(".zero").hide();
+        $(".one").show();
+        $(".two").hide();
+        $(".three").hide();
+        $(".four").hide();
+        $(".five").hide();
+        $(".six").hide();
+    }
+    function showhide1() {
+        $(".zero").hide();
+        $(".one").hide();
+        $(".two").show();
+        $(".three").hide();
+        $(".four").hide();
+        $(".five").hide();
+        $(".six").hide();
+    }
+    function showhide2() {
+        $(".zero").hide();
+        $(".one").hide();
+        $(".two").hide();
+        $(".three").show();
+        $(".four").hide();
+        $(".five").hide();
+        $(".six").hide();
+    }
+    function showhide3() {
+        $(".zero").hide();
+        $(".one").hide();
+        $(".two").hide();
+        $(".three").hide();
+        $(".four").show();
+        $(".five").hide();
+        $(".six").hide();
+    }
+    function showhide4() {
+        $(".zero").hide();
+        $(".one").hide();
+        $(".two").hide();
+        $(".three").hide();
+        $(".four").hide();
+        $(".five").show();
+        $(".six").hide();
+
+        survey();
+    }
+    function showhide5() {
+        $(".zero").hide();
+        $(".one").hide();
+        $(".two").hide();
+        $(".three").hide();
+        $(".four").hide();
+        $(".five").hide();
+        $(".six").show();      
+    }
+    function GetEmpInfo() 
+    {
+
+      
+       
+
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Application/GetApplicantInformation',
+            data: { "Empid": value },
+            async: false,
+            success: function (jsonResult) {
+                var out = JSON.parse(jsonResult.result[0]);
+
+                //Information about Employee
+                var info = JSON.parse(jsonResult.result[2]);
+                $.each(info, function (index, Master) {
+                    for (var key in Master) {
+                        $('#lbl' + key).text(Master[key]);
+                    }
+                });
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+
+            }
+        });
+    }
+    function checkAlready()
+    {
+        debugger;
+   
+        var spname = $('.spname').text().trim();
+        var parameter = $('.parameter').text().trim();
+        var Serviceapp = $('.sapp').text().trim();
+       
+        parameter = parameter.replace('Modifiedby)', value);
+      
+
+
+        $.ajax({
+                    url: window.location.origin + "/Application/Dynamicaccess",                    
+                    data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: Serviceapp }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    type: "POST",
+                    success: function (jsonResult) {
+                        
+                        $app.CheckSessionExpired(jsonResult);
+                        switch (jsonResult.Status) {
+                            case true:
+                                var gridObject = [];
+                                var results = JSON.parse(jsonResult.result);
+                           
+                                if (results[0].Result > 0) {
+                                    $("#btnEHSstart").attr("disabled", true);
+                                    $("#btnEHSstart").css("opacity", '0.2');
+                                    showhide5();
+                                    $app.showAlert('You have already finished', 3);
+                                }                               
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        
+                        console.log(errorThrown);
+                        $(".overlay").hide();
+                    },
+                    complete: function () {
+
+                        $(".overlay").hide();
+                    }
+
+                });
+    }
+
+
+    $(function () {
+        GetEmpInfo();
+
+        $(document).on('click', '#btnSave', function () {
+            debugger;
+            $(".overlay").show();
+            setTimeout(function () {
+
+
+                var data1 = [];
+
+               // $("#RequestPage5 p").each(function () { Console.log(this.length) });
+
+                var row = "";
+                
+                $("#RequestPage5 input[type='radio']:checked").each(function (index) {
+
+                    data1.push(this.id);
+                    //if (index == 0) { row = "Ans_id~" + this.id } else { row = row + "~" + this.id }
+
+                    //if (index == 0) { data1.push("Ans_id~" + this.id) } else { data1.push("$Ans_id~" + this.id) }
+                });
+                //data1.push(row);
+
+                var err = 0;
+                if (data1.length != 10) {
+                    err = 1;
+                    $app.showAlert('Please Select all questions.', 3);
+                    if (err == 1) {
+                        $(".overlay").hide();
+                        return false;
+                    }
+                }
+                else {
+                    err = 0
+                   // return true;
+                }
+
+
+                if (err == 0)
+                {
+                    $.ajax({
+                        url: window.location.origin + '/Master/SingleEntryUpload_Without_EX_Without_WF',
+                        data: JSON.stringify({ Empid: value, MenuId: "EHS_SurveyRequestTemplate", Lst: data1, aprvLst: null, AppID: 0 }),
+                        dataType: "json",
+                        contentType: "application/json",
+                        type: "POST",
+                        success: function (jsonResult) {                           
+                            
+                        },
+                        complete: function () {
+                            showhide5();
+                            $(".overlay").hide();
+                        },
+                        error: function () {
+                            $(".overlay").hide();
+                        }
+                    });
+
+                    
+                    $(".overlay").hide();
+                }
+
+
+            },30);
+        });
+    });
+    function survey() {
+        $(".overlay").show();
+        var UserID = '@Request.RequestContext.HttpContext.Session["UserID"]';
+        debugger;
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Application/Ehssafetysurvey',
+            data: {
+                SP_Name: "SP_EHS_Survey", Parameters: $('.parameter').text().replace(/p/g, '') + $('#lblApplicantID').text(), app: "wf"
+            },
+            async: false,
+            success: function (jsonResult) {
+                var out = JSON.parse(jsonResult.result[0]);
+
+
+                if (out.length > 0) {
+                    $('#RequestPage5').html('');
+
+                    var Result = "<fieldset>";
+                    $.each(out, function (index, Master) {
+                        if (Master.Type == 1)
+                        {
+                            if (Result == "<fieldset>") {
+                                Result = Result + "<p><label id=" + Master.Ans_id + " for='Gender'>" + Master.Value + "</label> <label style='color:red'>*</label></label><br/> ";
+                            }
+                            else
+                            {
+                                Result = Result + "</p><p><label id=" + Master.Ans_id + " for='Gender'>" + Master.Value + "</label> <label style='color:red'>*</label></label><br/> ";
+                            }
+
+                        }
+                        else if (Master.Type == 2)
+                        {
+                            Result = Result + '<input type="radio" id="' + Master.Ans_id + '" name="Gr' + Master.MapAnsID + '" value=' + Master.Value + '> ' + Master.Value + '<br>';
+                        }
+
+                    });
+
+                    Result = Result + '</fieldset>';
+
+                    Result = Result + "<div class='row'><button class='btn btn-block  btn-success submit' id='btnSave'>Finish</button></div>";
+
+                    $("#RequestPage5").html(Result);
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+                $(".overlay").hide();
+            }
+        });
+
+    }
+
+
+   
+
+
+  
+
+</script>
+<style>
+    .prheadercss {
+        min-height: 36px;
+        background-position-x: right 6px !important;
+        background-position-y: 15% !important;
+        background-position-x: 98% !important;
+        background: url(/admin-lte/img/globe24x24.png) no-repeat 10% 15%;
+        background-position: right 3px;
+        text-align: left;
+        padding-top: 7px;
+        border: 0;
+        vertical-align: baseline;
+        display: block;
+        background-color: #ffffff;
+        text-shadow: none;
+        box-shadow: 0 2px 15px #000;
+        border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border: 2px solid #003b7f;
+        color: #0d0c0c;
+        padding-bottom: 1%;
+        margin-right: 1%;
+    }
+</style>

@@ -1,0 +1,105 @@
+﻿@*@model WorkflowApp.Models.Inbox*@
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel WFSingle" data-parent="#accordion" href="#P_outbox">
+                                    Outbox
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_outbox" class="panel-collapse collapse ">
+
+
+
+                            <div class="box-header nodisp">
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Application Name <label style="color:red">*</label></label>
+                                    <select id="ddloutboxApplication" class="form-control"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>From Date <label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtoutboxfromdate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>To Date <label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtoutboxtodate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;<label style="color:white">*</label></label>          
+                                    <button id="btnoutbox" class="btn btn-block btn-success btnGobtn_WF">Go</button>
+                                </div>
+                            </div>
+
+                            @*<div class="box-header">
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>&nbsp;</label>
+                                        <button id="btnoutbox" class="btn btn-block btn-success btnGobtn_WF">View</button>
+                                    </div>
+                                </div>*@
+                            <!-- /.box-header -->
+                            <div id="tbloutbox" class="box-body table-responsive left25padding">
+
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!-- /.box -->
+        </div>
+        <!-- /.col -->
+
+    </div>
+    @Scripts.Render("~/admin-lte/js/custom.js")
+
+
+    <style>
+        .modal-dialog-popup {
+            max-width: 900px;
+            margin: 1.75rem auto;
+        }
+    </style>
+
+
+    <script type="text/javascript">
+
+        $(function () {
+
+            $APPmasterGrid.loadApplicationList({ id: 'ddloutboxApplication' });
+
+            $("#ddlApplication").change(function () {
+
+            });
+
+
+
+
+        });
+        $('#WFI_WorkflowIndex_Outbox').addClass('active');
+
+    </script>

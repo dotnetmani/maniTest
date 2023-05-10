@@ -1,0 +1,541 @@
+﻿@*@{
+        ViewBag.Title = "Index";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }*@
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+                    <div class="panel box box-primary ">
+                        <div class="box-header with-border box-info bg17a2b8color active">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#payday">
+                                    Paydays Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="payday" class="panel-collapse collapse">
+                            <!-- <div class="box-body">
+
+
+                            </div> -->
+                            <!-- <div class="box"> -->
+                            <div class="box-header">
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")                                 
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Emp. ID</label>
+                                    <input class="form-control" id="txtpaydayEmpid" type="text" placeholder="Enter Employee ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Month</label>
+                                    <select id="sltpaydayMonth" class="form-control">
+                                        <option value="1">Jan</option>
+                                        <option value="2">Feb</option>
+                                        <option value="3">Mar</option>
+                                        <option value="4">Apr</option>
+                                        <option value="5">May</option>
+                                        <option value="6">Jun</option>
+                                        <option value="7">Jul</option>
+                                        <option value="8">Aug</option>
+                                        <option value="9">Sep</option>
+                                        <option value="10">Oct</option>
+                                        <option value="11">Nov</option>
+                                        <option value="12">Dec</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Year</label>
+                                    <select id="sltpaydayYear" class="form-control">
+                                        <option>2018</option>
+                                        <option>2019</option>
+                                        <option>2020</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnpayday" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblpayday" class="box-body table-responsive left25padding">
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#lossofpay">
+                                    Loss of Pay Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="lossofpay" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Emp. ID</label>
+                                    <input class="form-control" id="txtlossofpayEmpid" type="text" placeholder="Enter Employee ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Month</label>
+                                    <select id="sltlossofpayMonth" class="form-control">
+                                        <option value="1">Jan</option>
+                                        <option value="2">Feb</option>
+                                        <option value="3">Mar</option>
+                                        <option value="4">Apr</option>
+                                        <option value="5">May</option>
+                                        <option value="6">Jun</option>
+                                        <option value="7">Jul</option>
+                                        <option value="8">Aug</option>
+                                        <option value="9">Sep</option>
+                                        <option value="10">Oct</option>
+                                        <option value="11">Nov</option>
+                                        <option value="12">Dec</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Year</label>
+                                    <select id="sltlossofpayYear" class="form-control">
+                                        <option>2018</option>
+                                        <option>2019</option>
+                                        <option>2020</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnlossofpay" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tbllossofpay" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#leavewithpay">
+                                    Leave with Pay Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="leavewithpay" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Emp. ID</label>
+                                    <input class="form-control" id="txtleavewithpayEmpid" type="text" placeholder="Enter Employee ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Month</label>
+                                    <select id="sltleavewithpayMonth" class="form-control">
+                                        <option value="1">Jan</option>
+                                        <option value="2">Feb</option>
+                                        <option value="3">Mar</option>
+                                        <option value="4">Apr</option>
+                                        <option value="5">May</option>
+                                        <option value="6">Jun</option>
+                                        <option value="7">Jul</option>
+                                        <option value="8">Aug</option>
+                                        <option value="9">Sep</option>
+                                        <option value="10">Oct</option>
+                                        <option value="11">Nov</option>
+                                        <option value="12">Dec</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Year</label>
+                                    <select id="sltleavewithpayYear" class="form-control">
+                                        <option>2018</option>
+                                        <option>2019</option>
+                                        <option>2020</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnleavewithpay" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblleavewithpay" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#presentdet">
+                                    Present Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="presentdet" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Emp. ID</label>
+                                    <input class="form-control" id="txtpresentdetEmpid" type="text" placeholder="Enter Employee ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Month</label>
+                                    <select id="sltpresentdetMonth" class="form-control">
+                                        <option value="1">Jan</option>
+                                        <option value="2">Feb</option>
+                                        <option value="3">Mar</option>
+                                        <option value="4">Apr</option>
+                                        <option value="5">May</option>
+                                        <option value="6">Jun</option>
+                                        <option value="7">Jul</option>
+                                        <option value="8">Aug</option>
+                                        <option value="9">Sep</option>
+                                        <option value="10">Oct</option>
+                                        <option value="11">Nov</option>
+                                        <option value="12">Dec</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Year</label>
+                                    <select id="sltpresentdetYear" class="form-control">
+                                        <option>2018</option>
+                                        <option>2019</option>
+                                        <option>2020</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnpresentdet" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblpresentdet" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#overtimedet">
+                                    OverTime Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="overtimedet" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Emp. ID</label>
+                                    <input class="form-control" id="txtovertimedetEmpid" type="text" placeholder="Enter Employee ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Month</label>
+                                    <select id="sltovertimedetMonth" class="form-control">
+                                        <option value="1">Jan</option>
+                                        <option value="2">Feb</option>
+                                        <option value="3">Mar</option>
+                                        <option value="4">Apr</option>
+                                        <option value="5">May</option>
+                                        <option value="6">Jun</option>
+                                        <option value="7">Jul</option>
+                                        <option value="8">Aug</option>
+                                        <option value="9">Sep</option>
+                                        <option value="10">Oct</option>
+                                        <option value="11">Nov</option>
+                                        <option value="12">Dec</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Year</label>
+                                    <select id="sltovertimedetYear" class="form-control">
+                                        <option>2018</option>
+                                        <option>2019</option>
+                                        <option>2020</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnovertimedet" class="btn btn-block btn-success btnGobtn">Go</button>
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblovertimedet" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#attendancedet">
+                                    Attendance Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="attendancedet" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Emp. ID</label>
+                                    <input class="form-control" id="txtattendancedetEmpid" type="text" placeholder="Enter Employee ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Month</label>
+                                    <select id="sltattendancedetMonth" class="form-control">
+                                        <option value="1">Jan</option>
+                                        <option value="2">Feb</option>
+                                        <option value="3">Mar</option>
+                                        <option value="4">Apr</option>
+                                        <option value="5">May</option>
+                                        <option value="6">Jun</option>
+                                        <option value="7">Jul</option>
+                                        <option value="8">Aug</option>
+                                        <option value="9">Sep</option>
+                                        <option value="10">Oct</option>
+                                        <option value="11">Nov</option>
+                                        <option value="12">Dec</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Year</label>
+                                    <select id="sltattendancedetYear" class="form-control">
+                                        <option>2018</option>
+                                        <option>2019</option>
+                                        <option>2020</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnattendancedet" class="btn btn-block btn-success btnGobtn">Go</button>
+                                    @*<button id="test" class="btn btn-block btn-success btnGobtn nodisp">Go</button>*@
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblattendancedet" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#rawpunch">
+                                    Raw Punch Details
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="rawpunch" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div>
+                                    @Html.Partial("~/Views/Master/omisUI.cshtml")
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Emp. ID</label>
+                                    <input class="form-control" id="txtrawpunchEmpid" type="text" placeholder="Enter Employee ID">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Month</label>
+                                    <select id="sltrawpunchMonth" class="form-control">
+                                        <option value="1">Jan</option>
+                                        <option value="2">Feb</option>
+                                        <option value="3">Mar</option>
+                                        <option value="4">Apr</option>
+                                        <option value="5">May</option>
+                                        <option value="6">Jun</option>
+                                        <option value="7">Jul</option>
+                                        <option value="8">Aug</option>
+                                        <option value="9">Sep</option>
+                                        <option value="10">Oct</option>
+                                        <option value="11">Nov</option>
+                                        <option value="12">Dec</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Year</label>
+                                    <select id="sltrawpunchYear" class="form-control">
+                                        <option>2018</option>
+                                        <option>2019</option>
+                                        <option>2020</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnrawpunch" class="btn btn-block btn-success btnGobtn">Go</button>
+                                    @*<button id="test" class="btn btn-block btn-success btnGobtn nodisp">Go</button>*@
+                                </div>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblrawpunch" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+<div id="Progress" class="modal fade" role="dialog" data-toggle="modal" aria-hidden="true" data-backdrop="static"
+     data-keyboard="false">
+    <div class="loader"></div>
+    <div class="" style="margin: 0 auto;width: 50px;">Loading...</div>
+    @*<div class="" style="margin: 0 auto;width: 50px;">
+            <div class="spinner">
+                Loading
+                <div class="rect1"></div>
+                <div class="rect2"></div>
+                <div class="rect3"></div>
+                <div class="rect4"></div>
+                <div class="rect5"></div>
+            </div>
+        </div>*@
+</div>
+<script>
+
+
+
+
+    //var d = new Date();
+    //
+    //if (d.getDate() <= 20) {
+    //    $('[id*="Month"]').val(d.getMonth() + 1);
+    //} else {
+    //    $('[id*="Month"]').val((d.getMonth() + 2) == 13 ? 12 : (d.getMonth() + 2));
+    //}
+    $common.loadDropdown({ id: 'Year', Field: 'UC_Year', DispKey: 'Year', DispCol: 'Year',drpType:'id*' });
+    var d = new Date();
+    
+    if (d.getDate() <= 20) {
+        $('[id*="Month"]').val(d.getMonth() + 1);
+        $('[id*="Year"]').val(d.getFullYear()).select2({
+            dropdownAutoWidth: true,
+            width: '100%'
+        });
+    } else {
+        $('[id*="Month"]').val((d.getMonth() + 2) == 13 ? 1 : d.getMonth() + 2);
+        $('[id*="Year"]').val((d.getMonth() + 2) == 13 ? parseInt(d.getFullYear()) + 1 : d.getFullYear()).select2({
+            dropdownAutoWidth: true,
+            width: '100%'
+        });
+    }
+
+
+    if ($(window).width() < 600) {
+        var str = window.location.href;
+        var res = str.split("#");
+        
+
+        if (window.location.href.indexOf('?') >= 0) {
+            $.ajax({
+
+                type: 'GET',
+                url: window.location.origin + "/Home/UserInfo",
+                data: { "Url": window.location.href },
+                async: false,
+                //dataType: "text/html",
+
+                success: function (data) {
+                    $app.CheckSessionExpired(data);
+                    var value = $app.Luser;
+                    $('[id*="Empid"]').val(data.result);
+
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+
+                },
+                complete: function () {
+
+                }
+            });
+
+            //hide Panel
+            $('#accordion .Cpanel').each(function () {
+
+                if ($(this).attr('href') != "#" + res[1]) {
+                    $($(this).attr('href')).parent().hide();
+                }
+                else {
+                    $($(this).attr('href')).parent().show();
+                }
+            });
+            $('.Emp').hide();
+            $('#logout').hide();
+            setTimeout(function () {
+                
+                //  $('#lblAtt').text(('#btn' + res[1]));
+                $('#btn' + res[1]).click();
+            }, 100);
+
+        }
+
+
+
+
+     
+    }
+    else
+    {
+        var value = $app.Luser;
+        $('[id*="Empid"]').val(value);
+
+        $('#accordion .Cpanel').each(function () {
+            $($(this).attr('href')).parent().show();
+        });
+        $('.Emp').show();
+        setTimeout(function () {
+
+         //   $('.btnGobtn').click();
+        }, 35);
+    }
+    //$('#test').click(function () {
+    //    var addressValue = $(this).attr("href");
+    //    $('#lblAtt').text(addressValue + '---' + window.location.href + '----' + window.location.pathname)
+    //});
+
+    var Rvalue = $app.Lrole;
+    if (Rvalue == "USER") {
+        $('.Emp').hide();
+    }
+
+
+   
+    function testalert(para) {
+        
+        alert(para);
+    }
+
+</script>
+@Scripts.Render("~/admin-lte/js/custom.js")

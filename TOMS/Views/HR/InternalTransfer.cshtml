@@ -1,0 +1,1417 @@
+﻿
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+        </div>
+        <!-- /.box-header -->
+        <div class="box-body">
+            <div class="box-group" id="accordion">
+
+                <div class="panel box box-primary">
+                    <div class="box-header with-border box-info bg17a2b8color">
+                        <h4 class="box-title">
+                            <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_InternalTransfer_WF">
+
+                                Request Information
+                            </a>
+                        </h4>
+
+                    </div>
+                </div>
+                <div id="P_InternalTransfer_WF" class=" panel-collapse collapse">
+
+
+                    <div id="RequestPage">
+
+
+                        <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">User Information</span></h5>
+                        <div id="dataCollection" class="col-sm-12 col-md-12 prheadercss">
+                            <div class="col-sm-12 col-md-12 EmpInfo">
+                                <div class="row">
+                                    <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                        <label>Employee ID</label>
+                                        <input class="form-control" id="Empid" type="text" placeholder="Emp ID">
+                                    </div>
+                                    <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                        <label>&nbsp;</label>
+                                        <button id="btnGo" class="btn btn-block  btn-success">Go</button>
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-5 left_right_2padding">
+                                            <label class="fnt17"> Emp Name : &nbsp;</label>
+                                            <label id="lblEmployeeName">Employee Name</label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-3 left_right_2padding ">
+                                            <label class="fnt17">Site : &nbsp;</label>
+                                            <label id="lblSiteName">TN</label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-3 left_right_2padding">
+                                            <label class="fnt17">Group : &nbsp;</label>
+                                            <label id="lblGroupname">GMO</label>
+                                        </div>
+
+                                        <div class="form-group col-sm-12 col-sm-6 col-md-5 left_right_2padding">
+                                            <label class="fnt17"> Designation : &nbsp;</label>
+                                            <label id="lblDesignationName"></label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-3 left_right_2padding ">
+                                            <label class="fnt17">Salary Grade : &nbsp;</label>
+                                            <label id="lblSalaryGrade">E2</label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-3 left_right_2padding ">
+                                            <label class="fnt17"> DOJ : &nbsp;</label>
+                                            <label id="lblDoj"></label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-sm-6 col-md-5 left_right_2padding">
+                                            <label class="fnt17">Department : &nbsp;</label>
+                                            <label id="lblDeptName">Information Technology</label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-6  col-md-5 left_right_2padding">
+                                            <label class="fnt17">Section : &nbsp;</label>
+                                            <label id="lblSectionName">Software Developer</label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-sm-6 col-md-5 left_right_2padding">
+                                            <label class="fnt17">Immediate Chief : &nbsp;</label>
+                                            <label id="lblApplicantIncharge"></label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-6  col-md-5 left_right_2padding">
+                                            <label class="fnt17">Department Head : &nbsp;</label>
+                                            <label id="lblApplicantDeptHead"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br />
+                        <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">Transfer Information</span></h5>
+                        <div id="dataCollection1" class="col-sm-12 col-md-12 RHeaderData prheadercss">
+
+                            <div class="row inputrow">
+                                <div class="form-group col-xs-3 left_right_2padding Category">
+                                    <label>Category<label style="color: red">*</label></label>
+                                    <select id="ddlReportlabourcategory" class="form-control sltCategory Reqrd">                                       
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Site<label style="color: red">*</label></label>
+                                    <select id="ddlSiteName" class="form-control sltFSite Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Group">
+                                    <label>Group<label style="color: red">*</label></label>
+                                    <select id="ddlBUName" class="form-control sltFGroup Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Division">
+                                    <label>Division<label style="color: red">*</label></label>
+                                    <select id="ddlDivision" class="form-control sltFDivision Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Department">
+                                    <label>Department<label style="color: red">*</label></label>
+                                    <select id="ddlDeptName" class="form-control sltFDepartment Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding DepartmentManager">
+                                    <label>Department Manager<label style="color:red">*</label></label>
+                                    <select id="ddlDeptManager" class="form-control S2Opt sltDeptManager Reqrd"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Section">
+                                    <label>Section<label style="color: red">*</label></label>
+                                    <select id="ddlSection" class="form-control sltFSection Reqrd"></select>
+                                </div>
+
+                                @*<div class="form-group col-xs-3 left_right_2padding SectionManager">
+                                    <label>Section Manager<label style="color:red">*</label></label>
+                                    <select id="ddlSectionManager" class="form-control sltFSectionManager Reqrd"></select>
+                                </div>*@
+                                <div class="form-group col-xs-3   left_right_2padding TransferDate ">
+                                    <label>TransferDate<label style="color: red">*</label></label>
+                                    <div class="input-group">
+                                        <input id="txtTransferDate" type="text" class="form-control daterangepicker_Single Reqrd" autocomplete="off" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="" placeholder="Enter the TransferDate ">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding UserReason">
+                                    <label>Reason<label style="color:red">*</label></label>
+                                    <input id="txtReason" class="form-control Reqrd" type="text">
+                                </div>
+                            </div>
+
+                        </div>
+                        <br />
+
+
+                        @*<br />
+                            <div class="box-header DocUpload prheadercss">
+                                @Html.Partial("~/Views/Master/Documentupload.cshtml")
+                            </div>*@
+                        <br />
+
+                        <div class="box-header prheadercss">
+                            @Html.Partial("~/Views/Master/Excelimport-FIH.cshtml")
+                            <div class="row inputrow">
+                                <div class="col-md-6 ">
+                                </div>
+
+                                @*<div class="form-group col-md-6 col-md-offset-3">
+                                            <button id="btnITransferSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Send</button>
+                                            <button class="btn btn-primary" id="btnClear" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Clear</button>
+                                    </div>*@
+                            </div>
+                            <div class="form-group text-md-center">
+                                <div class="row">
+
+                                    <button id="btnITransferSubmit" class="btn btn-primary btnSend btnFIHSubmit" style="margin-left: 50%;" type="button">
+                                        <i class="fa fa-check"></i>&nbsp;Submit
+                                    </button>
+                                    <button id="btnInternalTransferValidate" class="btn btn-success btnFIHValidate hide submit">Validate</button>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                        <br />
+                        @*<div id="DivApporver" class="DivApporver">
+                                @Html.Partial("~/Views/Workflow/ApproverLevel.cshtml")
+                            </div>*@
+
+
+                    </div>
+                    <div id="ApprovePage" class="nodisp">
+
+                        <br />
+                        <div id="dataCollection_Approve" class="col-sm-12 col-md-12 HeaderData prheadercss ApproverCheck">
+
+                            <div class="row inputrow">
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Site<label style="color: red">*</label></label>
+                                    <input id="txtSiteName" class="form-control" />
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Group">
+                                    <label>Group<label style="color: red">*</label></label>
+                                    <input id="txtBUName" class="form-control" />
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Division">
+                                    <label>Division<label style="color: red">*</label></label>
+                                    <input id="txtDivision" class="form-control" />
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Department">
+                                    <label>Department<label style="color: red">*</label></label>
+                                    <input id="txtDeptName" class="form-control" />
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Section">
+                                    <label>Section<label style="color: red">*</label></label>
+                                    <input id="txtSection" class="form-control" />
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Department">
+                                    <label>TransferDate<label style="color: red">*</label></label>
+                                    <input id="txtTransferd" class="form-control" />
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding UserDepartmentManager">
+                                    <label>Reason<label style="color:red">*</label></label>
+                                    <input id="txtReason" class="form-control" type="text">
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <br />
+
+                        <h5 class="box-title text-center">Approve Details</h5>
+                        <div id="DataShow">
+                            <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
+                            </div>
+                        </div>
+
+                        <h5 id="AttachedDocumentDIV" class="box-title text-center">Attached Documents</h5>
+                        <div id="AttachedDocument">
+
+                        </div>
+
+                        <h5 class="box-title text-center">Approve History</h5>
+                        <div id="HistoryData">
+                            @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
+                        </div>
+                        <div class="ApproverUC">
+                            @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
+                        </div>
+
+                        <br />
+                        <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                        <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" id="htnAppID" value="eITransfer" />
+</div>
+
+
+
+@Scripts.Render("~/admin-lte/js/custom.js")
+
+<script type="text/javascript">
+    
+    var value = $app.Luser;
+    
+
+    var EType = "";
+
+    $('#Empid').val(value);
+    $('#btnITransferSubmit').hide();
+    $('#DivApporver').hide();
+    setTimeout(function () {
+        var value = $app.Lrole;
+        $('#btnGo').click();
+        if (value == "USER") {
+            $('#btnGo').remove();
+        }
+    }, 50);
+
+    $(function () {
+        $('#divdoc').hide();
+        $('.btnFIHSubmit').hide();
+        $('#btnITransferSubmit').hide();
+        Load();
+        $('#btnGo').click(function () {
+
+            $('#DivApporver').hide();
+            $(".overlay").show();
+            $.ajax({
+                type: 'GET',
+                url: window.location.origin + '/Attendance/ShiftRequestLoad',
+                data: { "Empid": $("#Empid").val() },
+                async: true,
+                success: function (jsonResult) {
+                    $app.CheckSessionExpired(jsonResult);
+                    switch (jsonResult.Status) {
+                        case true:
+
+                            var info = JSON.parse(jsonResult.result[0]);
+                            $.each(info, function (index, Master) {
+                                for (var key in Master) {
+                                    $('#lbl' + key).text(Master[key]);
+                                }
+                            });
+                            break;
+                        case false:
+                            $app.showAlert("Error in Saving", 4);
+                            break;
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    $(".overlay").hide();
+                    $(".EmpInfo").attr("display: block;")
+                    $('.EmpInfo').show();
+                },
+                complete: function () {
+                    
+                    $($app.fileName + ' .dvTable').html('');
+                    $(".overlay").hide();
+
+                    setTimeout(function () {
+                        debugger;
+                      
+                        $('.EmpInfo').show();
+
+                    }, 200);
+
+                }
+            });
+
+        });
+        $('#btnInternalTransferValidate').click(function () {
+            $(".overlay").show();
+            $("#DivApporver").hide();
+            
+            var Selectedmenu = $app.fileName.replace("#P_", "");
+            var data = [];
+            var row = '';
+            var err = 0;
+            var Col = "";
+            $APPmasterGrid.TotalCount = 0;
+            $APPmasterGrid.BusLateCount = 0;
+
+            $('.HeaderData *').filter(':input').each(function () {
+
+                if (this.id != '') {
+                    if ($('#' + this.id).val() == 0 || $('#' + this.id).val() == "null") {
+
+                        if (this.id.indexOf("ddl") >= 0) {
+                            $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                        }
+                        else {
+                            $app.showAlert("Please Select TransferDate " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                        }
+
+
+                        $(this).focus();
+                        err = 1;
+                        $(".overlay").hide();
+                        return false;
+
+                    }
+                }
+            });
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+
+
+            $($app.fileName + " .Reqrd").each(function () {
+
+                if (this.id.indexOf("_Appsel") >= 0) {
+
+                    if ($('#' + this.id).val() != null) {
+                        if ($('#' + this.id).val() == 0) {
+
+                            if (this.id.indexOf("GS") >= 0) {
+
+                                if ($APPmasterGrid.BusLateCount != 0) {
+
+                                    $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                                    $(this).focus();
+                                    err = 1;
+                                    $(".overlay").hide();
+                                    return false;
+                                }
+                            }
+                            else {
+
+                                $app.showAlert("Please Select atleast one  " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+                            }
+                        }
+                    }
+                }
+            });
+
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+            var DocTableRowsDateCheck = $("#tblMasterGirdtblDocTable").dataTable().fnGetNodes();
+
+            var InternalTransferRowsDateCheck = $("#tblMasterGirdInternalTransfer_WF").dataTable().fnGetNodes();
+
+
+            if (DocTableRowsDateCheck.length == "0") {
+                err = 1;
+                $(".overlay").hide();
+                $app.showAlert("Please Attachment Upload atleast one ", 4);
+                return false;
+            }
+            if (InternalTransferRowsDateCheck.length == "0") {
+                err = 1;
+                $(".overlay").hide();
+                $app.showAlert("Please Attachment InternalTransfer Upload atleast one ", 4);
+                return false;
+            }
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+            //"$Category~" + $('#ddlReportlabourcategory').val() +
+            row = "$Site~" + $("#ddlSiteName").val() + "$Group~" + $('#ddlBUName').val()
+              + "$Division~" + $('#ddlDivision').val() + "$Department~" + $('#ddlDeptName').val()
+              + "$Section~" + $('#ddlSection').val() + "$TransferDate~" + $('#txtTransferDate').val()
+            data.push(row);
+
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+            debugger;
+            var TransAppID = $app.AppId;
+
+            if($("#lblSiteName").html()=='TNSITE2' || $("#ddlSiteName").val() =='8' )
+            {
+
+                
+                TransAppID  = 6658;
+            } 
+            else
+            {
+                TransAppID = $app.AppId;
+            }
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                async: false,
+                url: window.location.origin + '/Master/ProcessImport_FIH',
+                data: JSON.stringify({ "MenuId": Selected, xlImport: $importscreen.fileResponseData, aprvLst: data, AppID: TransAppID, xlImport: $importscreen.fileResponseData, FormData: data1 }),
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (jsonResult) {
+                    $app.CheckSessionExpired(jsonResult);
+                    switch (jsonResult.Status) {
+
+                        case true:
+                            
+
+                            if (jsonResult.result.length > 0) {
+
+                                
+                                $masterGrid.gridObject = jsonResult.result[0];
+                                $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                var modelContent = $masterGrid.createTable($masterGrid.gridObject, Selectedmenu);
+                                $($app.fileName + ' .dvTable').html('');
+                                $($app.fileName + ' .dvTable').html(modelContent);
+                                $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+
+                                if (InternalTransferRowsDateCheck.length >= 1) {
+
+
+
+                                    var InternalTransferRowsDateCheck = $("#tblMasterGirdInternalTransfer_WF").dataTable().fnGetNodes();
+
+                                    if ($(InternalTransferRowsDateCheck[0]).find("td:nth-child(3)").html().indexOf("RS") >= 0) {
+                                        EType = "RL";
+                                    }
+                                    else if ($(InternalTransferRowsDateCheck[0]).find("td:nth-child(3)").html().indexOf("CO") >= 0) {
+                                        EType = "CL";
+                                    }
+
+                                    alert(EType);
+                                }
+
+
+                                if (jsonResult.result[2] == "Yes" && jsonResult.result[4] != "") {
+                                    $('.btnFIHSubmit').show();
+                                    $('.btnFIHValidate').hide();
+                                    $('#dvInfo').show();
+                                    $("#htnAppID").val(jsonResult.result[4]);
+
+                                    if ($("#htnAppID").val() == "0") {
+                                        $app.showAlert('There is no approval matrix for this category.', 4);
+                                        $("#btnPurchaseSubmit").hide();
+
+                                    }
+                                    else {
+                                        $("#btnPurchaseSubmit").show();
+
+                                    }
+
+                                    if ($('#rbtnNon-BOM-Asset').prop('checked')) {
+                                        $masterGrid.ApprovalNo = 2;
+                                    } else {
+                                        $masterGrid.ApprovalNo = 1;
+                                    }
+
+                                    $APPmasterGrid.CheckApporvelIncharge(jsonResult.result[3]);
+                                    $APPmasterGrid.loadApporvelLevel(jsonResult.result[3]);
+                                    $common.loadIncharge();
+                                    $('#DivApporver').show()
+                                    $('.HeaderData *').filter(':input').each(function () {
+                                        $('#' + this.id).prop("disabled", true);
+                                    });
+                                }
+                                else if (jsonResult.result[4] != "") {
+                                    $app.showAlert('There is no approval matrix for this category.', 4);
+                                }
+                                else {
+                                    $($app.fileName + ' .btnFIHSubmit').hide();
+                                    $('#DivApporver').hide()
+                                }
+                            }
+                            else {
+                                $app.showAlert('There is some error while importing the Excel File', 3);
+                            }
+
+                            break;
+                        case false:
+                            $app.showAlert(jsonResult.Message, 4);
+                            break;
+                    }
+                },
+                error: function (xhr, status, p3, p4) {
+
+                    
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                    $(".overlay").hide();
+                },
+
+                complete: function () {
+                    // $('#Progress').modal('toggle');  //Hide Progress
+                    $('#tblMasterGird' + Selectedmenu).DataTable().page.len(-1).draw();
+                    $('#tblMasterGird' + Selectedmenu + '_length').hide();
+                    $('.dataTables_filter>label').remove();
+                    var Err = 0;
+                    $('#tblMasterGird' + Selectedmenu + ' lable.error').each(function () {
+                        if ($(this).text() == "Error") { Err = Err + 1; }
+                    });
+                    $('#lblerror').text(Err);
+                    var Corrt = 0;
+                    $('#tblMasterGird' + Selectedmenu + ' label.impok').each(function () {
+                        if ($(this).text() == "Ready to Import") { Corrt = Corrt + 1; }
+                    });
+                    $('#lblcorrect').text(Corrt);
+                    $('#lbltot').text(Err + Corrt);
+                    $('#tblMasterGird' + Selectedmenu + '_filter').html($('.dvRecord').html() + $('#tblMasterGird' + Selectedmenu + '_filter').html());
+
+                    //Update Table Header
+                    $('#tblMasterGird' + Selectedmenu + ' th').each(function () {
+                        if ($(this).text() == "Field_to be Updated") {
+                            $(this).text($('input[name=field]:checked').val());
+                        }
+                    });
+                    $('#tblMasterGird' + Selectedmenu + '_wrapper').css('overflow', 'auto');
+                    //Hide Pagenation
+                    $('.dataTables_paginate').hide();
+                    $(".overlay").hide();
+                }
+            });
+
+        });
+        $(document).on('change', ".Check", function () {
+            // CheckApprove();
+
+            if ($APPmasterGrid.BusLateCount != 0) {
+                $("#divGS").removeClass("nodisp");
+                $(".step").hide();
+            }
+            else {
+
+                if ($APPmasterGrid.BusLateCount == 0) {
+                    $("#divGS").addClass("nodisp");
+                    $(".step").hide();
+
+                    //hide value
+                    $($app.fileName + " .DivApporver *").filter('select').each(function () {
+                        if (this.id != '') {
+                            if (this.id.indexOf("GS") >= 0) {
+                                this.id.indexOf("GS").value(0);
+                            }
+                        }
+                    });
+
+                }
+            }
+        });
+
+        $('#btnITransferSubmit').click(function () { 
+
+            var InternalTransferRowsDateCheck = $("#tblMasterGirdInternalTransfer_WF").dataTable().fnGetNodes();
+
+            if (InternalTransferRowsDateCheck.length >= 1) {
+
+
+
+                var InternalTransferRowsDateCheck = $("#tblMasterGirdInternalTransfer_WF").dataTable().fnGetNodes();
+
+                if ($(InternalTransferRowsDateCheck[0]).find("td:nth-child(3)").html().indexOf("RS") >= 0) {
+                    EType = "RL";
+
+                    RL_loadSubmit();
+                }
+                else if ($(InternalTransferRowsDateCheck[0]).find("td:nth-child(3)").html().indexOf("CO") >= 0) {
+                    EType = "CL";
+
+                    CL_loadSubmit();
+                }
+
+            }
+
+        });
+
+        $('#btnBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Outbox').click();
+            $masterGrid.SPID = '';
+
+            setTimeout(function () {
+                
+
+                $("#ddloutboxApplication").val($app.WFAppId);
+                $("#txtoutboxfromdate").val($app.Fromdt);
+                $("#txtoutboxtodate").val($app.Todt);
+                $('#dvTitle').html('<h4>' + 'Finished Tasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('#btnClear').click(function () {
+            $masterGrid.SPID = '';
+            $('#InternalTransfer').click();
+            setTimeout(function () {
+                $('.ReqSingle').click();
+            }, 40);
+        });
+
+
+        $('#btnInboxBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Inbox').click();
+            $masterGrid.SPID = '';
+            setTimeout(function () {
+                
+
+                $("#ddlInboxApplication").val($app.WFAppId);
+                $("#txtInboxfromdate").val($app.Fromdt);
+                $("#txtInboxtodate").val($app.Todt);
+
+                $("#ddlBInboxApplication").val($app.WFAppId);
+                $("#txtBInboxfromdate").val($app.Fromdt);
+                $("#txtBInboxtodate").val($app.Todt);
+
+                $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+        $(document).on('change', ".Check", function () {
+            CheckApprove();
+
+            if ($APPmasterGrid.BusLateCount != 0) {
+                $("#divGS").removeClass("nodisp");
+                $(".step").hide();
+            }
+            else {
+
+                if ($APPmasterGrid.BusLateCount == 0) {
+                    $("#divGS").addClass("nodisp");
+                    $(".step").hide();
+
+                    //hide value
+                    $($app.fileName + " .DivApporver *").filter('select').each(function () {
+                        if (this.id != '') {
+                            if (this.id.indexOf("GS") >= 0) {
+                                this.id.indexOf("GS").value(0);
+                            }
+                        }
+                    });
+
+                }
+            }
+        });
+
+
+        $('.sltFDepartment').on('change', function (e) {
+
+            $common.loadDropdown({ id: $app.fileName.replace(/^#/g, '') + ' .sltDeptManager', Field: 'DeptHeadMaster', DispKey: 'HeadID', DispCol: 'HeadName', Filterkey: 'DeptID', Filterval: $($app.fileName + ' .sltFDepartment').val() });
+
+        });
+
+        $('.sltFSection').on('change', function (e) {
+
+            $common.loadDropdown({ id: $app.fileName.replace(/^#/g, '') + ' .sltFSectionManager', Field: 'SectionHeadMaster', DispKey: 'HeadID', DispCol: 'HeadName', Filterkey: 'SectionID', Filterval: $($app.fileName + ' .sltFSection').val() });
+
+        });
+
+        $common.loadDropdown({ id: 'ddlReportlabourcategory', Field: 'UC_FLabourCategory', DispKey: 'ID', DispCol: 'LabourCategory' });
+
+
+        function CheckApprove() {
+            
+            $APPmasterGrid.TotalCount = 0;
+            $APPmasterGrid.BusLateCount = 0;
+
+            $('.Check').each(function () {
+
+                if ($(this).prop('checked')) {
+
+                    $APPmasterGrid.TotalCount = $APPmasterGrid.TotalCount + 1;
+
+                    if ($(this).closest('tr').find('.etype option:selected').text() == "Bus Late") {
+                        $APPmasterGrid.BusLateCount = $APPmasterGrid.BusLateCount + 1;
+                    }
+                }
+            });
+        }
+
+    });
+
+    if ($app.WFSingle == "Yes") {
+        $masterGrid.HideProcess();
+        var DocTableRowsDateCheck = $("#tblMasterGirdAttachedDocument").dataTable().fnGetNodes();
+
+        if (DocTableRowsDateCheck.length == "0") {
+            $("#AttachedDocumentDIV").hide();
+        }
+        else {
+            $("#AttachedDocumentDIV").show();
+        }
+    }
+    $('.lblDocmandatory').remove();
+
+    function Load() {
+        var dateToday = new Date();
+        $('.daterangepicker_Single').daterangepicker({
+            minDate: true,
+            singleDatePicker: true,
+            showDropdowns: true,
+            autoUpdateInput: true,
+            todayHighlight: true,
+            autoApply: true,
+            minYear: 1901,
+            maxYear: parseInt(moment().format('YYYY'), 5),
+            format: 'DD-MMM-YYYY',
+            minDate: dateToday
+        });
+        //OMIS LOAD
+        if ($('.sltFSite').hasClass('sltFSite')) {
+            $common.loadDropdown({ id: 'sltFSite', Field: 'UC_FSite', DispKey: 'SiteID', DispCol: 'SiteName' ,drpType:'.' });
+
+            $('.sltFSite').on('change', function (e) {
+                if ($($app.fileName + ' .sltFSite').val() != '') {
+                    $common.loadDropdown({ id: 'sltFGroup', drpType: '.', Field: 'UC_FGroup', DispKey: 'GroupID', DispCol: 'GroupName', Filterkey: 'SiteID', Filterval: $($app.fileName + ' .sltFSite').val() });
+                    $($app.fileName + ' .sltFDivision,' + $app.fileName + ' .sltFDepartment,' + $app.fileName + ' .sltFSection').find('option').remove();
+                }
+            });
+            $('.sltFGroup').on('change', function (e) {
+                if ($($app.fileName + ' .sltFSite').val() != '' && $($app.fileName + ' .sltFGroup').val() != '') {
+                    $common.loadDropdown({ id: 'sltFDivision', drpType: '.', Field: 'UC_FDivision', DispKey: 'DivisionID', DispCol: 'DivisionName', Filterkey: 'GroupID', Filterval: $($app.fileName + ' .sltFGroup').val() });
+                    $($app.fileName + ' .sltFDepartment,' + $app.fileName + ' .sltFSection').find('option').remove();
+                }
+            });
+            $('.sltFDivision').on('change', function (e) {
+                if ($($app.fileName + ' .sltFSite').val() != '' && $($app.fileName + ' .sltFGroup').val() != '' && $($app.fileName + ' .sltFDivision').val() != '') {
+                    $common.loadDropdown({ id: 'sltFDepartment', drpType: '.', Field: 'UC_FDepartment', DispKey: 'DeptID', DispCol: 'DepartmentName', Filterkey: 'DivisionID', Filterval: $($app.fileName + ' .sltFDivision').val() });
+                    $($app.fileName + ' .sltFSection').find('option').remove();
+                }
+            });
+            $('.sltFDepartment').on('change', function (e) {
+                if ($($app.fileName + ' .sltFSite').val() != '' && $($app.fileName + ' .sltFGroup').val() != '' && $($app.fileName + ' .sltFDivision').val() != '' && $($app.fileName + ' .sltFDepartment').val() != '') {
+                    $common.loadDropdown({ id: 'sltFSection', drpType: '.', Field: 'UC_FSection', DispKey: 'SectionID', DispCol: 'SectionName', Filterkey: 'DeptID', Filterval: $($app.fileName + ' .sltFDepartment').val() });
+                }
+            });
+        }
+    }
+
+    function RL_loadSubmit() 
+    {
+
+        $(".overlay").show();
+        setTimeout(function () {
+             var DocTable = $('#tblMasterGirdtblDocTable').dataTable().fnGetNodes();
+            var Selectedmenu = $app.fileName;
+            var Selectedmenu = "Excel_" + $app.fileName.replace("#P_", "");
+            var data = [];
+            var Col = 'PID';
+            var ColVal = '~$PID~';
+
+            var err = 0;
+
+
+            if (DocTable.length > 1) {
+                err = 1;
+                $app.showAlert("Please Don't Upload Morethan one document ", 4);
+                $(".overlay").hide();
+                return false;
+            }
+
+            $APPmasterGrid.TotalCount = 0;
+            $APPmasterGrid.BusLateCount = 0;
+
+            $('.RHeaderData *').filter(':input').each(function () {
+
+                if (this.id != '') {
+                    if ($('#' + this.id).val() == 0 || $('#' + this.id).val() == "null") {
+                        if (this.id.indexOf("ddl") >= 0) {
+                            $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                        }
+                        else {
+                            $app.showAlert("Please Select TransferDate " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                        }
+                        $(this).focus();
+                        err = 1;
+                        $(".overlay").hide();
+                        return false;
+
+                    }
+                }
+            });
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+            $($app.fileName + " .Reqrd").each(function () {
+
+                if (this.id.indexOf("_Appsel") >= 0) {
+                    if ($('#' + this.id).val() != null) {
+                        if ($('#' + this.id).val() == 0) {
+
+                            if (this.id.indexOf("GS") >= 0) {
+
+                                if ($APPmasterGrid.BusLateCount != 0) {
+
+                                    $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                                    $(this).focus();
+                                    err = 1;
+                                    $(".overlay").hide();
+                                    return false;
+                                }
+                            }
+                            else {
+
+                                $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+                            }
+                        }
+                    }
+                }
+            });
+
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+
+            var DocTableRowsDateCheck = $("#tblMasterGirdtblDocTable").dataTable().fnGetNodes();
+
+            var InternalTransferRowsDateCheck = $("#tblMasterGirdInternalTransfer_WF").dataTable().fnGetNodes();
+
+            if (DocTableRowsDateCheck.length > 1) {
+                err = 1;
+                $app.showAlert("Please Do not Upload more than one document ", 4);
+                $(".overlay").hide();
+                return false;
+            }
+
+            if (InternalTransferRowsDateCheck.length == "0") {
+                err = 1;
+                $(".overlay").hide();
+                $app.showAlert("Please Attachment InternalTransfer Upload atleast one ", 4);
+                return false;
+            }
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+            for (i = 0; i < InternalTransferRowsDateCheck.length; i++) { //Loop Start
+                
+                $("#Empid").val($(InternalTransferRowsDateCheck[i]).find("td:nth-child(3)").html());
+
+
+
+                var row = '(select ';
+
+                $('.RHeaderData *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+                            if (this.id.indexOf("rbtn") >= 0) {
+
+                                if ($("#" + this.id).prop("checked")) {
+
+                                    Col = $("#" + this.id).attr("class");
+                                    ColVal = "~" + $(this).val() + "~";
+
+                                    if (row == "(select ") {
+                                        row = row + ColVal + " as " + Col
+                                    }
+                                    else {
+                                        row = row + "," + ColVal + " as " + Col
+                                    }
+
+
+
+                                }
+
+                            }
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                Col = this.id.replace('txt', '').trim();
+                                ColVal = "~" + $(this).val() + "~";
+
+                                if (row == "(select ") {
+                                    row = row + ColVal + " as " + Col
+                                }
+                                else {
+                                    row = row + "," + ColVal + " as " + Col
+                                }
+
+
+                            }
+                            if (this.id.indexOf("ddl") >= 0) {
+
+                                Col = this.id.replace('ddl', '').trim();
+                                ColVal = "~" + $(this).val() + "~";
+
+                                if (row == "(select ") {
+                                    row = row + ColVal + " as " + Col
+                                }
+                                else {
+                                    row = row + "," + ColVal + " as " + Col
+                                }
+
+
+
+                            }
+                        }
+                    }
+                });
+                row = row + ")t";
+
+                data.push(row);
+
+                var data1 = [];
+
+                $($app.fileName + " .DivApporver *").filter('select').each(function () {
+                    
+
+                    if (this.id != '') {
+
+                        if ($(this).val() != 0) {
+
+                            if (this.name.indexOf("_Appsel") >= 0) {
+                                data1.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                            }
+                        }
+                    }
+
+                });
+
+                data1.splice(0, 0, "AcceptanceUser" + ':' + $('#Empid').val());
+                //data1.splice(3, 0, "New Dept Head " + ':' + $('#ddlDeptManager').val());
+                data1.splice(2, 0, "Transfer_Out_HOD" + ':' + $('#ddlDeptManager').val());
+                if (err == 1) {
+                    $(".overlay").hide();
+                    return false;
+                }
+                
+                var TransAppID = $app.getAppID();
+
+                if ($("#lblSiteName").html() == 'TNSITE2' || $("#ddlSiteName").val() == '8') {
+
+                    TransAppID = 6658;
+                }
+                else {
+                    TransAppID = $app.getAppID();//$app.AppId;
+                }
+
+                $.ajax({
+                    url: window.location.origin + '/Master/InternalEntryUpload',
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: Selectedmenu, Lst: data, aprvLst: data1, AppID: TransAppID, xlImport: $importscreen.fileResponseData }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        
+                        switch (jsonResult.Status) {
+                            case true:
+                                
+
+                                if (jsonResult.result.length > 0) {
+
+                                    
+                                    $masterGrid.gridObject = jsonResult.result[0];
+                                    $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                    var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                                    $($app.fileName + ' .dvTable').html('');
+                                    $($app.fileName + ' .dvTable').html(modelContent);
+                                    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                    if (jsonResult.result[2] == "Yes")
+                                        $($app.fileName + ' .btnFIHSubmit').show();
+                                    else
+                                        $($app.fileName + ' .btnFIHSubmit').hide();
+
+                                    $masterGrid.SPID = jsonResult.result[3];
+                                    $APPmasterGrid.UpdatePID($masterGrid.SPID);
+                                    var SPID = jsonResult.result[3];
+                                    $app.showAlert('InternalTransfer Request created successfully PID - ' + SPID, 2);
+                                    $masterGrid.ImportDoc("CD", "0", SPID, $app.getAppID(), "tblDocTable");
+                                    //$('#WFI_WorkflowIndex_Outbox').click();
+                                    $masterGrid.SPID = '';
+
+                                }
+                                else {
+                                    $app.showAlert('There is some error while importing the Excel File.', 3);
+                                }
+
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $('#btnDocUpload').hide();
+                        $(".overlay").hide();
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+
+
+            } // Loop close
+
+        }, 5);
+
+
+
+        //loadSubmit();
+
+
+
+    }
+
+
+    function CL_loadSubmit() 
+    {
+
+        $(".overlay").show();
+        setTimeout(function () {
+            
+            var DocTable = $('#tblMasterGirdtblDocTable').dataTable().fnGetNodes();
+            var Selectedmenu = $app.fileName;
+            var Selectedmenu = "Excel_" + $app.fileName.replace("#P_", "");
+            var data = [];
+            var Col = 'PID';
+            var ColVal = '~$PID~';
+
+            var err = 0;
+
+            if (DocTable.length > 1) {
+                err = 1;
+                $app.showAlert("Please Don't Upload Morethan one document ", 4);
+                $(".overlay").hide();
+                return false;
+            }
+
+            $APPmasterGrid.TotalCount = 0;
+            $APPmasterGrid.BusLateCount = 0;
+
+            $('.RHeaderData *').filter(':input').each(function () {
+
+                if (this.id != '') {
+                    if ($('#' + this.id).val() == 0 || $('#' + this.id).val() == "null") {
+                        if (this.id.indexOf("ddl") >= 0) {
+                            $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                        }
+                        else {
+                            $app.showAlert("Please Select TransferDate " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                        }
+                        $(this).focus();
+                        err = 1;
+                        $(".overlay").hide();
+                        return false;
+
+                    }
+                }
+            });
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+            $($app.fileName + " .Reqrd").each(function () {
+
+                if (this.id.indexOf("_Appsel") >= 0) {
+                    if ($('#' + this.id).val() != null) {
+                        if ($('#' + this.id).val() == 0) {
+
+                            if (this.id.indexOf("GS") >= 0) {
+
+                                if ($APPmasterGrid.BusLateCount != 0) {
+
+                                    $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                                    $(this).focus();
+                                    err = 1;
+                                    $(".overlay").hide();
+                                    return false;
+                                }
+                            }
+                            else {
+
+                                $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+                            }
+                        }
+                    }
+                }
+            });
+
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+
+            var DocTableRowsDateCheck = $("#tblMasterGirdtblDocTable").dataTable().fnGetNodes();
+
+            var InternalTransferRowsDateCheck = $("#tblMasterGirdInternalTransfer_WF").dataTable().fnGetNodes();
+
+            if (DocTableRowsDateCheck.length > 1) {
+                err = 1;
+                $app.showAlert("Please Do not Upload more than one document ", 4);
+                $(".overlay").hide();
+                return false;
+            }
+
+
+            if (InternalTransferRowsDateCheck.length == "0") {
+                err = 1;
+                $(".overlay").hide();
+                $app.showAlert("Please Attachment InternalTransfer Upload atleast one ", 4);
+                return false;
+            }
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+            var row = '(select ';
+
+            $('.RHeaderData *').filter(':input').each(function () {
+
+                if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                }
+                else {
+
+                    if (this.id != '') {
+                        if (this.id.indexOf("rbtn") >= 0) {
+
+                            if ($("#" + this.id).prop("checked")) {
+
+                                Col = $("#" + this.id).attr("class");
+                                ColVal = "~" + $(this).val() + "~";
+
+                                if (row == "(select ") {
+                                    row = row + ColVal + " as " + Col
+                                }
+                                else {
+                                    row = row + "," + ColVal + " as " + Col
+                                }
+
+
+
+                            }
+
+                        }
+
+                        if (this.id.indexOf("txt") >= 0) {
+
+                            Col = this.id.replace('txt', '').trim();
+                            ColVal = "~" + $(this).val() + "~";
+
+                            if (row == "(select ") {
+                                row = row + ColVal + " as " + Col
+                            }
+                            else {
+                                row = row + "," + ColVal + " as " + Col
+                            }
+
+
+                        }
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            Col = this.id.replace('ddl', '').trim();
+                            ColVal = "~" + $(this).val() + "~";
+
+                            if (row == "(select ") {
+                                row = row + ColVal + " as " + Col
+                            }
+                            else {
+                                row = row + "," + ColVal + " as " + Col
+                            }
+
+
+
+                        }
+                    }
+                }
+            });
+            row = row + ")t";
+
+            data.push(row);
+
+            var data1 = [];
+
+            $($app.fileName + " .DivApporver *").filter('select').each(function () {
+                
+
+                if (this.id != '') {
+
+                    if ($(this).val() != 0) {
+
+                        if (this.name.indexOf("_Appsel") >= 0) {
+                            data1.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                        }
+                    }
+                }
+
+            });
+
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+            $.ajax({
+                url: window.location.origin + '/Master/ePurchaseEntryUpload',
+                data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: Selectedmenu, Lst: data, aprvLst: data1, AppID: $app.getAppID(), xlImport: $importscreen.fileResponseData }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                success: function (jsonResult) {
+                    
+                    switch (jsonResult.Status) {
+                        case true:
+                            
+
+                            if (jsonResult.result.length > 0) {
+
+                                
+                                $masterGrid.gridObject = jsonResult.result[0];
+                                $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                                $($app.fileName + ' .dvTable').html('');
+                                $($app.fileName + ' .dvTable').html(modelContent);
+                                $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                if (jsonResult.result[2] == "Yes")
+                                    $($app.fileName + ' .btnFIHSubmit').show();
+                                else
+                                    $($app.fileName + ' .btnFIHSubmit').hide();
+
+                                $masterGrid.SPID = jsonResult.result[3];
+                                $APPmasterGrid.UpdatePID($masterGrid.SPID);
+                                var SPID = jsonResult.result[3];
+                                $app.showAlert('InternalTransfer Request created successfully PID - ' + SPID, 2);
+                                $masterGrid.ImportDoc("CD", "0", SPID, $app.getAppID(), "tblDocTable");
+                                //$('#WFI_WorkflowIndex_Outbox').click();
+                                $masterGrid.SPID = '';
+
+                            }
+                            else {
+                                $app.showAlert('There is some error while importing the Excel File.', 3);
+                            }
+
+                            break;
+                        case false:
+                            $app.showAlert(jsonResult.Message, 4);
+                            break;
+                    }
+                },
+                complete: function () {
+                    // $('#Progress').modal('toggle');  //Hide Progress
+                    $('#tblMasterGird').DataTable().page.len(-1).draw();
+                    $('#tblMasterGird_length').hide();
+                    $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                    $('.dataTables_filter>label').remove();
+                    $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                    //Hide Pagenation
+                    $('.dataTables_paginate').hide();
+                    //$('.DocUpload').show();
+                    $('#btnDocUpload').hide();
+                    $(".overlay").hide();
+
+                },
+                error: function () {
+                    //     $('#Progress').modal('toggle');  //Hide Progress
+                    $(".overlay").hide();
+                }
+
+            });
+
+            $(".overlay").hide();
+        }, 5);
+
+    }
+
+</script>
+<style>
+    .prheadercss {
+        min-height: 36px;
+        background-position-x: right 6px !important;
+        background-position-y: 15% !important;
+        background-position-x: 98% !important;
+        background: url(/admin-lte/img/globe24x24.png) no-repeat 10% 15%;
+        background-position: right 3px;
+        text-align: left;
+        padding-top: 7px;
+        border: 0;
+        vertical-align: baseline;
+        display: block;
+        background-color: #ffffff;
+        text-shadow: none;
+        box-shadow: 0 2px 15px #000;
+        border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border: 2px solid #003b7f;
+        color: #0d0c0c;
+        padding-bottom: 1%;
+        margin-right: 1%;
+    }
+</style>
+@*------excelimport.js----will upload for will one employeeid only upload in excel----*@
+@*if ($app.MenuId == "InternalTransfer") {
+        var InternalTransferRowsDateCheck = $("#tblMasterGirdInternalTransfer_WF").dataTable().fnGetNodes();
+
+        if (InternalTransferRowsDateCheck.length > 1) {
+
+            $app.showAlert("Please Do not Upload more than one Employee ID ", 4);
+            $(".overlay").hide();
+            return false;
+        }
+    }*@
+
+

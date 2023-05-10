@@ -1,0 +1,31 @@
+﻿<div class="OMISUI">
+    <div class="form-group col-xs-3 left_right_2padding">
+        <label>Site</label>
+        <select class="form-control sltSite"></select>
+    </div>
+    <div class="form-group col-xs-3 left_right_2padding Group">
+        <label>Group</label>
+        <select class="form-control sltGroup"></select>
+    </div>
+    <div class="form-group col-xs-3 left_right_2padding Division">
+        <label>Division</label>
+        <select class="form-control sltDivision"></select>
+    </div>
+    <div class="form-group col-xs-3 left_right_2padding Department">
+        <label>Department</label>
+        <select class="form-control sltDepartment"></select>
+    </div>
+    <div class="form-group col-xs-3 left_right_2padding Section">
+        <label>Section</label>
+        <select class="form-control sltSection"></select>
+    </div>
+</div>
+
+<script>
+    var value = $app.Lrole;
+    
+    if (value == "USER") {
+        $('.OMISUI').html('');
+    }
+    
+</script>

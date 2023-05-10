@@ -1,0 +1,55 @@
+﻿
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Company Name  <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="3" onkeypress="return $validator.alphanumericonly(event, this.id);" id="experienceinfo_txtCompanyName" placeholder="Enter the Company Name">
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Contact No <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input class="form-control Reqrd" id="experienceinfo_txtContactNo" type="text" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="10" placeholder="Enter the Contact No">
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Email ID <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input class="form-control Reqrd" id="experienceinfo_txtEmailID" onchange="return $validator.checkEmail(this.id);" type="text" placeholder="Enter the EmailID">
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">From Period <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control daterangepicker_Single_MMYY Reqrd" maxlength="100" tabindex="4" onkeypress="return $validator.alphanumericonly(event, this.id);" id="experienceinfo_txtFromPeriod" placeholder="Enter the From Period">
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">To Period <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control daterangepicker_Single_MMYY Reqrd" maxlength="100" tabindex="4" onkeypress="return $validator.alphanumericonly(event, this.id);" id="experienceinfo_txtToPeriod" placeholder="Enter the To Period">
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">CTC <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="5" onkeypress="return $validator.alphanumericonly(event, this.id);" id="experienceinfo_txtCTC" placeholder="Enter the CTC">
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Designation <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="5" onkeypress="return $validator.alphanumericonly(event, this.id);" id="experienceinfo_txtDesignation" placeholder="Enter the Designation">
+    </div>
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script>
+    $common.loadDropdown({ id: 'educationinfo_sltEducation', Field: 'Education', DispKey: 'ID', DispCol: 'Education' });
+    $('#educationinfo_sltEducation').on('change', function (e) {
+        if ($('#educationinfo_sltEducation').val() != '') {
+            
+            $common.loadDropdown({ id: 'educationinfo_sltMajor', Field: 'Major', DispKey: 'ID', DispCol: 'Major', Filterkey: 'EducationID', Filterval: $('#educationinfo_sltEducation').val() });
+        }
+    });
+    
+</script>
+

@@ -1,0 +1,268 @@
+﻿
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+<!-- Optional theme -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+
+<!-- Latest compiled and minified JavaScript -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<link rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+<table class="table table-responsive table-striped table-hover table-condensed userTablehand dataTable no-footer" id="tblEditTable">
+
+    @*<tbody>
+            <tr class="parent">
+                <td>100</td>
+                <td>M</td>
+                <td>Dodo</td>
+                <td>UK</td>
+                <td><i class="fa fa-chevron-down"></i></td>
+            </tr>
+            <tr class="cchild">
+                <td>10</td>
+                <td>M</td>
+                <td>Child</td>
+                <td colspan="2">UK</td>
+            </tr>
+            <tr class="cchild">
+                <td>10</td>
+                <td>M</td>
+                <td>Child</td>
+                <td colspan="2">UK</td>
+            </tr>
+            <tr class="cchild">
+                <td>10</td>
+                <td>M</td>
+                <td>Child</td>
+                <td colspan="2">UK</td>
+            </tr>
+        </tbody>*@
+
+</table>
+
+
+
+<style>
+    .P_Title {
+        display: none;
+    }
+
+    .parent ~ .cchild {
+        display: none;
+    }
+
+    .parent ~ .Pcchild {
+        display: none;
+    }
+
+    .parent ~ .Ncchild {
+        display: none;
+    }
+
+    .open .parent ~ .cchild {
+        display: table-row;
+    }
+
+    .open .parent ~ .Pcchild {
+        display: table-row;
+    }
+
+    .parent {
+        cursor: pointer;
+    }
+
+    .Pcchild {
+        cursor: pointer;
+    }
+
+    tbody {
+        color: #212121;
+    }
+
+    .open {
+        background-color: #e6e6e6;
+    }
+
+        .open .cchild {
+            background-color: #999;
+            color: black;
+            display: tbody;
+        }
+
+    .Pcchild.open {
+        background-color: red;
+        color: white;
+        display: tbody;
+    }
+
+    .parent > *:last-child {
+        width: 30px;
+    }
+
+    .parent i {
+        transform: rotate(0deg);
+        transition: transform .3s cubic-bezier(.4,0,.2,1);
+        margin: -.5rem;
+        padding: .5rem;
+    }
+
+    .open .parent i {
+        transform: rotate(180deg);
+    }
+
+    .Pcchild.open i {
+        transform: rotate(0deg);
+        transition: transform .3s cubic-bezier(.4,0,.2,1);
+        margin: -.5rem;
+        padding: .5rem;
+    }
+
+    .Pcchild i {
+        transform: rotate(180deg);
+    }
+</style>
+
+
+<script src="~/Scripts/jquery-3.1.1.min.js"></script>
+@Scripts.Render("~/admin-lte/js/custom.js")
+
+@Scripts.Render("~/admin-lte/plugins/datatable/jquery.dataTables.min.js")
+@Scripts.Render("~/admin-lte/plugins/datatable/dataTables.buttons.min.js")
+@Scripts.Render("~/admin-lte/plugins/datatable/buttons.flash.min.js")
+@Scripts.Render("~/admin-lte/plugins/datatable/jszip.min.js")
+@Scripts.Render("~/admin-lte/plugins/datatable/pdfmake.min.js")
+@Scripts.Render("~/admin-lte/plugins/datatable/vfs_fonts.js")
+@Scripts.Render("~/admin-lte/plugins/datatable/buttons.html5.min.js")
+@Scripts.Render("~/admin-lte/plugins/datatable/buttons.print.min.js")
+@Scripts.Render("~/admin-lte/plugins/datatable/dataTables.responsive.min.js")
+@Scripts.Render("~/admin-lte/plugins/datatable/dataTables.fixedHeader.min.js")
+
+@Scripts.Render("~/admin-lte/plugins/daterangepicker/daterangepicker.js")
+@Scripts.Render("~/admin-lte/plugins/datepicker/bootstrap-datepicker.js")
+
+
+
+
+<script>
+
+
+    //   $(function () {
+
+
+
+
+    setTimeout(function () {
+
+        var JRecivedData = JSON.parse($OpexWF.RData);
+        $OpexWF.GenCommonGridWithCollapes(JRecivedData[0], "");
+        //$OpexWF.GetDateGrid(JRecivedData);
+
+
+        // alert("F1 start");
+
+    }, 100);
+
+
+    setTimeout(function () {
+        $(".overlay").show();
+        //alert("F2 start");
+        var JRecivedData = JSON.parse($OpexWF.RData);
+        if (JRecivedData[$OpexWF.CountK].length > 1) {
+            $OpexWF.GenCommonGridWithCollapes_loop(JRecivedData[0], "");
+        }
+        console.log("first" + $OpexWF.CountK);
+
+        if (JRecivedData.length > 0) {
+            console.log("m2" + $OpexWF.CountK);
+            var myVar = setInterval(function () {
+                console.log("m3" + $OpexWF.CountK);
+                  //alert("in start");
+                if ($OpexWF.CountK < JRecivedData.length) {
+                    console.log("m4" + $OpexWF.CountK);
+                    console.log("first_" + $OpexWF.CountK);
+                    $OpexWF.GenCommonGrid(JRecivedData[$OpexWF.CountK], "GetGrid" + $OpexWF.CountK + "");
+                    $OpexWF.GenCommonGridLoad(JRecivedData[$OpexWF.CountK], "GetGrid" + $OpexWF.CountK + "");
+                    $OpexWF.CountK++;
+                } else {
+                    clearInterval(myVar);
+                    $OpexWF.CountK = 1;
+                    $(".overlay").hide();
+                }
+
+            }, 1000);
+        }
+
+        ///option 2
+
+        //var delay = 0; $.each(MRecivedData, function (i) {
+        //    $(".overlay").show();
+        //    var myVar = setInterval(function () {
+        //        if (i != 0) {
+        //            console.log("first_" + i);
+        //            console.log("Console_" + MRecivedData[i]);
+        //            if (MRecivedData[i].length > 1) {
+        //                $OpexWF.GenCommonGridWithCollapes_loop(MRecivedData[0], "");
+        //                $OpexWF.GenCommonGrid(MRecivedData[i], "GetGrid" + i + "");
+        //                console.log(MRecivedData[i]);
+        //            }
+        //        }
+        //    }, 8000);
+
+        //    $(".overlay").hide();
+        //});
+
+    }, 450);
+
+    //setTimeout(function () {
+    //    var JRecivedData = JSON.parse($OpexWF.RData);
+    //    $OpexWF.GetDateGridTitle(JRecivedData);
+    //}, 200);
+
+
+
+
+    //$('input').on('focusin', function (e) { if ($(this).attr("type") == "text") { $OpexWF.prev = $(this).val() }});
+
+    //$('input').on('change', function (e) {
+    //    
+    //    if ($(this).attr("type") == "text") {
+    //        if ($OpexWF.prev != $(this).val()) {
+    //            var listItemId = $(this).closest('tr').attr('id');
+    //            $OpexWF.EditText.push($("#" + listItemId).children("td:first").text());
+    //        }
+    //    }
+
+    //});
+
+
+
+
+
+
+    //});
+
+
+    $('table').on('click', 'tr.parent .fa-chevron-down', function () {
+        
+        $(this).closest('tbody').toggleClass('open');
+        $(".Ncchild").hide();
+
+
+    });
+
+
+
+    $('.Pcchild').click(function () {
+        $(this).toggleClass('open');
+        $(this).nextUntil('tr.cchild').slideToggle(5);
+
+    });
+
+
+
+
+
+</script>

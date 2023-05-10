@@ -1,0 +1,1326 @@
+﻿@*<script src="~/Js/excelimport.js"></script>*@
+<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_VMFRequestTemplate_WF">
+                                    Request Information
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_VMFRequestTemplate_WF" class="panel-collapse collapse ">
+                            <div class="col-sm-12 col-md-12 ">
+                                <div class="col-sm-12 col-md-12 EmpInfo">
+                                    <div class="row">
+                                        <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                            <label>For Amended</label>
+                                            <input class="form-control txtOldVendorCode" type="text" placeholder="Vendor Code">
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                            <label>&nbsp;</label>
+                                            <button class="btn btn-block btncopyVC  btn-success">Get</button>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                                <label class="fnt17">Dept Name : &nbsp;</label>
+                                                <label id="lblApplicantDeptName"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                                <label class="fnt17">BU : &nbsp;</label>
+                                                <label id="lblApplicantBU"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-4 enbborder ">
+                                                <label class="fnt17">Apply Date : &nbsp;</label>
+                                                <label id="lblRequestDate"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                                <label class="fnt17">Applicant ID : &nbsp;</label>
+                                                <label id="lblApplicantID"></label>
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-6 enbborder">
+                                                <label class="fnt17">Applicant Name : &nbsp;</label>
+                                                <label id="lblApplicantName"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+                                    <h5 class="box-title text-center" style="background-color : lightgreen">Part A : [ Filled in by Applying department]</h5>
+                                    <div class="row inputrow">
+                                    </div>
+                                    <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">Applying Information</span></h5>
+                                    <div class="row inputrow">
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>VMF No<label style="color:red">*</label></label>
+                                            <input id="txtVMFNo" class="form-control DISPONLY" type="text">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>RequestBy<label style="color:red">*</label></label>
+                                            <input id="txtRequestBy" class="form-control DISPONLY" type="text">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>Site<label style="color:red">*</label></label>
+                                            <input id="txtSite" class="form-control DISPONLY" type="text">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                            <label>Vendor Code Generated<label style="color:red">*</label></label>
+                                            <input id="txtPostingNo" style="background: YELLOW;" class="form-control DISPONLY" type="text">
+                                        </div>
+                                    </div>
+                                    <div class="row inputrow">
+                                        <div class="form-group col-sm-12 col-md-2 left_right_2padding hide">
+                                            <label>Emp ID</label>
+                                            <input class="form-control" id="Empid" type="text" placeholder="Emp ID">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label class="control-label">Application Type<label style="color:red">*</label></label>
+                                            <div class="text-left" id="dvRadioOption1">
+                                                <input id="rbtnNew" type="radio" class="FormType" name="field1" value="New">
+                                                <label for="New">New</label>
+                                                <input id="rbtnAmended" type="radio" class="FormType" name="field1" value="Amended">
+                                                <label for="Amended">Amended</label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>BU<label style="color:red">*</label></label>
+                                            <select id="ddlBU" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtBU" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Procurement Legal Entity<label style="color:red">*</label></label>
+                                            <select id="ddlLegalEntity" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtLegalEntity" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Site<label style="color:red">*</label></label>
+                                            <select id="ddlSite" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtSite" class="form-control hide" type="text" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <label>Account Group<label style="color:red">*</label></label>
+                                            <select id="ddlAccountGroup" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtAccountGroup" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Pur Organization<label style="color:red">*</label></label>
+                                            <select id="ddlPurchaseOrg" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtPurchaseOrg" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label class="control-label">Affiliated Company<label style="color:red">*</label></label>
+                                            <div class="text-left" id="dvRadioOption2">
+                                                <input id="rbtnYes" type="radio" class="AffiliatedCompany" name="field2" value="Yes">
+                                                <label for="Yes">Yes</label>
+                                                <input id="rbtnNo" type="radio" class="AffiliatedCompany" name="field2" value="No">
+                                                <label for="No">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Vendor Code<label style="color:red">*</label></label>
+                                            <input id="txtVendorCode" class="form-control" type="text" placeholder="Input Vendor Code">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Vendor Category<label style="color:red">*</label></label>
+                                            <select id="ddlVendorCategory" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtVendorCategory" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Vendor Belongs<label style="color:red">*</label></label>
+                                            <select id="ddlVendorBelongs" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtVendorBelongs" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Price Managed by<label style="color:red">*</label></label>
+                                            <select id="ddlPriceManagedBy" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtPriceManagedBy" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                    </div>
+                                    <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">Payment Term</span></h5>
+                                    <div class="row inputrow">
+                                    </div>
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Transaction Date<label style="color:red">*</label></label>
+                                            <select id="ddlTransactionDate" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtTransactionDate" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Base Date to Start Counting<label style="color:red">*</label></label>
+                                            <select id="ddlBaseDate" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtBaseDate" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Pay date after<label style="color:red">*</label></label>
+                                            <select id="ddlPayDate" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtPayDate" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Cash Discount<label style="color:red">*</label></label>
+                                            <select id="ddlCashDiscount" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtCashDiscount" class="form-control hide" type="text" readonly>
+                                        </div>
+                                    </div>
+
+                                    <div class="row inputrow">
+                                        <div class="form-group col-md-3 col-md-offset-3">
+
+                                            <label>Currency<label style="color:red">*</label></label>
+                                            <select id="ddlCurrency" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtCurrency" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Pay Method<label style="color:red">*</label></label>
+                                            <select id="ddlPayMethod" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtPayMethod" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Type of tax<label style="color:red">*</label></label>
+                                            <select id="ddlTaxType" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtTaxType" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Purchase Term<label style="color:red">*</label></label>
+                                            <select id="ddlPurchaseTerm" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtPurchaseTerm" class="form-control hide" type="text" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <label>Comments<label style="color:red">*</label></label>
+                                            <input id="txtApplicantComments" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input Applicant Comments">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>TDS<label style="color:red">*</label></label>
+                                            <select id="ddlTDS" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtTDS" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>GST Applicable<label style="color:red">*</label></label>
+                                            <select id="ddlGSTClassification" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtGSTClassification" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        @*<div class="form-group col-md-3 col-md-offset-3">
+                                                <label>GST Classification<label style="color:red">*</label></label>
+                                                <input id="txtGSTClassification" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input GST Classification">
+                                            </div>*@
+                                    </div>
+                                    <h5 class="box-title text-center" style="background-color : lightgreen">Part B: [Filled in by Vendor]</h5>
+                                    <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">Vendor Information</span></h5>
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Place<label style="color:red">*</label></label>
+                                            <input id="txtPlace" onkeypress="return $validator.alphanumericonly(event, this.id);" maxlength="15" class="form-control Reqrd " type="text" placeholder="Input Place">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Search Name<label style="color:red">*</label></label>
+                                            <input id="txtSearchName" onkeypress="return $validator.alphanumericonly(event, this.id);" maxlength="30" class="form-control Reqrd " type="text" placeholder="Input Search Name">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Country<label style="color:red">*</label></label>
+                                            <select id="ddlCountry" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtCountry" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Region<label style="color:red">*</label></label>
+                                            <select id="ddlRegion" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtRegion" class="form-control hide" type="text" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-2 col-md-offset-3">
+                                            <label>Language<label style="color:red">*</label></label>
+                                            <select id="ddlLanguage" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtLanguage" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                        <div class="form-group col-md-5 col-md-offset-3">
+                                            <label>Vendor Name<label style="color:red">*</label></label>
+                                            <input id="txtVendorName" maxlength="40"  onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input VendorName">
+                                        </div>
+                                        <div class="form-group col-md-5 col-md-offset-3">
+                                            <label>Vendor Name2<label style="color:red">*</label></label>
+                                            <input id="txtVendorName2" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input VendorName2">
+                                        </div>
+
+                                        @*<div class="form-group col-md-6 col-md-offset-3">
+                                                <label>Vendor Address<label style="color:red">*</label></label>
+                                                <input id="txtVendorAddress" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input VendorAddress">
+
+                                            </div>*@
+
+                                    </div>
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-5 col-md-offset-3">
+                                            <label>Vendor Address<label style="color:red">*</label></label>
+                                            <input id="txtVendorAddress" maxlength="30" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input VendorAddress">
+                                        </div>
+
+                                        <div class="form-group col-md-4 col-md-offset-3">
+                                            <label>Street<label style="color:red">*</label></label>
+                                            <input id="txtStreet" maxlength="40" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input Street">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Street2<label style="color:red">*</label></label>
+                                            <input id="txtStreet2" maxlength="40" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input Street2">
+                                        </div>
+
+
+                                    </div>
+
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Nationality/Province/City<label style="color:red">*</label></label>
+                                            <input id="txtNationality" onkeypress="return $validator.alphanumericonly(event, this.id);" maxlength="20" class="form-control Reqrd " type="text" placeholder="Input Nationality">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>PostalCode<label style="color:red">*</label></label>
+                                            <input id="txtPostalCode" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input PostalCode">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Belong to the group name<label style="color:red">*</label></label>
+                                            <input id="txtGroupName" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input GroupName">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Vendor Title<label style="color:red">*</label></label>
+                                            <select id="ddlVendorTitle" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtVendorTitle" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                    </div>
+                                    <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">Contact Person</span></h5>
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Contact Name<label style="color:red">*</label></label>
+                                            <input id="txtContactName" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input Name">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Tel No<label style="color:red">*</label></label>
+                                            <input id="txtContactTelNo" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input Tel.No">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Fax No<label style="color:red">*</label></label>
+                                            <input id="txtContactFaxNo" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input Fax.No">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>E-Mail Address<label style="color:red">*</label></label>
+                                            <input id="txtEMailAddress" class="form-control Reqrd " type="text" placeholder="Input E-Mail">
+
+                                        </div>
+                                    </div>
+
+                                    <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">MSME Information</span></h5>
+                                    <div class="row inputrow">
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>MSME<label style="color:red">*</label></label>
+                                            <select id="ddlMSME" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtMSME" class="form-control hide" type="text" readonly>
+                                        </div>
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <label>GSTN<label style="color:red">*</label></label>
+                                            <input id="txtGSTN" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input GSTN">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>GST_TAXTYPE<label style="color:red">*</label></label>
+                                            <select id="ddlGST_TAXTYPE" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtGST_TAXTYPE" class="form-control hide" type="text" readonly>
+                                        </div>
+
+                                    </div>
+                                    <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">Bank information</span></h5>
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Receiving Vendor code<label style="color:red">*</label></label>
+                                            <input id="txtReceivingVendorCode" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input ReceivingVendorCode">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Account Holder Name<label style="color:red">*</label></label>
+                                            <input id="txtAccountHolderName" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input AccountHolderName">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Full Bank/Branch Name<label style="color:red">*</label></label>
+                                            <input id="txtBranchName" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input BranchName">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Full Bank Account No<label style="color:red">*</label></label>
+                                            <input id="txtBankAccountNo" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input BankAccountNo">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <label>Bank Address<label style="color:red">*</label></label>
+                                            <input id="txtBankAddress" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input BankAddress">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>SWIFT Code<label style="color:red">*</label></label>
+                                            <input id="txtSWIFTCode" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input SWIFTCode">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>IFSC Code(for Indian Purchase)<label style="color:red">*</label></label>
+                                            <input id="txtIFSCCode" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input IFSCCode">
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row inputrow">
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>BicCode<label style="color:red">*</label></label>
+                                            <input id="txtBicCode" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input Bic Code">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Pan No<label style="color:red">*</label></label>
+                                            <input id="txtPanNo" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input Pan No">
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Tin No<label style="color:red">*</label></label>
+                                            <input id="txtTinNo" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input Tin No">
+                                        </div>
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Comments<label style="color:red">*</label></label>
+                                            <input id="txtVendorComments" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd " type="text" placeholder="Input Vendor Comments">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+
+                                </div>
+                                <div id="divdoc">
+                                    <br />
+                                    <div class="box-header DocUpload prheadercss">
+                                        @Html.Partial("~/Views/Master/Documentupload.cshtml")
+                                    </div>
+                                </div>
+                                <div id="RequestPage">
+                                    <br />
+                                    <div class="box-header prheadercss">
+                                        <div class="row inputrow">
+                                            &nbsp; &nbsp;Note:<br />
+                                            &nbsp; &nbsp;1.Automatic Vendor code creation in SAP applicable only New Vendor Creation only <br />&nbsp; &nbsp; for further vendor Amended should be followed manually.&nbsp;<br />
+                                            &nbsp; &nbsp;2."*" = required fields;  "^"= for amendment  to fill in."♀"=for applying SAP Code to fill in All <br />&nbsp; &nbsp;required fields must be filled in, Otherwise, the Accounting Dept can't set up  the vendor code.&nbsp;<br />
+                                            &nbsp; &nbsp;3.Separate form(s) is needed for different currency payment to the same vendor.&nbsp;<br />
+                                            &nbsp; &nbsp;4.After Buyer and Vendor fill  out this form ,deliver it to accounting staff  after final approved.&nbsp;<br />
+                                            &nbsp; &nbsp;5.Please be noticed that the above information is for the procurement legal entity  to efffect the payment.<br />
+                                            &nbsp; &nbsp;Therefore carefully review to make sure the accuracy is  required. Otherwise,any payment consequence resulted from<br />
+                                            &nbsp; &nbsp;the incorrect data shown here will be free to the procurement legal entity.&nbsp;<br />
+                                            <br />
+                                            <div style="padding-left: 2%;">
+                                                <div id="DivApporver" class="DivApporver">
+                                                    @Html.Partial("~/Views/Workflow/ApproverLevel.cshtml")
+                                                </div>
+                                            </div>
+
+                                            <div class="row inputrow">
+                                                <div class="col-md-6 ">
+                                                </div>
+                                                <div class="form-group col-md-6 col-md-offset-3">
+                                                    <button id="btnVMFSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Send</button>
+                                                    <button class="btn btn-primary" id="btnClear" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Clear</button>
+                                                    <button id="btnVMFSave" class="btn btn-primary" type="button"><i class="fa fa-info-circle"></i>&nbsp;Save</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="ApprovePage" class="nodisp">
+                                    <h5 class="box-title text-center">Approve Details</h5>
+                                    <div id="DataShow">
+                                        <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
+                                        </div>
+                                    </div>
+                                    <h5 class="box-title text-center">Attached Documents</h5>
+                                    <div id="AttachedDocument">
+                                    </div>
+                                    <h5 class="box-title text-center">Approve History</h5>
+                                    <div id="HistoryData">
+                                        @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
+                                    </div>
+                                    <div class="ApproverUC">
+                                        @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
+                                    </div>
+                                    <br />
+                                    <br />
+                                    <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                                    <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+    <input type="hidden" id="htnAppID" value="VMF" />
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+    $('.lod').hide();
+    function GetEmpInfo() {
+        var value = $app.Luser;
+
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Application/GetApplicantInformation',
+            data: { "Empid": value },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                var out = JSON.parse(jsonResult.result[0]);
+
+                //Information about Employee
+                var info = JSON.parse(jsonResult.result[2]);
+                $.each(info, function (index, Master) {
+                    for (var key in Master) {
+                        $('#lbl' + key).text(Master[key]);
+                    }
+                });
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+            }
+        });
+    }
+    var value = $app.Luser;
+    $('#Empid').val(value);
+    $(function () {
+        $('#divdoc').hide();
+        $('.btnFIHSubmit').hide();
+        if ($app.WFTask_Name.toLowerCase() == "user" || $app.WFTask_Name.toLowerCase() == "" || $app.WFTask_Name.toLowerCase() == "bm manager") {
+            $('#divdoc').show();
+        }
+        //$('.DocUpload').hide();
+        GetEmpInfo();
+        $("#btnVMFSubmit").hide();
+        var Typevalue = '@Request.RequestContext.HttpContext.Session["ListType"]';
+        if (Typevalue == "FINISHED") {
+            $('#home').remove();
+            $('#btnBack').remove();
+            $('#btnInboxBack').remove();
+        } else if (Typevalue == "TODO") {
+            $('#home').remove();
+            $('#btnBack').remove();
+            $('#btnInboxBack').remove();
+        }
+        if ($app.WFSingle != "Yes") {
+
+            //$common.loadPRDropdown({ id: 'ddlSite', Field: 'GetPMSSite', DispKey: 'Name', DispCol: 'Name' });
+            $common.loadPRDropdown({ id: 'ddlCurrency', Field: 'GetePRCurrencyType', DispKey: 'Currency', DispCol: 'Currency' });
+            $common.loadPRDropdown({ id: 'ddlBU', Field: 'GetBUHeadMaster', DispKey: 'BusinessUnit', DispCol: 'BusinessUnit' });
+            $common.loadVMFMasterData({ id: 'ddlLegalEntity', value: "LegalEntity" });
+            $common.loadVMFMasterData({ id: 'ddlPurchaseOrg', value: "PurchaseOrg" });
+            $common.loadVMFMasterData({ id: 'ddlVendorCategory', value: "VendorCategory" });
+            $common.loadVMFMasterData({ id: 'ddlAccountGroup', value: "AccountGroup" });
+            $common.loadVMFMasterData({ id: 'ddlVendorBelongs', value: "VendorBelongs" });
+            $common.loadVMFMasterData({ id: 'ddlPriceManagedBy', value: "PriceManagedBy" });
+            $common.loadVMFMasterData({ id: 'ddlTransactionDate', value: "TransactionDate" });
+            $common.loadVMFMasterData({ id: 'ddlBaseDate', value: "BaseDate" });
+            $common.loadVMFMasterData({ id: 'ddlPayDate', value: "PayDate" });
+            $common.loadVMFMasterData({ id: 'ddlCashDiscount', value: "CashDiscount" });
+            $common.loadVMFMasterData({ id: 'ddlPayMethod', value: "PayMethod" });
+            $common.loadVMFMasterData({ id: 'ddlTaxType', value: "TaxType" });
+            $common.loadVMFMasterData({ id: 'ddlPurchaseTerm', value: "PurchaseTerm" });
+            $common.loadVMFMasterData({ id: 'ddlVendorTitle', value: "VendorTitle" });
+            $common.loadVMFMasterData({ id: 'ddlTDS', value: "TDS" });
+            $common.loadVMFMasterData({ id: 'ddlGSTClassification', value: "GSTClassification" });
+            $common.loadVMFMasterData({ id: 'ddlMSME', value: "MSME" });
+            $common.loadVMFMasterData({ id: 'ddlGST_TAXTYPE', value: "GST_TAXTYPE" });
+            $common.loadVMFMasterData({ id: 'ddlCountry', value: "Country" });
+            $common.loadVMFMasterData({ id: 'ddlLanguage', value: "Language" });
+            $common.loadVMFMasterData({ id: 'ddlRegion', value: "0" });
+            $common.loadPRDropdown({ id: 'ddlSite', Field: 'GetPMSSite', DispKey: 'Name', DispCol: 'Name' });
+            $('#txtSite,#txtCurrency,#txtBU,#txtLegalEntity,#txtPurchaseOrg,#txtVendorCategory,#txtAccountGroup,#txtVendorBelongs,#txtPriceManagedBy,#txtTransactionDate,#txtBaseDate,#txtPayDate,#txtCashDiscount,#txtPayMethod,#txtTaxType,#txtPurchaseTerm,#txtVendorTitle,#txtTDS,#txtGSTClassification,#txtMSME,#txtGST_TAXTYPE,#txtCountry,#txtLanguage,#txtRegion').remove();
+
+        } else {
+            $('#ddlSite,#ddlCurrency,#ddlBU,#ddlLegalEntity,#ddlPurchaseOrg,#ddlVendorCategory,#ddlAccountGroup,#ddlVendorBelongs,#ddlPriceManagedBy,#ddlTransactionDate,#ddlBaseDate,#ddlPayDate,#ddlCashDiscount,#ddlPayMethod,#ddlTaxType,#ddlPurchaseTerm,#ddlVendorTitle,#ddlTDS,#ddlGSTClassification,#ddlMSME,#ddlGST_TAXTYPE,#ddlCountry,#ddlLanguage,#ddlRegion').remove();
+
+            $('#txtSite,#txtCurrency,#txtBU,#txtLegalEntity,#txtPurchaseOrg,#txtVendorCategory,#txtAccountGroup,#txtVendorBelongs,#txtPriceManagedBy,#txtTransactionDate,#txtBaseDate,#txtPayDate,#txtCashDiscount,#txtPayMethod,#txtTaxType,#txtPurchaseTerm,#txtVendorTitle,#txtTDS,#txtGSTClassification,#txtMSME,#txtGST_TAXTYPE,#txtCountry,#txtLanguage,#txtRegion').removeClass('hide');
+        }
+
+        $("#ddlCountry").change(function () {
+            $common.loadVMFMasterData({ id: 'ddlRegion', value: $("#ddlCountry").val() });
+        });
+
+        $("#ddlSite").change(function () {
+            GetApproverList();
+        });
+
+
+        //if ($('#rbtnNew').prop('checked')) {
+        //    $('#txtVendorCode').prop("disabled", true);
+        //}
+
+        $('#rbtnNew').change(function () {
+            if ($(this).val() == "New") {
+                $('#txtVendorCode').prop("disabled", false);
+            } else {
+                $('#txtVendorCode').prop("disabled", false);
+            }
+        });
+
+        $('#btnVMFSubmit').click(function () {
+
+
+            $(".overlay").show();
+            setTimeout(function () {
+
+                var DocTable = $('#tblMasterGirdtblDocTable').dataTable().fnGetNodes();
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'PID';
+                var ColVal = '~$PID~';
+                var row = '';
+                var err = 0;
+
+                if (DocTable.length == 0) {
+                    err = 1;
+                    $app.showAlert("Please upload the required document ", 4);
+                    $(".overlay").hide();
+                    return false;
+                }
+
+
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+                    }
+                    else {
+
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($(this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $(this.id).parent().find('label').text().replace('**', '').replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+
+                            }
+                        }
+
+                        else if (this.name.indexOf("_Appsel") >= 0) {
+
+                            if ($(this).val() == 0) {
+                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+
+                        }
+
+
+                    }
+
+                });
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("_Appsel") >= 0) {
+                        if ($('#' + this.id).val() == 0) {
+                            $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 'danger');
+                            $(this).focus();
+                            err = 1;
+                            return false;
+                        }
+                    }
+                });
+
+                if (err == 1) {
+                    return false;
+                }
+
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+                            if (this.id.indexOf("rbtn") >= 0) {
+                                if ($("#" + this.id).prop("checked")) {
+                                    if (Col == "") {
+                                        Col = $("#" + this.id).attr("class");
+                                        ColVal = "~" + $(this).val() + "~";
+                                    } else {
+                                        Col = Col + "," + $("#" + this.id).attr("class");
+                                        ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                    }
+                                }
+
+                            }
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                if (Col == "") {
+                                    Col = this.id.replace('txt', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + this.id.replace('txt', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+                            else if (this.id.indexOf("ddl") >= 0) {
+                                if (Col == "") {
+                                    Col = this.id.replace('ddl', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                }
+                                else {
+                                    Col = Col + "," + this.id.replace('ddl', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+
+                            }
+                        }
+                    }
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+
+                var data1 = [];
+
+                $($app.fileName + " .DivApporver *").filter('select').each(function () {
+
+                    if (this.id != '') {
+                        if (this.name.indexOf("_Appsel") >= 0) {
+                            if ($(this).val() != "SystemUser") {
+                                data1.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                            }
+                        }
+                    }
+                });
+
+                if (row == "") {
+                    $app.showAlert('Select aleast one Date', 4);
+                    return false;
+                }
+
+                $.ajax({
+                    url: window.location.origin + '/Master/PEntryUpload',
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_VMFRequestTemplate_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID() }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        $app.CheckSessionExpired(jsonResult);
+                        switch (jsonResult.Status) {
+                            case true:
+
+
+                                if (jsonResult.result.length > 0) {
+
+
+                                    $masterGrid.gridObject = jsonResult.result[0];
+                                    $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                    var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                                    $($app.fileName + ' .dvTable').html('');
+                                    $($app.fileName + ' .dvTable').html(modelContent);
+                                    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                    if (jsonResult.result[2] == "Yes")
+                                        $($app.fileName + ' .btnFIHSubmit').show();
+                                    else
+                                        $($app.fileName + ' .btnFIHSubmit').hide();
+
+                                    $masterGrid.SPID = jsonResult.result[3];
+                                    $APPmasterGrid.UpdatePID($masterGrid.SPID);
+                                    var SPID = jsonResult.result[3];
+                                    $app.showAlert('VMF Request created successfully PID - ' + SPID, 2);
+                                    $masterGrid.ImportDoc("CD", "0", SPID, $app.getAppID(), "tblDocTable");
+                                    $('#WFI_WorkflowIndex_Outbox').click();
+                                    $masterGrid.SPID = '';
+
+                                }
+                                else {
+                                    $app.showAlert('There is some error while importing the Excel File.', 3);
+                                }
+
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $('#btnDocUpload').hide();
+                        $(".overlay").hide();
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+            }, 5);
+
+        });
+
+        $('#btnVMFSave').click(function () {
+
+
+            $(".overlay").show();
+            setTimeout(function () {
+
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'VMFNo';
+                var ColVal = '~VMFNo~';
+                var row = '';
+                var err = 0;
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+                    }
+                    else {
+
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($(this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $(this.id).parent().find('label').text().replace('**', '').replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+
+                            }
+                        }
+
+
+
+                    }
+
+                });
+
+
+                if (err == 1) {
+                    return false;
+                }
+
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+                            if (this.id.indexOf("rbtn") >= 0) {
+                                if ($("#" + this.id).prop("checked")) {
+                                    if (Col == "") {
+                                        Col = $("#" + this.id).attr("class");
+                                        ColVal = "~" + $(this).val() + "~";
+                                    } else {
+                                        Col = Col + "," + $("#" + this.id).attr("class");
+                                        ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                    }
+                                }
+
+                            }
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                if (Col == "") {
+                                    Col = this.id.replace('txt', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + this.id.replace('txt', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+                            else if (this.id.indexOf("ddl") >= 0) {
+                                if (Col == "") {
+                                    Col = this.id.replace('ddl', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                }
+                                else {
+                                    Col = Col + "," + this.id.replace('ddl', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+
+                            }
+                        }
+                    }
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+                debugger;
+                var data1 = [];
+
+
+                if (row == "") {
+                    $app.showAlert('Select aleast one Date', 4);
+                    return false;
+                }
+
+                $.ajax({
+                    url: window.location.origin + '/Master/MasEntryUpload',
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Save_VMF_WF", Lst: data, MASTBL: "VMF" }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        $app.CheckSessionExpired(jsonResult);
+                        switch (jsonResult.Status) {
+                            case true:
+
+
+                                if (jsonResult.result.length > 0) {
+
+
+                                    var VMFNO = jsonResult.result[3];
+                                    $app.showAlert('VMF data saved successfully VMFNo - ' + VMFNO, 2);
+                                    $masterGrid.VMFNO = '';
+
+                                }
+                                else {
+                                    $app.showAlert('There is some error while importing the File.', 3);
+                                }
+
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $('#btnDocUpload').hide();
+                        $(".overlay").hide();
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+            }, 5);
+
+        });
+
+
+        $('#btnBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Outbox').click();
+            $masterGrid.SPID = '';
+
+            setTimeout(function () {
+
+
+                $("#ddloutboxApplication").val($app.WFAppId);
+                $("#txtoutboxfromdate").val($app.Fromdt);
+                $("#txtoutboxtodate").val($app.Todt);
+                $('#dvTitle').html('<h4>' + 'Finished Tasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('#btnClear').click(function () {
+            $masterGrid.SPID = '';
+            $('#VMFReqForm').click();
+            setTimeout(function () {
+                $('.ReqSingle').click();
+            }, 40);
+        });
+
+
+        $('#btnInboxBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Inbox').click();
+            $masterGrid.SPID = '';
+            setTimeout(function () {
+
+
+                $("#ddlInboxApplication").val($app.WFAppId);
+                $("#txtInboxfromdate").val($app.Fromdt);
+                $("#txtInboxtodate").val($app.Todt);
+
+                $("#ddlBInboxApplication").val($app.WFAppId);
+                $("#txtBInboxfromdate").val($app.Fromdt);
+                $("#txtBInboxtodate").val($app.Todt);
+
+                $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('.btncopyVC').click(function () {
+            $('.btnRemovefile').click();
+
+
+            $.ajax({
+                url: window.location.origin + '/Application/GetCopyVC',
+                data: JSON.stringify({ VendorCode: $(".txtOldVendorCode").val() }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                success: function (jsonResult) {
+
+                    switch (jsonResult.success) {
+                        case true:
+
+
+                            if (jsonResult.result.length > 0) {
+
+
+                                var resultsHeader = JSON.parse(jsonResult.result[0]);
+                                $masterGrid.LoadHeaderData(resultsHeader[0]);
+                                $('.HeaderData *').filter(':input').each(function () {
+                                    $('#' + this.id).prop("disabled", false)
+                                    if ($('#' + this.id).hasClass('DISPONLY')) {
+                                        $('.DISPONLY').hide();
+                                    }
+                                });
+                                //$('.dvRecord').removeClass('nodisp');
+                                //$('#dvInfo').hide();
+                                var resultsDetail = JSON.parse(jsonResult.result[1]);
+                                var columnsIn = resultsDetail[0];
+                                var gridObject = [];
+                                for (var key in columnsIn) {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': ''
+                                    });
+                                }
+                                $masterGrid.gridObject = gridObject;
+                                $masterGrid.gridData = resultsDetail;
+                                var modelContent = $masterGrid.createTable($masterGrid.gridObject, "CopyPR");
+                                $('.dvTable').html('');
+                                $('.dvTable').html(modelContent);
+                                $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                                $app.showAlert('Download and re-upload the Amended line items', 1);
+                            }
+                            else {
+                                $app.showAlert('This VendorCode/PID number is not exist.Please give valid number.', 4);
+                            }
+
+                            break;
+                        case false:
+                            $app.showAlert(jsonResult.Message, 4);
+                            break;
+                    }
+                },
+                complete: function () {
+                    // $('#Progress').modal('toggle');  //Hide Progress
+                    $('#tblMasterGirdCopyPR').DataTable().page.len(-1).draw();
+                    $('#tblMasterGirdCopyPR_length').hide();
+                    $('#tblMasterGirdCopyPR_filter').html($('#tblMasterGirdtblMasterGirdCopyPR_filter').html());
+                    $('#tblMasterGirdCopyPR_filter').css('float', 'right');
+                    $('#tblMasterGirdCopyPR_wrapper').css('overflow', 'auto');
+                    //Hide Pagenation
+                    $('.dataTables_paginate').hide();
+                    //$('.DocUpload').show();
+
+                    $(".overlay").hide();
+
+                },
+                error: function () {
+
+                    //     $('#Progress').modal('toggle');  //Hide Progress
+                    $(".overlay").hide();
+                }
+
+            });
+
+        });
+
+        if ($app.WFSingle == "No") {
+            $('#divdoc').show();
+        }
+    });
+
+
+    $('.DISPONLY').hide();
+
+
+    function GetApproverList() {
+
+        var data = [];
+        var data1 = [];
+        var Col = 'PID';
+        var ColVal = '~$PID~';
+        var row = '';
+        var err = 0;
+
+        $($app.fileName + ' *').filter(':input').each(function () {
+
+            if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+            }
+            else {
+
+                if (this.id != '') {
+
+                    if (this.id.indexOf("txt") >= 0) {
+
+                        if (Col == "") {
+                            Col = this.id.replace('txt', '').trim();
+                            ColVal = "~" + $(this).val() + "~";
+                        } else {
+                            Col = Col + "," + this.id.replace('txt', '').trim();
+                            ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                        }
+                    }
+                    else if (this.id.indexOf("ddl") >= 0) {
+                        if (Col == "") {
+                            Col = this.id.replace('ddl', '').trim();
+                            ColVal = "~" + $(this).val() + "~";
+                        }
+                        else {
+                            Col = Col + "," + this.id.replace('ddl', '').trim();
+                            ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                        }
+
+                    }
+                }
+            }
+
+            row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+        });
+        data.push(row);
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            async: false,
+            url: window.location.origin + '/Master/PGetApprovalMatrix',
+            data: JSON.stringify({ AppID: $app.AppId, FormData: data }),
+            dataType: "json",
+            contentType: "application/json; charset=utf-8",
+            success: function (jsonResult) {
+
+                switch (jsonResult.Status) {
+                    case true:
+
+                        if (jsonResult.result.length > 0) {
+
+
+                            $("#htnAppID").val(jsonResult.result[0]);
+                            if ($("#htnAppID").val() == "0") {
+
+                                $("#btnVMFSubmit").hide();
+                                $('#DivApporver').hide()
+
+                            }
+                            else {
+                                $APPmasterGrid.CheckApporvelIncharge();
+                                $APPmasterGrid.loadApporvelLevel('0');
+                                $common.loadIncharge();
+                                $("#btnVMFSubmit").show();
+                                $('#DivApporver').show()
+                            }
+
+                        }
+                        break;
+                    case false:
+                        $app.showAlert(jsonResult.Message, 4);
+                        break;
+                }
+            },
+            error: function (xhr, status, p3, p4) {
+
+
+                var err = "Error " + " " + status + " " + p3 + " " + p4;
+                if (xhr.responseText && xhr.responseText[0] == "{")
+                    err = JSON.parse(xhr.responseText).Message;
+                console.log(err);
+            },
+
+            complete: function () {
+
+            }
+        });
+    }
+
+    if ($('#ApprovePage').css('display') == "block") {
+        if ($app.WFPanel.toLowerCase().indexOf("inbox") > 0) {
+            $('#btnBack').hide();
+        }
+
+        if ($app.WFPanel.toLowerCase().indexOf("outbox") > 0) {
+            $('#btnInboxBack').hide();
+            console.log($('.ApproverUC').html());
+            $('.ApproverUC').remove();
+        }
+    }
+
+    if ($app.WFSingle == "Yes") {
+        $masterGrid.HideProcess();
+    }
+    else {
+
+    }
+
+</script>
+<style>
+    .prheadercss {
+        min-height: 36px;
+        background-position-x: right 6px !important;
+        background-position-y: 15% !important;
+        background-position-x: 98% !important;
+        background: url(/admin-lte/img/globe24x24.png) no-repeat 10% 15%;
+        background-position: right 3px;
+        text-align: left;
+        padding-top: 7px;
+        border: 0;
+        vertical-align: baseline;
+        display: block;
+        background-color: #ffffff;
+        text-shadow: none;
+        box-shadow: 0 2px 15px #000;
+        border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border: 2px solid #003b7f;
+        color: #0d0c0c;
+        padding-bottom: 1%;
+        margin-right: 1%;
+    }
+</style>

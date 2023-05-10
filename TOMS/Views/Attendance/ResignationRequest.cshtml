@@ -1,0 +1,412 @@
+﻿<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+                    <div class="panel box box-primary ">
+                        <div class="box-header with-border box-info bg17a2b8color active">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel" data-parent="#accordion" href="#P_singleentry">
+                                    Single Entry
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_singleentry" class="panel-collapse collapse">
+                            <!-- <div class="box-body">
+        </div> -->
+                            <!-- <div class="box"> -->
+                            <div class="col-sm-12 col-md-12">
+                                <div class="row">
+                                    <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                        <label>Emp ID</label>
+                                        <input class="form-control" id="Empid" type="text" placeholder="Emp ID">
+                                    </div>
+                                    <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                        <label>&nbsp;</label>
+                                        <button id="btnGo" class="btn btn-block  btn-success">Go</button>
+                                    </div>
+                                    <div class="row">
+                                  
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-7 enbborder">
+                                            <label class="fnt17">Name : &nbsp;</label>
+                                            <label id="lblEmployeeName">Employee Name</label>
+                                        </div>                                        
+                                        <div class="form-group col-sm-12 col-md-2 enbborder">
+                                            <label class="fnt17">DateofJoining : &nbsp;</label>
+                                            <label id="lblDoj">9999-12-31</label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                            <label class="fnt17">Site : &nbsp;</label>
+                                            <label id="lblSiteName">TN</label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                            <label class="fnt17">Group : &nbsp;</label>
+                                            <label id="lblGroupname">GMO</label>
+                                        </div>
+                                        
+                                        <div class="form-group col-sm-12 col-sm-6 col-md-7 ">
+                                            <label class="fnt17">Dept : &nbsp;</label>
+                                            <label id="lblDeptName">Information Technology</label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-4 ">
+                                            <label class="fnt17">Section : &nbsp;</label>
+                                            <label id="lblSectionName">Software Developer</label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-4 ">
+                                            <label class="fnt17">Date Of Apply : &nbsp;</label>
+                                            <label id="lblDateofapply">9999-12-31</label>
+                                        </div>
+                                
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="box-header ">
+
+                            </div>
+               <div id="eSwipeRequestValidate">
+                                <h5>Days Eligible to Apply</h5>
+                                <div class="box-body table-responsive left25padding" id="eSwipeRequest">
+
+                                </div>
+                               
+                                <button id="btneSwipeValidate" class="btn btn-success submit">Validate</button>
+                            </div>
+                            <div id="Norecord">
+                                <h4><i>No Record found</i></h4>
+                            </div>
+                            <!-- /.box-header -->
+                            <!-- /.box-body -->
+                            <div class="row table-responsive">
+                                <div id="dvRecord" class="dvRecord nodisp">
+                                    <h4 style ="float: left!important;">Validated eSwipe Request</h4>
+                                    <div style="float: left!important; font-style: italic; font-size: small;" id="dvInfo">
+                                        <span><b>Total No.of Records :</b><label id="lbltot"></label></span>
+                                        <span>Ready to Import :<label id="lblcorrect" style="color:green;"></label></span>
+                                        <span>Error Record(s) :<label id="lblerror" style="color:Red;"></label></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 dvTable" style="overflow: hidden;">
+                                </div>
+                            </div>
+                            <div class="form-group text-center">
+                                <div class="row">
+                                    <button class="btn btn-primary" id="btneSwipeSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Submit</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+          
+             
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+<script>
+    
+    var value = $app.Luser;
+    $('#Empid').val(value);
+    $('#btneSwipeSubmit').hide();
+    setTimeout(function () {
+        $('#btnGo').click();
+    }, 50);
+
+    $('#btnGo').click(function () {
+        var eSwipeType = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Attendance/ESwipeRequestLoad',
+            data: { "Empid": $("#Empid").val() },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        var out = JSON.parse(jsonResult.result[0]);
+                        if (out.length > 0) {
+                            $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                            $('#eSwipeRequest').html('');
+                            var tbl = '<table class="table table-hover"><tr><th>Select All <input type="checkbox" class="CheckAll"> </th><th>Date</th><th>Shift</th><th>Remarks</th><th>Start Time</th><th>End Time</th><th>eSwipe Type</th><th>Reason</th></tr>'
+                            var td = ''
+                            $.each(out, function (index, data) {
+                                var Row = td + '<tr><td><input type="checkbox" class="Check"></td>' +
+                                    '<td class="date">' + data.Date + '</td><td class="shift">' + data.TOSShift + '</td>' +
+                                    '<td class="remarks">' + data.TOSStatus + '</td>' +
+                                    '<td><input type="time" class="form-control Stime timepicker"></td>' +
+                                    '<td><input type="time" class="form-control Etime timepicker"></td>' +
+                                    '<td><select class="form-control etype"></select></td>' +
+                                    '<td><input class="form-control reason" type="text" placeholder="Reason"></td></tr>';
+                                //var Row = td + '<tr><td>' + data.Date + '</td><td>' + data.TOSStatus +'</td>'+
+                                //    '<td><input type="text" class="form-control Stime timepicker"><div class="input-group-append tpicon"><span class="input-group-text"><i class="fa fa-clock-o"></i></span></div></td>' +
+                                //    '<td><input type="text" class="form-control Etime timepicker"><div class="input-group-append tpicon"><span class="input-group-text"><i class="fa fa-clock-o"></i></span></div></td>' +
+                                //    '<td><select class="form-control etype"></select></td>'+
+                                //    '<td><input class="form-control reason" type="text" placeholder="Reason"></td></tr>';
+                                td = Row;
+                            });
+                            $('#eSwipeRequest').html(tbl + td + '</table>');
+
+                            //Information about Employee
+                            var info = JSON.parse(jsonResult.result[2]);
+                            $.each(info, function (index, Master) {
+                                for (var key in Master) {
+                                    $('#lbl' + key).text(Master[key]);
+                                }
+                            });
+
+
+                            $('#eSwipeRequestValidate').show();
+                            $('#Norecord').hide();
+                            $('#btneSwipeSubmit').hide();
+                            $($app.fileName + ' .dvTable').html('');
+                        }
+                        else {
+                            $('#eSwipeRequestValidate').hide();
+                            $('#Norecord').show();
+                            $($app.fileName + ' .dvTable').html('');
+                            $('#btneSwipeSubmit').hide();
+                        }
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },           
+            error: function (xhr, ajaxOptions, thrownError) {
+
+            },
+            complete: function () {
+                
+                var out = $masterGrid.gridData;
+                $('.etype').append($("<option></option>").val(0).html('--Select--'));
+                $.each(out, function (index, Master) {
+                    $('.etype').append($("<option></option>").val(Master.ID).html(Master.eSwipeType));
+                });
+
+                $('.CheckAll').click(function(){
+
+                    $('#eSwipeRequest').find('.Check').prop('checked',$(this).prop('checked'));
+                });
+                
+            }
+        });
+    });
+
+    $('#btneSwipeValidate').click(function () {
+        
+        var Selectedmenu = $app.fileName.replace("#P_", "");
+        var data = [];
+        var row = '';
+        var err = 0;
+        $('.Check').each(function () {
+            if($(this).prop('checked'))
+            {
+                row = "eSwipe Date~" + $(this).closest('tr').find('.date').text() + "$Start Time~" + $(this).closest('tr').find('.Stime').val() +
+                     "$End Time~" + $(this).closest('tr').find('.Etime').val() + "$eSwipe Type~" + $(this).closest('tr').find('.etype option:selected').text() + "$Reason~" + $(this).closest('tr').find('.reason').val()
+                if ($(this).closest('tr').find('.etype').val() == "0")
+                {
+                    $app.showAlert('eSwipe Type should not Empty', 4);
+                    $(this).closest('tr').find('.etype').focus();
+                    
+                    err = 1;
+                    return false;
+                }
+                data.push(row);
+            }
+        });
+
+        if (err == 1) {
+            return false;
+        }
+
+        if (row == "") {
+            $app.showAlert('Select aleast one Date', 4);
+            return false;
+        }
+
+
+        $.ajax({
+            type: 'POST',
+            url: window.location.origin + '/Master/SingleEntryCheckData',
+            data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_EmpeSwipeUpload", Lst: data }),
+            dataType: "json",
+            contentType: "application/json",
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        
+
+                        if (jsonResult.result.length > 0) {
+
+                            
+                            $masterGrid.gridObject = jsonResult.result[0];
+                            $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                            var modelContent = $masterGrid.createTable($masterGrid.gridObject, Selectedmenu);
+                            $($app.fileName + ' .dvTable').html('');
+                            $($app.fileName + ' .dvTable').html(modelContent);
+                            $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                            if (jsonResult.result[2] == "Yes") {
+                                $('#btneSwipeSubmit').show();
+                                $('#eSwipeRequestValidate').hide();
+                            }
+                            else {
+                                $('#btneSwipeSubmit').hide();
+                                $('#eSwipeRequestValidate').show();
+                            }
+                        }
+                        else {
+                            $app.showAlert('There is some error while importing the Excel File.', 3);
+                        }
+
+                        break;
+                    case false:
+                        $app.showAlert(jsonResult.Message, 4);
+                        break;
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+
+            },
+            complete: function () {
+
+                $('#tblMasterGird' + Selectedmenu).DataTable().page.len(-1).draw();
+                $('#tblMasterGird' + Selectedmenu + '_length').hide();
+                var Err = 0;
+                $('#tblMasterGird' + Selectedmenu + ' lable.error').each(function () {
+                    if ($(this).text() == "Error") { Err = Err + 1; }
+                });
+                $('#lblerror').text(Err);
+                var Corrt = 0;
+                $('#tblMasterGird' + Selectedmenu + ' label.impok').each(function () {
+                    if ($(this).text() == "Ready to Import") { Corrt = Corrt + 1; }
+                });
+                $('#lblcorrect').text(Corrt);
+                $('#lbltot').text(Err + Corrt);
+                $('#tblMasterGird' + Selectedmenu + '_filter').html($('.dvRecord').html()); //+ $('#tblMasterGird' + Selectedmenu + '_filter').html('')
+
+                //Update Table Header
+                $('#tblMasterGird' + Selectedmenu + ' th').each(function () {
+                    if ($(this).text() == "Field_to be Updated") {
+                        $(this).text($('input[name=field]:checked').val());
+                    }
+                });
+                $('#tblMasterGird' + Selectedmenu + '_wrapper').css('overflow', 'auto');
+                //Hide Pagenation
+                $('.dataTables_paginate').hide();
+                $('#tblMasterGirdsingleentry_filter input[type=search]').parent().html('');
+            }
+        });
+
+    });
+
+    $('#btneSwipeSubmit').click(function () {
+        
+        var Selectedmenu = $app.fileName;
+
+        
+        var Selectedmenu = $app.fileName.replace("#P_", "");
+        var data = [];
+        var row = '';
+        $('.Check').each(function () {
+            if ($(this).prop('checked')) {
+                row = $(this).closest('tr').find('.date').text() + "$" + $(this).closest('tr').find('.remarks').text() + "$" + $(this).closest('tr').find('.Stime').val() +
+                     "$" + $(this).closest('tr').find('.Etime').val() + "$" + $(this).closest('tr').find('.etype option:selected').text() + "$" + $(this).closest('tr').find('.reason').val()
+                data.push(row);
+            }
+        });
+        if (row == "") {
+            $app.showAlert('Select aleast one Date', 4);
+            return false;
+        }
+
+        $.ajax({
+            url: window.location.origin + '/Master/SingleEntryUpload',
+            data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_EmpeSwipeUpload", Lst: data }),
+            dataType: "json",
+            contentType: "application/json",
+            async: false,
+            type: "POST",
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        
+
+                        if (jsonResult.result.length > 0) {
+
+                            
+                            $masterGrid.gridObject = jsonResult.result[0];
+                            $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                            var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                            $($app.fileName + ' .dvTable').html('');
+                            $($app.fileName + ' .dvTable').html(modelContent);
+                            $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                            if (jsonResult.result[2] == "Yes")
+                                $('#btneSwipeSubmit').show();
+                            else
+                                $('#btneSwipeSubmit').hide();
+
+                        }
+                        else {
+                            $app.showAlert('There is some error while importing the Excel File.', 3);
+                        }
+
+                        break;
+                    case false:
+                        $app.showAlert(jsonResult.Message, 4);
+                        break;
+                }
+            },
+            complete: function () {
+                // $('#Progress').modal('toggle');  //Hide Progress
+                $('#tblMasterGird').DataTable().page.len(-1).draw();
+                $('#tblMasterGird_length').hide();
+                $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                //Hide Pagenation
+                $('.dataTables_paginate').hide();
+
+            },
+            error: function () {
+                //     $('#Progress').modal('toggle');  //Hide Progress
+            }
+        });
+    });
+    
+    //$.ajax({
+    //    type: 'GET',
+    //    url: window.location.origin + '/Attendance/ESwipeRequestLoad',
+    //    data: { "Empid": $("#Empid").val() },
+    //    async: false,
+    //    success: function (data) {
+    //          $app.CheckSessionExpired(data);
+    //        $('#eSwipeRequest').html('');           
+    //        var data = '<table class="table table-hover"><tr><th>Date</th><th>Remarks</th><th>Start Time</th><th>End Time</th><th>eSwipe Type</th><th>Reason</th></tr></table>'
+    //        $('#eSwipeRequest').html(data);
+
+        
+
+    //    },
+    //    error: function (xhr, ajaxOptions, thrownError) {
+            
+    //    },
+    //    complete: function () {
+         
+    //    }
+    //});
+</script>
+@Scripts.Render("~/admin-lte/js/custom.js")

@@ -1,0 +1,922 @@
+﻿<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+                    <div class="panel box box-primary ">
+                        <div class="box-header with-border box-info bg17a2b8color active">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_Add_WF">
+                                    Storage Location
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_Add_WF" class="panel-collapse collapse">
+                            <!-- <div class="box-body">
+                            </div> -->
+                            <!-- <div class="box"> -->
+                            <div class="col-sm-12 col-md-12 EmpInfo">
+                                <div class="row">
+                                    <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                        @*<label>Emp ID</label>*@
+                                        @*<input class="form-control" id="Empid" type="text" placeholder="Emp ID">*@
+                                    </div>
+                                    <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                        @*<label>&nbsp;</label>*@
+                                        @*<button id="btnGo" class="btn btn-block  btn-success">Go</button>*@
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                            <label class="fnt17">Dept Name : &nbsp;</label>
+                                            <label id="lblApplicantDeptName"></label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                            <label class="fnt17">BU : &nbsp;</label>
+                                            <label id="lblApplicantBU"></label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-4 enbborder ">
+                                            <label class="fnt17">Apply Date : &nbsp;</label>
+                                            <label id="lblRequestDate"></label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                            <label class="fnt17">Applicant ID : &nbsp;</label>
+                                            <label id="lblApplicantID"></label>
+                                        </div>
+                                        <div class="form-group col-sm-12 col-md-6 enbborder">
+                                            <label class="fnt17">Applicant Name : &nbsp;</label>
+                                            <label id="lblApplicantName"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+
+
+                                <div class="row inputrow">
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>Site Name<label style="color:red">*</label></label>
+                                        <select id="ddlSite" class="form-control S2Opt SReqrd"></select>
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>Plant<label style="color:red">*</label></label>
+                                        <input id="txtPlant" maxlength="4" class="form-control SReqrd " type="text" placeholder="Enter Plant">
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>Storage Location<label style="color:red">*</label></label>
+                                        <input id="txtStrLocation" maxlength="5" class="form-control SReqrd " type="text" placeholder="Enter Storage Location">
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="row inputrow">
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>Location Leader<label style="color:red">*</label></label>
+                                        <input id="txtLocationLeader" maxlength="10" class="form-control SReqrd " type="text" placeholder="Emp ID">
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>Location Leader Name<label style="color:red">*</label></label>
+                                        <input id="txtLocationLeaderName" class="form-control SReqrd" disabled="disabled" type="text" placeholder="Name">
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>Location Owner<label style="color:red">*</label></label>
+                                        <input id="txtLocationOwner" maxlength="10" class="form-control SReqrd " type="text" placeholder="Emp ID">
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>Location Owner Name<label style="color:red">*</label></label>
+                                        <input id="txtLocationOwnerName" class="form-control SReqrd" disabled="disabled" type="text" placeholder="Name">
+                                    </div>
+
+
+
+                                </div>
+
+                                <div class="row inputrow">
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>SQE <label style="color:red">*</label></label>
+                                        <input id="txtSQEID" maxlength="10" class="form-control SReqrd " type="text" placeholder="Emp ID">
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>SQE Name<label style="color:red">*</label></label>
+                                        <input id="txtSQEName" class="form-control SReqrd" disabled="disabled" type="text" placeholder="Name">
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+                            <div id="RequestPage">
+
+                                <br />
+                                <div class="box-header">
+
+                                    <div class="row inputrow">
+
+                                        <div class="col-md-6 ">
+
+                                        </div>
+
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <button id="btnStrAddSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Upload</button>
+                                            <button class="btn btn-primary" id="btnClear" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Clear</button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div id="P_StrView_WF" >
+
+                                    <div id="tblStrLocView" class="col-sm-12 tblStrLocView table-responsive" style="padding: 10px;">
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_View_WF">
+                                    MC Master
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_View_WF" class="panel-collapse collapse">
+                           
+
+                            <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+                                <div class="row inputrow">
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>Site Name<label style="color:red">*</label></label>
+                                        <select id="ddlSiteName" class="form-control S2Opt MCReq"></select>
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>Plant<label style="color:red">*</label></label>
+                                        <input id="txtPlant" maxlength="4" class="form-control MCReq " type="text" placeholder="Enter Plant">
+                                    </div>
+                                </div>
+
+                                <div class="row inputrow">
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>MC<label style="color:red">*</label></label>
+                                        <input id="txtMCApplicant" maxlength="10" class="form-control MCReq " type="text" placeholder="Emp ID">
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>MC Name<label style="color:red">*</label></label>
+                                        <input id="txtMCApplicantName" class="form-control MCReq" disabled="disabled" type="text" placeholder="Name">
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>MC Head<label style="color:red">*</label></label>
+                                        <input id="txtMCHead" maxlength="10" class="form-control MCReq " type="text" placeholder="Emp ID">
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-md-offset-3">
+                                        <label>MC Head Name<label style="color:red">*</label></label>
+                                        <input id="txtMCHeadName" class="form-control MCReq" disabled="disabled" type="text" placeholder="Name">
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div id="Reqpage">
+
+                                <br />
+                                <div class="box-header">
+
+                                    <div class="row inputrow">
+
+                                        <div class="col-md-6 ">
+
+                                        </div>
+
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <button id="btnMCAddSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Upload</button>
+                                            <button class="btn btn-primary" id="btnMCClear" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Clear</button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div id="P_MCView_WF">
+
+                                    <div id="tblMCView" class="col-sm-12 tblMCView table-responsive" style="padding: 10px;">
+
+                                    </div>
+
+                                </div>
+                            </div>                
+                         </div>
+
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!-- /.box -->
+        </div>
+        <!-- /.col -->
+
+    </div>
+</div>
+<input type="hidden" id="htnAppID" value="" />
+<script>
+
+    $('.lod').hide();
+
+    var value = $app.Luser;
+    $('#Empid').val(value);
+    setTimeout(function () {
+        var value = $app.Lrole;
+        $('#btnGo').click();
+        if (value == "USER") {
+            $('#btnGo').remove();
+        }
+    }, 50);
+
+    function GetEmpInfo() {
+        var value = $app.Luser;
+
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Application/GetApplicantInformation',
+            data: { "Empid": value },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                var out = JSON.parse(jsonResult.result[0]);
+
+                //Information about Employee
+                var info = JSON.parse(jsonResult.result[2]);
+                $.each(info, function (index, Master) {
+                    for (var key in Master) {
+                        $('#lbl' + key).text(Master[key]);
+                    }
+                });
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+            }
+        });
+    }
+
+    $(function () {
+
+
+        GetEmpInfo();
+        GetStrView();
+        GetMCView();
+        $common.loadEDCSMasterData({ id: 'ddlSite', value: "Site" });
+        $common.loadEDCSMasterData({ id: 'ddlSiteName', value: "Site" });
+
+
+
+
+
+        $('#txtLocationLeader').change(function () {
+            var LeaveName = [];
+            $.ajax({
+                type: 'GET',
+                url: window.location.origin + '/Master/CheckWFEmployeeID',
+                data: { "Empid": $("#txtLocationLeader").val() },
+                async: false,
+                success: function (jsonResult) {
+                    var info = JSON.parse(jsonResult.result[0]);
+                    if (info.length > 0) {
+
+                        $('#txtLocationLeaderName').val(info[0].EmployeeName);
+
+                    }
+                    else {
+                        $('.btnFIHSubmit').hide();
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+
+                },
+                complete: function () {
+
+                }
+            });
+        });
+
+        $('#txtLocationOwner').change(function () {
+            var LeaveName = [];
+            $.ajax({
+                type: 'GET',
+                url: window.location.origin + '/Master/CheckWFEmployeeID',
+                data: { "Empid": $("#txtLocationOwner").val() },
+                async: false,
+                success: function (jsonResult) {
+                    var info = JSON.parse(jsonResult.result[0]);
+                    if (info.length > 0) {
+
+                        $('#txtLocationOwnerName').val(info[0].EmployeeName);
+
+                    }
+                    else {
+                        $('.btnFIHSubmit').hide();
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+
+                },
+                complete: function () {
+
+                }
+            });
+        });
+
+        $('#txtSQEID').change(function () {
+            var LeaveName = [];
+            $.ajax({
+                type: 'GET',
+                url: window.location.origin + '/Master/CheckWFEmployeeID',
+                data: { "Empid": $("#txtSQEID").val() },
+                async: false,
+                success: function (jsonResult) {
+                    var info = JSON.parse(jsonResult.result[0]);
+                    if (info.length > 0) {
+
+                        $('#txtSQEName').val(info[0].EmployeeName);
+
+                    }
+                    else {
+                        $('.btnFIHSubmit').hide();
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+
+                },
+                complete: function () {
+
+                }
+            });
+        });
+
+
+        $('#btnStrAddSubmit').click(function () {
+            $(".overlay").show();
+            setTimeout(function () {
+
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'UploadBy';
+                var ColVal = '~' + value + '~';
+                var row;
+                var err = 0;
+
+
+                $($app.fileName + " .SReqrd").each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+                    }
+                    else {
+
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($(this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $(this.id).parent().find('label').text().replace('**', '').replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+
+                            }
+                        }
+
+                        else if (this.id.indexOf("_Appsel") >= 0) {
+
+                            if ($(this).val() == 0) {
+                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+
+                        }
+
+
+                    }
+
+                });
+
+
+                if (err == 1) {
+                    return false;
+                }
+
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+                            if (this.id.indexOf("rbtn") >= 0) {
+                                if ($("#" + this.id).prop("checked")) {
+                                    if (Col == "") {
+                                        Col = $("#" + this.id).attr("class");
+                                        ColVal = "~" + $(this).val() + "~";
+                                    } else {
+                                        Col = Col + "," + $("#" + this.id).attr("class");
+                                        ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                    }
+                                }
+
+                            }
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                if (Col == "") {
+                                    Col = this.id.replace('txt', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + this.id.replace('txt', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+                            else if (this.id.indexOf("ddl") >= 0) {
+                                if (Col == "") {
+                                    Col = this.id.replace('ddl', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                }
+                                else {
+                                    Col = Col + "," + this.id.replace('ddl', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+
+                            }
+                        }
+                    }
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+
+                var data1 = [];
+
+                $.ajax({
+                    url: window.location.origin + '/Master/MasEntryUpload',
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "MasterTBL_WF", Lst: data, MASTBL: "StrLocation" }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+
+                        switch (jsonResult.Status) {
+                            case true:
+
+                                $app.CheckSessionExpired(jsonResult.result);
+                                if (jsonResult.result.length > 0) {
+
+
+                                    $app.showAlert('Master Uploaded successfully.', 2);
+                                    $('#txtEmployeeName').text('');
+                                    $('#txtEmailID').text('');
+                                    $('#txtEmpid').text('');
+
+                                }
+                                else {
+                                    $app.showAlert('There is some error while importing the Excel File.', 3);
+                                }
+
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $('#btnDocUpload').hide();
+                        $(".overlay").hide();
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+            }, 5);
+
+        });
+
+        $('#btnClear').click(function () {
+            $('#LocationMaster').click();
+            setTimeout(function () {
+                $('.ReqSingle').click();
+            }, 40);
+        });
+        $('#txtMCApplicant').change(function () {
+            var LeaveName = [];
+            $.ajax({
+                type: 'GET',
+                url: window.location.origin + '/Master/CheckWFEmployeeID',
+                data: { "Empid": $("#txtMCApplicant").val() },
+                async: false,
+                success: function (jsonResult) {
+                    var info = JSON.parse(jsonResult.result[0]);
+                    if (info.length > 0) {
+
+                        $('#txtMCApplicantName').val(info[0].EmployeeName);
+
+                    }
+                    else {
+                        $('.btnFIHSubmit').hide();
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+
+                },
+                complete: function () {
+
+                }
+            });
+        });
+        $('#txtMCHead').change(function () {
+            var LeaveName = [];
+            $.ajax({
+                type: 'GET',
+                url: window.location.origin + '/Master/CheckWFEmployeeID',
+                data: { "Empid": $("#txtMCHead").val() },
+                async: false,
+                success: function (jsonResult) {
+                    var info = JSON.parse(jsonResult.result[0]);
+                    if (info.length > 0) {
+
+                        $('#txtMCHeadName').val(info[0].EmployeeName);
+
+                    }
+                    else {
+                        $('.btnFIHSubmit').hide();
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+
+                },
+                complete: function () {
+
+                }
+            });
+        });
+
+        $('#btnMCAddSubmit').click(function () {
+            
+            $(".overlay").show();
+            setTimeout(function () {
+
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'UploadBy';
+                var ColVal = '~' + value + '~';
+                var row;
+                var err = 0;
+
+                
+                $($app.fileName + " .MCReq").each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+                    }
+                    else {
+
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($(this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $(this.id).parent().find('label').text().replace('**', '').replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+
+                            }
+                        }
+
+                        else if (this.id.indexOf("_Appsel") >= 0) {
+
+                            if ($(this).val() == 0) {
+                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+
+                        }
+
+
+                    }
+
+                });
+
+
+                if (err == 1) {
+                    return false;
+                }
+
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+                            if (this.id.indexOf("rbtn") >= 0) {
+                                if ($("#" + this.id).prop("checked")) {
+                                    if (Col == "") {
+                                        Col = $("#" + this.id).attr("class");
+                                        ColVal = "~" + $(this).val() + "~";
+                                    } else {
+                                        Col = Col + "," + $("#" + this.id).attr("class");
+                                        ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                    }
+                                }
+
+                            }
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                if (Col == "") {
+                                    Col = this.id.replace('txt', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + this.id.replace('txt', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+                            else if (this.id.indexOf("ddl") >= 0) {
+                                if (Col == "") {
+                                    Col = this.id.replace('ddl', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                }
+                                else {
+                                    Col = Col + "," + this.id.replace('ddl', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+
+                            }
+                        }
+                    }
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+
+                var data1 = [];
+
+                $.ajax({
+                    url: window.location.origin + '/Master/MasEntryUpload',
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "MasterTBL_WF", Lst: data, MASTBL: "MC" }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+
+                        switch (jsonResult.Status) {
+                            case true:
+
+                                $app.CheckSessionExpired(jsonResult.result);
+                                if (jsonResult.result.length > 0) {
+
+
+                                    $app.showAlert('Master Uploaded successfully.', 2);
+                                    $('#txtEmployeeName').text('');
+                                    $('#txtEmailID').text('');
+                                    $('#txtEmpid').text('');
+
+                                }
+                                else {
+                                    $app.showAlert('There is some error while importing the Excel File.', 3);
+                                }
+
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $('#btnDocUpload').hide();
+                        $(".overlay").hide();
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+            }, 5);
+
+        });
+
+
+        $('#btnMCClear').click(function () {
+            $('#MC').click();
+            setTimeout(function () {
+                $('.ReqSingle').click();
+            }, 40);
+        });
+
+
+ 
+
+        function GetStrView() {
+            var value = $app.Luser;
+
+            $.ajax({
+                url: window.location.origin + '/Application/GetStrLocation',
+                data: JSON.stringify({ Empid: value }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                //type: 'POST',
+                //url: window.location.origin + '/Application/GetKaizenScoreCard',
+                //data: { "Empid": value },
+                //async: false,
+                success: function (jsonResult) {
+                    $app.CheckSessionExpired(jsonResult);
+                    var info = JSON.parse(jsonResult.result[0]);
+                    var K_Data = JSON.parse(jsonResult.result[0]);
+                    if (K_Data.length > 0) {
+                        gridObjectData = [];
+                        var columnsIn = K_Data[0];
+                        for (var key in columnsIn) {
+                            gridObjectData.push({
+                                'GridColHeader': key,
+                                'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'btnStrAppDownload' : key == 'AppCode' ? 'nodisp' : key == 'RowID' ? 'nodisp' : ''
+                            });
+                        }
+                        $app.WFTask_Name = "BM Executive"; //for enable textbox
+                        $masterGrid.gridObject = gridObjectData;
+                        $masterGrid.gridData = K_Data;
+                        var modelContent = $masterGrid.createTable($masterGrid.gridObject, 'tblStrLocView');
+                        $('#tblStrLocView').html('');
+                        $('#tblStrLocView').html(modelContent);
+                        $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                        var RowsDateCheck = $("#tblMasterGirdtblStrLocView").dataTable().fnGetNodes();
+                        for (i = 0; i < RowsDateCheck.length; i++) {
+                            $(RowsDateCheck[i]).find("td:nth-child(1)").addClass("SNo" + $(RowsDateCheck[i]).find("td:nth-child(1)").html());
+                        }
+                    }
+                    else {
+                        $('#tblStrLocView').html('');
+                        $('#tblStrLocView').html('<i>No Records</i>');
+                        $('#tblStrLocView').remove()
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                },
+                complete: function () {
+
+                }
+            });
+        }
+
+        function GetMCView() {
+            var value = $app.Luser;
+
+            $.ajax({
+                url: window.location.origin + '/Application/GetMC',
+                data: JSON.stringify({ Empid: value }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                //type: 'POST',
+                //url: window.location.origin + '/Application/GetKaizenScoreCard',
+                //data: { "Empid": value },
+                //async: false,
+                success: function (jsonResult) {
+                    $app.CheckSessionExpired(jsonResult);
+                    var info = JSON.parse(jsonResult.result[0]);
+                    var K_Data = JSON.parse(jsonResult.result[0]);
+                    if (K_Data.length > 0) {
+                        gridObjectData = [];
+                        var columnsIn = K_Data[0];
+                        for (var key in columnsIn) {
+                            gridObjectData.push({
+                                'GridColHeader': key,
+                                'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'btnMCAppDownload' : key == 'AppCode' ? 'nodisp' : key == 'RowID' ? 'nodisp' : ''
+                            });
+                        }
+                        $app.WFTask_Name = "BM Executive"; //for enable textbox
+                        $masterGrid.gridObject = gridObjectData;
+                        $masterGrid.gridData = K_Data;
+                        var modelContent = $masterGrid.createTable($masterGrid.gridObject, 'tblMCView');
+                        $('#tblMCView').html('');
+                        $('#tblMCView').html(modelContent);
+                        $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                        var RowsDateCheck = $("#tblMasterGirdtblMCView").dataTable().fnGetNodes();
+                        for (i = 0; i < RowsDateCheck.length; i++) {
+                            $(RowsDateCheck[i]).find("td:nth-child(1)").addClass("SNo" + $(RowsDateCheck[i]).find("td:nth-child(1)").html());
+                        }
+                    }
+                    else {
+                        $('#tblMCView').html('');
+                        $('#tblMCView').html('<i>No Records</i>');
+                        $('#tblMCView').remove()
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                },
+                complete: function () {
+
+                }
+            });
+        }
+    });
+   
+</script>
+@Scripts.Render("~/admin-lte/js/custom.js")
+
+

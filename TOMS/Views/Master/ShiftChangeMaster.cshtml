@@ -1,0 +1,689 @@
+﻿
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ShiftChangeMaster">
+                                    Single Entry
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_ShiftChangeMaster" class="panel-collapse collapse">
+
+                            @*<div class="box-header">
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Site</label>
+                                        <select id="sltEmpBusinessTripDetailsSite" class="form-control"></select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>&nbsp;</label>
+                                        <button id="btnEmpBusinessTripDetails" class="btn btn-block btn-success btnGobtn">Go</button>
+                                    </div>
+                                </div>*@
+                            <div id="RequestPage">
+                                <div class="row">
+                                    <div class="col-sm-12 col-md-12 EmpInfo">
+                                        <div class="row">
+                                            <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                                <label>Emp ID</label>
+                                                <input class="form-control" id="Empid" type="text" placeholder="Emp ID">
+                                            </div>
+                                            <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                                <label>&nbsp;</label>
+                                                <button id="btnGo" class="btn btn-block  btn-success">Go</button>
+                                            </div>
+                                            <div class="row">
+                                                @*<div class="row">*@
+                                                <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                                    <label class="fnt17">Name : &nbsp;</label>
+                                                    <label id="lblEmployeeName">Employee Name</label>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-md-2 enbborder ">
+                                                    <label class="fnt17">Site : &nbsp;</label>
+                                                    <label id="lblSiteName">TN</label>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-md-4 enbborder ">
+                                                    <label class="fnt17">Group : &nbsp;</label>
+                                                    <label id="lblGroupname">GMO</label>
+                                                </div>
+                                                @*</div>*@
+                                                @*<div class="row">*@
+                                                <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                                    <label class="fnt17">Dept : &nbsp;</label>
+                                                    <label id="lblDeptName">Information Technology</label>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-md-6 enbborder">
+                                                    <label class="fnt17">Section : &nbsp;</label>
+                                                    <label id="lblSectionName">Software Developer</label>
+                                                </div>
+                                                @*</div>*@
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ConTbl" class="col-sm-12 col-md-6">
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-sm-12 col-md-2">
+                                        <label>Form Date <label style="color:red">*</label></label>
+                                        <div class="input-group">
+                                            <input id="shiftchangemaster_txtIntFromDate" type="text" placeholder="Enter From Date" class="form-control daterangepicker_Single Reqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-sm-12 col-md-2">
+                                        <label>To Date <label style="color:red">*</label></label>
+                                        <div class="input-group">
+                                            <input id="shiftchangemaster_txtIntToDate" type="text" placeholder="Enter To Date" class="form-control daterangepicker_Single Reqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                        <label>Form shift ID <label style="color:red">*</label></label>
+                                        <select id="shiftchangemaster_sltFromshift" disabled="disabled" class="form-control Reqrd"></select>
+                                    </div>
+
+                                    <div class="form-group col-sm-12 col-md-2 left_right_2padding">
+                                        <label>To shift ID <label style="color:red">*</label></label>
+                                        <select id="shiftchangemaster_sltToshift" class="form-control Reqrd"></select>
+                                    </div>
+
+                                </div>
+                                <div id="DivApporver" class="DivApporver">
+                                    @Html.Partial("~/Views/Workflow/ApproverLevel.cshtml")
+                                </div>
+                                <div class="row">
+                                    <div class="form-control col-sm-12 col-md-2 left_right_2padding">
+                                        <label>Reason <label style="color:red">*</label></label>
+                                        <textarea id="shiftchangemaster_txtIntReason" placeholder="Enter the Reason"  class="form-control Reqrd" rows="3"> </textarea>
+                                    </div>
+                                </div>
+
+
+                                <div class="row">
+                                    <div class="form-group col-sm-12 col-md-2">
+                                        <button id="btnValidateShiftChange" class="btn btn-block  btn-success submit">Validate</button>
+                                        @*<button class="btn btn-block  btn-success submit" onclick="$APPmasterGrid.save();">Submit  onclick="$FormMasterGrid.save();"</button>*@
+                                    </div>
+                                </div>
+                                <div class="row table-responsive">
+                                    <div id="dvRecord" class="dvRecord nodisp">
+                                        <h4 style="float: left!important;">Validated Shift Change Request</h4>
+                                        <div style="float: left!important; font-style: italic; font-size: small;" id="dvInfo">
+                                            <span><b>Total No.of Records :</b><label id="lbltot"></label></span>
+                                            <span>Ready to Import :<label id="lblcorrect" style="color:green;"></label></span>
+                                            <span>Error Record(s) :<label id="lblerror" style="color:Red;"></label></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 dvTable" style="overflow: hidden;">
+                                    </div>
+                                </div>
+                                <div class="form-group text-center">
+                                    <div class="row">
+                                        <button class="btn btn-primary" id="btnShiftChangeSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="ApprovePage" class="nodisp">
+                                <h5 class="box-title text-center">Approve Details</h5>
+                                <div id="DataShow">
+                                    <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
+
+                                    </div>
+                                </div>
+                                <h5 class="box-title text-center">Approve History</h5>
+                                <div id="HistoryData">
+                                    @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
+                                </div>
+                                <div class="ApproverUC">
+                                    @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
+                                </div>
+                                <br />
+                                <br />
+                                <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                                <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                            </div>
+                            <!-- /.box-header -->
+                            <div id="tblShiftChangeMaster" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#shiftaccordion" href="#P_EmpShiftUpload_WF">
+                                    Bulk Entry
+                                </a>
+                            </h4>
+                        </div>
+
+
+                        <div id="P_EmpShiftUpload_WF" class="panel-collapse collapse">
+
+                            <div id="DivApporver" class="DivApporver">
+                                @Html.Partial("~/Views/Workflow/ApproverLevel.cshtml")
+                            </div>
+                            <div class="linebreak"></div>
+                            <div class="box-header">
+                                @Html.Partial("~/Views/Master/Excelimport.cshtml")
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblP_EmpShiftUpload" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="panel box box-primary">
+                            <div class="box-header with-border box-info bg17a2b8color">
+                                <h4 class="box-title">
+                                    <a data-toggle="collapse" data-parent="#accordion" href="#P_ShiftChangeMasterHistory">
+                                        Shift Change History
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="P_ShiftChangeMasterHistory" class="panel-collapse collapse">
+                                <!-- <div class="box-body">
+
+
+                                </div> -->
+                                <!-- <div class="box"> -->
+                                <div class="box-header">
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Emp. ID</label>
+                                        <input class="form-control" id="txtShiftChangeMasterHistoryPid" type="text" placeholder="Enter Employee ID">
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Month</label>
+                                        <select id="sltShiftChangeMasterHistoryMonth" class="form-control">
+                                            <option value="1">Jan</option>
+                                            <option value="2">Feb</option>
+                                            <option value="3">Mar</option>
+                                            <option value="4">Apr</option>
+                                            <option value="5">May</option>
+                                            <option value="6">Jun</option>
+                                            <option value="7">Jul</option>
+                                            <option value="8">Aug</option>
+                                            <option value="9">Sep</option>
+                                            <option value="10">Oct</option>
+                                            <option value="11">Nov</option>
+                                            <option value="12">Dec</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>Year</label>
+                                        <select id="sltShiftChangeMasterHistoryYear" class="form-control">
+                                            <option>2017</option>
+                                            <option>2018</option>
+                                            <option>2019</option>
+                                            <option>2020</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-xs-3 left_right_2padding">
+                                        <label>&nbsp;</label>
+                                        <button id="btnShiftChangeMasterHistory" class="btn btn-block btn-success btnGobtn">Go</button>
+                                    </div>
+                                </div>
+                                <!-- /.box-header -->
+                                <div id="tblShiftChangeMasterHistory" class="box-body table-responsive left25padding">
+
+                                </div>
+                            </div>
+                        </div>*@
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!-- /.box -->
+        </div>
+        <!-- /.col -->
+
+    </div>
+    </div>
+    <input type="hidden" id="htnAppID" value="32" />
+    <input type="hidden" id="htnAppHistroySp" value="ApprovalHistory_Save_ShiftChangeMaster" />
+
+
+    <!-- /.col -->
+    @Scripts.Render("~/admin-lte/js/custom.js")
+
+    <script type="text/javascript">
+        //$APPmasterGrid.CheckApporvelIncharge();
+        var value = $app.Luser;
+        $('#Empid').val(value);
+        $('#btnShiftChangeSubmit').hide();
+        setTimeout(function () {
+            var value = $app.Lrole;
+            $('#btnGo').click();
+            if (value == "USER") {
+                $('#btnGo').remove();
+            }
+        }, 50);
+
+        $('#btnGo').click(function () {
+            $(".overlay").show();
+            $.ajax({
+                type: 'GET',
+                url: window.location.origin + '/Attendance/ShiftRequestLoad',
+                data: { "Empid": $("#Empid").val() },
+                async: false,
+                success: function (jsonResult) {
+                    $app.CheckSessionExpired(jsonResult);
+                    switch (jsonResult.Status) {
+                        case true:
+
+                            var info = JSON.parse(jsonResult.result[0]);
+                            $.each(info, function (index, Master) {
+                                for (var key in Master) {
+                                    $('#lbl' + key).text(Master[key]);
+                                }
+                            });
+                            break;
+                        case false:
+                            $app.showAlert("Error in Saving", 4);
+                            break;
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    $(".overlay").hide();
+                },
+                complete: function () {
+                    
+                    //var out = $masterGrid.gridData;
+                    //$('.Otype').append($("<option></option>").val(0).html('--Select--'));
+                    //$.each(out, function (index, Master) {
+                    //    $('.Otype').append($("<option></option>").val(Master.ID).html(Master.OTType));
+                    //});
+
+                    //$('.CheckAll').click(function () {
+
+                    //    $('#dvOTRequest').find('.Check').prop('checked', $(this).prop('checked'));
+                    //});
+
+                    //Workflow
+                    $APPmasterGrid.CheckApporvelIncharge();
+                    $APPmasterGrid.loadApporvelLevel();
+                    $common.loadIncharge();
+                    //clear
+                    $('#shiftchangemaster_txtIntFromDate').val('');
+                    $('#shiftchangemaster_txtIntToDate').val('');
+                    $('#ConTbl').html('');
+                    $('#shiftchangemaster_sltFromshift').val(0);
+                    $('#shiftchangemaster_sltToshift').val(0);
+                    $('#shiftchangemaster_txtIntReason').val('');
+                    $('#btnShiftChangeSubmit').hide();
+                    $($app.fileName + ' .dvTable').html('');
+                    $(".overlay").hide();
+
+                }
+            });
+        });
+        $common.loadShift({ id: 'shiftchangemaster_sltFromshift' });
+        $common.loadShift({ id: 'shiftchangemaster_sltToshift' });
+
+
+        setTimeout(function () {
+            
+            $common.loadIncharge();
+        }, 50)
+
+
+        $(function () {
+
+
+
+
+            //$app.getIP();
+
+            $("#shiftchangemaster_txtIntToDate").change(function () {
+                
+
+                if ($("#shiftchangemaster_txtIntFromDate").val() != '' && $("#shiftchangemaster_txtIntToDate").val() != '') {
+                    $APPmasterGrid.LoadGirg();
+                }
+            });
+
+            $("#shiftchangemaster_sltToshift").change(function () {
+
+                if ($(this).val() == $("#shiftchangemaster_sltFromshift").val()) {
+                    $app.showAlert('From and To shift Should not be equal', 3);
+                    $("#shiftchangemaster_sltToshift").val("0");
+                    $(".overlay").hide();
+                    return false;
+                }
+            });
+
+        });
+
+        $('#btnBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Outbox').click();
+            setTimeout(function () {
+                
+
+                $("#ddloutboxApplication").val($app.WFAppId);
+                $("#txtoutboxfromdate").val($app.Fromdt);
+                $("#txtoutboxtodate").val($app.Todt);
+                $('#dvTitle').html('<h4>' + 'Finished Tasks - ' + $("#ddloutboxApplication option:selected").text().replace('<p>', '').replace('</p>', '') + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('#btnInboxBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Inbox').click();
+            setTimeout(function () {
+                
+
+                $("#ddlInboxApplication").val($app.WFAppId);
+                $("#txtInboxfromdate").val($app.Fromdt);
+                $("#txtInboxtodate").val($app.Todt);
+
+                $("#ddlBInboxApplication").val($app.WFAppId);
+                $("#txtBInboxfromdate").val($app.Fromdt);
+                $("#txtBInboxtodate").val($app.Todt);
+
+                $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+
+        $('#btnValidateShiftChange').click(function () {
+            $(".overlay").show();
+            
+            var data = [];
+            var row = '';
+            var err = 0;
+            var Selectedmenu = $app.fileName.replace("#P_", "");
+
+
+
+            row = "FromDate~" + $('#shiftchangemaster_txtIntFromDate').val() + "$ToDate~" + $('#shiftchangemaster_txtIntToDate').val()
+                + "$FromShift~" + $('#shiftchangemaster_sltFromshift').val() + "$ToShift~" + $('#shiftchangemaster_sltToshift').val()
+                + "$Reason~" + $('#shiftchangemaster_txtIntReason').val()
+            data.push(row);
+
+
+            if (row == "") {
+                err = 1;
+                $app.showAlert('Select aleast one Date', 4);
+                $(".overlay").hide();
+            }
+
+            $($app.fileName + " .Reqrd").each(function () {
+                if (this.id.indexOf("_Appsel") >= 0) {
+                    if ($('#' + this.id).val() == 0) {
+                        $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                        $(this).focus();
+                        err = 1;
+                        $(".overlay").hide();
+                        return false;
+                    }
+                } else {
+                    if (this.id.indexOf($app.fileName.replace("#P_", "").toLowerCase() + "_slt") >= 0) {
+                        if (document.getElementById(this.id).value == "0" && this.id.indexOf("IsActive") == -1) {
+                            $app.showAlert("Please Select the " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                            err = 1;
+                            return false;
+                        }
+                    }
+                    else if (document.getElementById(this.id).value.trim() == "") {
+                        $app.showAlert('Please ' + $(this).attr('placeholder'), 4);
+                        err = 1;
+                        return false;
+                    }
+
+                }
+            });
+
+            if (err == 1) {                
+                return false;
+            }
+
+            var data1 = [];
+            $($app.fileName + " .DivApporver *").filter('select').each(function () {
+                
+
+                if (this.id != '') {
+
+                    if (this.name.indexOf("_Appsel") >= 0) {
+                        data1.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                    }
+                }
+
+            });
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+
+
+            $.ajax({
+                type: 'POST',
+                url: window.location.origin + '/Master/SingleEntryCheckData',
+                data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_EmpShiftUpload_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID() }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                success: function (jsonResult) {
+                    $app.CheckSessionExpired(jsonResult);
+                    switch (jsonResult.Status) {
+                        case true:
+                            
+
+                            if (jsonResult.result.length > 0) {
+
+                                
+                                $masterGrid.gridObject = jsonResult.result[0];
+                                $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                var modelContent = $masterGrid.createTable($masterGrid.gridObject, Selectedmenu);
+                                $($app.fileName + ' .dvTable').html('');
+                                $($app.fileName + ' .dvTable').html(modelContent);
+                                $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                if (jsonResult.result[2] == "Yes") {
+                                    $('#btnShiftChangeSubmit').show();
+                                    $('#btnValidateShiftChange').hide();
+                                }
+                                else {
+                                    $('#btnShiftChangeSubmit').hide();
+                                    $('#btnValidateShiftChange').show();
+                                }
+                            }
+                            else {
+                                $app.showAlert('There is some error while importing the Excel File.', 3);
+                            }
+
+                            break;
+                        case false:
+                            $app.showAlert(jsonResult.Message, 4);
+                            break;
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    $(".overlay").hide();
+                },
+                complete: function () {
+
+                    $('#tblMasterGird' + Selectedmenu).DataTable().page.len(-1).draw();
+                    $('#tblMasterGird' + Selectedmenu + '_length').hide();
+                    var Err = 0;
+                    $('#tblMasterGird' + Selectedmenu + ' lable.error').each(function () {
+                        if ($(this).text() == "Error") { Err = Err + 1; }
+                    });
+                    $('#lblerror').text(Err);
+                    var Corrt = 0;
+                    $('#tblMasterGird' + Selectedmenu + ' label.impok').each(function () {
+                        if ($(this).text() == "Ready to Import") { Corrt = Corrt + 1; }
+                    });
+                    $('#lblcorrect').text(Corrt);
+                    $('#lbltot').text(Err + Corrt);
+                    $('#tblMasterGird' + Selectedmenu + '_filter').html($('.dvRecord').html()); //+ $('#tblMasterGird' + Selectedmenu + '_filter').html('')
+
+                    //Update Table Header
+                    $('#tblMasterGird' + Selectedmenu + ' th').each(function () {
+                        if ($(this).text() == "Field_to be Updated") {
+                            $(this).text($('input[name=field]:checked').val());
+                        }
+                    });
+                    $('#tblMasterGird' + Selectedmenu + '_wrapper').css('overflow', 'auto');
+                    //Hide Pagenation
+                    $('.dataTables_paginate').hide();
+                    $('#tblMasterGirdsingleentry_filter input[type=search]').parent().html('');
+                    $(".overlay").hide();
+                }
+            });
+
+        });
+
+
+        $('#btnShiftChangeSubmit').click(function () {
+            $(".overlay").show();
+            var data = [];
+            var err = "";
+            var row = '';
+            var Selectedmenu = $app.fileName.replace("#P_", "");
+            row = "FromDate~" + $('#shiftchangemaster_txtIntFromDate').val() + "$ToDate~" + $('#shiftchangemaster_txtIntToDate').val()
+               + "$FromShift~" + $('#shiftchangemaster_sltFromshift').val() + "$ToShift~" + $('#shiftchangemaster_sltToshift').val()
+               + "$Reason~" + $('#shiftchangemaster_txtIntReason').val()
+            data.push(row);
+
+
+            if (row == "") {
+                $app.showAlert('Select aleast one Date', 4);
+                $(".overlay").hide();
+                return false;
+            }
+
+            $($app.fileName + " .Reqrd").each(function () {
+                if (this.id.indexOf("_Appsel") >= 0) {
+                    if ($('#' + this.id).val() == 0) {
+                        $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                        $(this).focus();
+                        err = 1;
+                        $(".overlay").hide();
+                        return false;
+                    }
+                }
+            });
+
+            var data1 = [];
+            $($app.fileName + " .DivApporver *").filter('select').each(function () {
+                
+
+                if (this.id != '') {
+
+                    if (this.name.indexOf("_Appsel") >= 0) {
+                        data1.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                    }
+                }
+
+            });
+
+            if (err == 1) {
+                $(".overlay").hide();
+                return false;
+            }
+
+            $.ajax({
+                url: window.location.origin + '/Master/SingleEntryUpload',
+                data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_EmpShiftUpload_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID() }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                success: function (jsonResult) {
+                    $app.CheckSessionExpired(jsonResult);
+                    switch (jsonResult.Status) {
+                        case true:
+                            
+
+                            if (jsonResult.result.length > 0) {
+
+                                
+                                $masterGrid.gridObject = jsonResult.result[0];
+                                $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                                $($app.fileName + ' .dvTable').html('');
+                                $($app.fileName + ' .dvTable').html(modelContent);
+                                $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                if (jsonResult.result[2] == "Yes")
+                                    $('#btnShiftChangeSubmit').show();
+                                else
+                                    $('#btnShiftChangeSubmit').hide();
+
+                                $masterGrid.SPID = jsonResult.result[3];
+                                $app.showAlert('Shift Change Request created successfully PID - ' + $masterGrid.SPID, 2);
+
+                            }
+                            else {
+                                $app.showAlert('There is some error while importing the Excel File.', 3);
+                            }
+
+                            break;
+                        case false:
+                            $app.showAlert(jsonResult.Message, 4);
+                            break;
+                    }
+                },
+                complete: function () {
+
+
+
+                    // $('#Progress').modal('toggle');  //Hide Progress
+                    $('#tblMasterGird').DataTable().page.len(-1).draw();
+                    $('#tblMasterGird_length').hide();
+                    $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                    $('.dataTables_filter>label').remove();
+                    $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                    //Hide Pagenation
+                    $('.dataTables_paginate').hide();
+                    $(".overlay").hide();
+
+                 
+
+                },
+                error: function () {
+                    //     $('#Progress').modal('toggle');  //Hide Progress
+                    $(".overlay").hide();
+                }
+            });
+        });
+
+        if ($app.WFSingle == "Yes") {
+            $masterGrid.HideProcess();
+        }
+
+    </script>

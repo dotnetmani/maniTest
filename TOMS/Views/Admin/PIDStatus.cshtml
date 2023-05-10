@@ -1,0 +1,853 @@
+﻿
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_PIDStatus">
+                                    PID Status
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_PIDStatus" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control Reqrd empid" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtEmpid" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+                               
+                                <div class="form-group col-xs-3 left_right_2padding PID">
+                                    <label>Process Id</label>
+
+                                    <input type="text" class="form-control Reqrd pid" maxlength="11" tabindex="1" id="txtPID" placeholder="Enter the Process Id" autocomplete="off">
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label class="control-label">PID Type <label style="color:red">*</label></label>
+                                    <div class="text-left" id="dvRadioOption">
+                                        <input type="radio" class="PIDTYPE" name="field" value="EmpLeaveDetails">
+                                        <label for="EmpLeaveDetails">Leave</label>
+                                        <input type="radio" class="PIDTYPE" name="field" value="EmpOvertimeDetails">
+                                        <label for="EmpOvertimeDetails">OverTime</label>
+                                        <input type="radio" class="PIDTYPE" name="field" value="ShiftChange">
+                                        <label for="ShiftChange">Shift Change</label>
+                                        <input type="radio" class="PIDTYPE" name="field" value="EmpeSwipeDetails">
+                                        <label for="EmpeSwipeDetails">eSwipe</label>
+                                        <input type="radio" class="PIDTYPE" name="field" value="GetVehicleRequest">
+                                        <label for="GetVehicleRequest">Vehicle</label>
+                                    </div>
+                                </div>
+                                @*<div class="form-group col-xs-3 left_right_2padding">
+                                    <label>From Date <label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txtfromdate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>To Date <label style="color:red">*</label></label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single" id="txttodate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>*@
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">SP_PID_Info</div>
+                                    <div class="parameter nodisp">PID@pid)~PIDType@PIDType)~Empid@empid)</div>
+                                    <div class="sapp nodisp">wf</div>
+                                    <label>&nbsp;</label>
+                                    <button id="btnPIDStatus" class="btn btn-block btn-success btnAdminGobtn">Go</button>
+                                </div>
+                                @*<div class="form-group col-xs-3 left_right_2padding">
+                    <label>&nbsp;</label>
+                    <input type="button" value="Add" class="btn btn-block btn-success" id="btnAddMasterLeaveOpening" data-toggle="modal" onclick="$masterGrid.AddInitialize();" />
+                </div>*@
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblPIDStatus" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_IProudMsg">
+                                    IProud Message
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_IProudMsg" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control Reqrd" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtIProudEmpid" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Message</label>
+                                    
+                                    <textarea id="txtIProudmessage" placeholder="Enter the Reason" class="form-control Reqrd" rows="3"> </textarea>
+                                </div>
+
+
+
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>&nbsp;</label>
+                                    <button id="btnMsg" class="btn btn-block btn-success btnMsg">Go</button>
+                                </div>
+                                @*<div class="form-group col-xs-3 left_right_2padding">
+                    <label>&nbsp;</label>
+                    <input type="button" value="Add" class="btn btn-block btn-success" id="btnAddMasterLeaveOpening" data-toggle="modal" onclick="$masterGrid.AddInitialize();" />
+                </div>*@
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblIProudMsg" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_WFStatus">
+                                    Release WorkFlow
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_WFStatus" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control Reqrd empid" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtEmpid" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+
+
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Date </label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single PDate" id="txtfromdate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>                             
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">SP_WorkFlow_Status</div>
+                                    <div class="parameter nodisp">PDate@PDate)~Empid@empid)~UserID@UserID)</div>
+                                    <div class="sapp nodisp">tf</div>
+                                    <label>&nbsp;</label>
+                                    <button id="btnWFStatus" class="btn btn-block btn-success btnAdminGobtn">Go</button>
+                                </div>                              
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblWFStatus" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_WFChart">
+                                    Chart
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_WFChart" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding hide Emp">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control Reqrd empid" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtEmpid" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Site">
+                                    <label>Site</label>
+                                    <select id="sltSite" class="form-control sltSite"></select>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding Category">
+                                    <label>Category</label>
+                                    <select id="sltLcat" class="form-control sltLcat"></select>
+                                </div>
+
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Date </label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single PDate" id="txtstdate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div> 
+                                    <!-- /.input group -->
+                                </div>
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">SP_Chart_Select</div>
+                                    <div class="parameter nodisp">Rep@empid)~Date@PDate)~Site@sltSite)~Lcat@sltLcat)</div>
+                                    <div class="sapp nodisp">wf</div>
+                                    <label>&nbsp;</label>
+                                    <button id="btnWFChart" class="btn btn-block btn-success btnChartGobtn">Go</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblWFChart" class="box-body table-responsive left25padding">
+                                <div class="row">
+                                    <br />
+                                    <div class="col-md-6">
+                                        <div id="container" style="width:100%;height:400px;border:1px solid double"></div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div id="container2" style="width:100%;height:400px;border:1px solid double"></div>
+                                    </div>                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_UserSession">
+                                   User Session
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_UserSession" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control Reqrd empid" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtEmpid" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">SP_WorkFlow_Status</div>
+                                    <div class="parameter nodisp">PDate@PDate)~Empid@empid)</div>
+                                    <div class="sapp nodisp">tf</div>
+                                    <label>&nbsp;</label>
+                                    <button id="btnUserSession" class="btn btn-block btn-success btnUserSession">Go</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblUserSession" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_CompoffRelease">
+                                    Comp off Release
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_CompoffRelease" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Employee Id</label>
+
+                                    <input type="text" class="form-control Reqrd empid" maxlength="100" tabindex="1" onkeypress="return $validator.alphanumericonly(event, this.id);" id="txtEmpid" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <label>Date </label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control daterangepicker_Single PDate" id="txtCompoffReleasedate">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                        </div>
+                                    </div>
+                                    <!-- /.input group -->
+                                </div> 
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">SP_CompoffRelease_Status</div>
+                                    <div class="parameter nodisp">PDate@PDate)~Empid@empid)~UserID@UserID)</div>
+                                    <div class="sapp nodisp">tf</div>
+                                    <label>&nbsp;</label>
+                                    <button id="btnCompoffRelease" class="btn btn-block btn-success btnAdminGobtn">Go</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblCompoffRelease" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_ReProcess">
+                                    Re-Process
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_ReProcess" class="panel-collapse collapse">
+
+                            <div class="box-header">
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Site Id</label>
+
+                                    <input type="text" class="form-control Reqrd siteId" maxlength="100" tabindex="1" onkeypress="return $validator.numbersonly(event, this.id);" id="txtSiteId" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+
+                                <div class="form-group col-xs-3 left_right_2padding Emp">
+                                    <label>Lcat Id</label>
+
+                                    <input type="text" class="form-control Reqrd left25padding LcatId" maxlength="100" tabindex="1" onkeypress="return $validator.numbersonly(event, this.id);" id="txtLcat" placeholder="Enter the Employee Id" autofocus>
+                                </div>
+
+                                <div class="form-group col-xs-3 left_right_2padding">
+                                    <div class="spname nodisp">SP_ReRun_Process</div>
+                                    <div class="parameter nodisp">SID@siteid)~LID@Lcat)</div>
+                                    <div class="sapp nodisp">tf</div>
+                                    <label>&nbsp;</label>
+                                    <button id="btnReProcess" class="btn btn-block btn-success btnAdminGobtn">Go</button>
+                                </div>
+                            </div>
+
+                            <!-- /.box-header -->
+                            <div id="tblReProcess" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+    <!-- /.col -->
+
+</div>
+<script>
+    var value = $app.Lrole;
+    
+    if (value == "USER" || value.substr(0, 3) == 'WIN') {
+        $('.BulkProcess').html('');
+        $('#btnAddMasterLeaveOpening').remove();
+    }
+
+
+    if (value == "USER") {
+        setTimeout(function () {
+            $('.btnAdminGobtn').remove();
+        }, 50);
+    }
+
+
+    if (value == "USER") {
+        $('.Emp').hide();
+    }
+
+    var value1 = $app.Luser;
+    $('[id*="Empid"]').val(value1);
+
+    $common.loadDropdown({ id: 'sltSite', Field: 'UC_Site', DispKey: 'SiteID', DispCol: 'SiteName' });
+    $common.loadDropdown({ id: 'sltLcat', Field: 'UC_LabourCategory', DispKey: 'ID', DispCol: 'LabourCategory' });
+
+    $('#btnMsg').on('click', function (e) {
+
+      
+
+        //$masterGrid.GenSMS($('#txtIProudEmpid').val());
+
+        // $masterGrid.GetToken();
+
+        var UserID = $('#txtIProudEmpid').val();
+        var IProudMsg = $('#txtIProudmessage').val();
+      //  $masterGrid.GetToken();
+        $masterGrid.GenSMS(UserID, IProudMsg);
+
+
+
+    });
+
+    $('.btnAdminGobtn').click(function () {
+        
+
+        var err = 0;
+
+        if (err == 1) {
+            return false;
+        }
+
+        var Panel = $(this).attr('id').replace("btn", "");
+        var spname = $($app.fileName + ' .spname').text().trim();
+        var parameter = $($app.fileName + ' .parameter').text().trim();
+        var Serviceapp = $($app.fileName + ' .sapp').text().trim();
+        parameter = parameter.replace('empid)', $($app.fileName + ' .empid').val() == undefined ? '' : $($app.fileName + ' .empid').val())
+
+        if (Panel != "WFStatus" && Panel != "CompoffRelease") {
+            parameter = parameter.replace('PIDType)', $($app.fileName + " input[name='field']:checked").val() == undefined ? '' : $($app.fileName + " input[name='field']:checked").val())
+
+            parameter = parameter.replace('pid)', $($app.fileName + ' .pid').val() == undefined ? '' : $($app.fileName + ' .pid').val())
+
+            parameter = parameter.replace('siteid)', $($app.fileName + ' .siteId').val() == undefined ? '' : $($app.fileName + ' .siteId').val())
+            parameter = parameter.replace('Lcat)', $($app.fileName + ' .LcatId').val() == undefined ? '' : $($app.fileName + ' .LcatId').val())
+
+        } else {
+            parameter = parameter.replace('PDate)', $($app.fileName + ' .PDate').val() == undefined ? '' : $($app.fileName + ' .PDate').val())
+            var userID = $app.Luser;
+            parameter = parameter.replace('UserID)', userID);
+
+            
+
+        }
+        $(".overlay").show();
+      
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter,app:Serviceapp }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        var gridObject = [];
+                        var results = JSON.parse(jsonResult.result);
+                        if (results.length > 0) {
+                            var columnsIn = results[0];
+                            for (var key in columnsIn) {
+                                if ($(window).width() < 600) {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : (key == 'Empid' || key == 'EmployeeName') ? 'nodisp' : ''  //Iproud
+                                    });
+                                }
+                                else {
+                                    gridObject.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'EligibleAccess' ? 'nodisp' : ''
+                                    });
+
+                                }
+                            }
+                            $masterGrid.gridObject = gridObject;
+                            $masterGrid.gridData = JSON.parse(jsonResult.result);
+                            var modelContent = $masterGrid.createTable($masterGrid.gridObject, Panel);
+                            $('#tbl' + Panel).html('');
+                            $('#tbl' + Panel).html(modelContent);
+                            $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                        } else {
+                            $('#tbl' + Panel).html('');
+                            $('#tbl' + Panel).html('<i>No Records</i>');
+                        }
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                //  $('#Progress').modal('toggle');  //Hide Progress
+                if ($(window).width() < 600) {
+                    $('.dataTables_filter').addClass('nodisp');
+                    $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                } else {
+                    $('.dataTables_filter').removeClass('nodisp');
+                }
+                $(".overlay").hide();
+            }
+
+        });
+
+    });
+
+
+    $('.btnChartGobtn').click(function () {
+        
+
+        var err = 0;
+
+        if (err == 1) {
+            return false;
+        }
+
+        var Panel = $(this).attr('id').replace("btn", "");
+        var spname = $($app.fileName + ' .spname').text().trim();
+        var parameter = $($app.fileName + ' .parameter').text().trim();
+        var Serviceapp = $($app.fileName + ' .sapp').text().trim();
+        parameter = parameter.replace('empid)', $($app.fileName + ' .empid').val() == undefined ? '' : $($app.fileName + ' .empid').val());
+        parameter = parameter.replace('PDate)', $($app.fileName + ' .PDate').val() == undefined ? '' : $($app.fileName + ' .PDate').val());
+        parameter = parameter.replace('sltSite)', $($app.fileName + ' .sltSite').val() == undefined ? '0' : $($app.fileName + ' .sltSite').val());
+        parameter = parameter.replace('sltLcat)', $($app.fileName + ' .sltLcat').val() == undefined ? '0' : $($app.fileName + ' .sltLcat').val());
+
+     
+
+        $(".overlay").show();
+
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: Serviceapp }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        Graph_bar(JSON.parse(jsonResult.result));
+                        Graph_pie(JSON.parse(jsonResult.result));
+
+                        //var gridObject = [];
+                        //var results = JSON.parse(jsonResult.result);
+                        //if (results.length > 0) {
+                        //    var columnsIn = results[0];
+                        //    for (var key in columnsIn) {
+                        //        if ($(window).width() < 600) {
+                        //            gridObject.push({
+                        //                'GridColHeader': key,
+                        //                'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : (key == 'Empid' || key == 'EmployeeName') ? 'nodisp' : ''  //Iproud
+                        //            });
+                        //        }
+                        //        else {
+                        //            gridObject.push({
+                        //                'GridColHeader': key,
+                        //                'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'EligibleAccess' ? 'nodisp' : ''
+                        //            });
+
+                        //        }
+                        //    }
+                        //    $masterGrid.gridObject = gridObject;
+                        //    $masterGrid.gridData = JSON.parse(jsonResult.result);
+                        //    var modelContent = $masterGrid.createTable($masterGrid.gridObject, Panel);
+                        //    $('#tbl' + Panel).html('');
+                        //    $('#tbl' + Panel).html(modelContent);
+                        //    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                        //} else {
+                        //    $('#tbl' + Panel).html('');
+                        //    $('#tbl' + Panel).html('<i>No Records</i>');
+                        //}
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                //  $('#Progress').modal('toggle');  //Hide Progress
+                if ($(window).width() < 600) {
+                    $('.dataTables_filter').addClass('nodisp');
+                    $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                } else {
+                    $('.dataTables_filter').removeClass('nodisp');
+                }
+                $(".overlay").hide();
+            }
+
+        });
+
+    });
+
+    $('.btnUserSession').click(function () {
+        
+        $.ajax({
+            url: window.location.origin + "/Home/GetUserSession",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ empid: $($app.fileName + ' .empid').val() }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+                
+                $app.CheckSessionExpired(jsonResult);
+                switch (jsonResult.Status) {
+                    case true:
+                        //var gridObject = [];
+                        //var results = jsonResult.result;
+                        //if (results.length > 0) {
+                        //    var columnsIn = results[0];
+                        //    for (var key in columnsIn) {
+                        //        if ($(window).width() < 600) {
+                        //            gridObject.push({
+                        //                'GridColHeader': key,
+                        //                'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : (key == 'Empid' || key == 'EmployeeName') ? 'nodisp' : ''  //Iproud
+                        //            });
+                        //        }
+                        //        else {
+                        //            gridObject.push({
+                        //                'GridColHeader': key,
+                        //                'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'EligibleAccess' ? 'nodisp' : ''
+                        //            });
+
+                        //        }
+                        //    }
+                        //    $masterGrid.gridObject = gridObject;
+                        //    $masterGrid.gridData = JSON.parse(jsonResult.result);
+                        //    var modelContent = $masterGrid.createTable($masterGrid.gridObject, Panel);
+                        //    $('#tbl' + Panel).html('');
+                        //    $('#tbl' + Panel).html(modelContent);
+                        //    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                        //} else {
+                        //    $('#tbl' + Panel).html('');
+                        //    $('#tbl' + Panel).html('<i>No Records</i>');
+                        //}
+                        $app.showAlert(jsonResult.result[0]+'  '+jsonResult.result[1], 2);
+
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                //  $('#Progress').modal('toggle');  //Hide Progress
+                if ($(window).width() < 600) {
+                    $('.dataTables_filter').addClass('nodisp');
+                    $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                } else {
+                    $('.dataTables_filter').removeClass('nodisp');
+                }
+                $(".overlay").hide();
+            }
+
+        });
+
+    });
+    function Graph_pie(obj) {
+        // based on prepared DOM, initialize echarts instance
+        var myChart = echarts.init(document.getElementById('container'));
+     
+        var Names = []; 
+        var seriess = [];
+
+        var result = [];
+        obj.reduce(function (res, value) {
+            if (!res[value.Name]) {
+                res[value.Name] = { Name: value.Name, Value: 0 };
+                result.push(res[value.Name])
+            }
+            res[value.Name].Value += value.Value;
+            return res;
+        }, {});
+
+
+        $.each(result.reverse(), function (i, item) {
+            Names.push(item.Name);
+            ////push obj to array
+            seriess.push({
+                value: item.Value,
+                name: item.Name
+            });
+        })
+       
+        
+        option = {
+            title: {
+                text: 'Workflow Raised ',
+                subtext: 'From their login for others',
+                x: 'left'
+            },
+            toolbox: { //可视化的工具箱
+                show: true,
+                feature: {
+                    saveAsImage: {//保存图片
+                        show: true
+                    }
+
+                }
+            },
+            tooltip: {
+                trigger: 'item',
+                formatter: "{a} <br/>{b} : {c} ({d}%)"
+            },
+            //legend: {
+            //    orient: 'vertical',
+            //    left: 'left',
+            //    data: Names
+            //},
+            series: [
+                {
+                    name: 'Workflow Raised',
+                    type: 'pie',
+                    radius: '50%',
+                    center: ['40%', '50%'],
+                    data: seriess,
+                    itemStyle: {
+                        emphasis: {
+                            shadowBlur: 2,
+                            shadowOffsetX: 0,
+                            shadowColor: 'rgba(0, 0, 0, 0.5)'
+                        },
+                        normal: {
+                            label: {
+                                show: true,
+                                formatter: "{b}:\nPID {c}\n"
+                            }
+                        }
+                    }
+                }
+            ]
+        };
+        myChart.setOption(option);       
+    }
+    function Graph_bar(obj) {
+        // based on prepared DOM, initialize echarts instance
+        var myChart = echarts.init(document.getElementById('container2'));
+
+        var Names = [];
+        var seriess = [];
+        var leave = [];
+        var eswipe = [];
+        var overtime = [];
+        $.each(obj, function (i, item) {
+            if (Names.indexOf(item.Name) < 0) {
+                Names.push(item.Name);
+
+                var l = false;
+                var e = false;
+                var o = false;
+
+                $.each(obj.reverse(), function (j, detail) {
+                    if (item.Name == detail.Name && detail.Workflow == "Leave") {
+                        leave.push(detail.Value);
+                        l = true;
+                    }
+                    else if (item.Name == detail.Name && detail.Workflow == "eswipe") {
+                        eswipe.push(detail.Value);
+                        e = true;
+                    }
+                    else if (item.Name == detail.Name && detail.Workflow == "Overtime") {
+                        overtime.push(detail.Value);
+                        o = true;
+                    }
+                });
+
+                if (!l) {
+                    leave.push(0);
+                }
+                if (!e) {
+                    eswipe.push(0);
+                }
+                if (!o) {
+                    overtime.push(0);
+                }
+            }
+        });
+
+        //seriess.push(leave);
+        //seriess.push(eswipe);
+        //seriess.push(overtime);
+
+        // specify chart configuration item and data
+        //var option = {
+        //    title: {
+        //        text: 'Bar Chart'
+        //    },
+        //    tooltip: {},
+        //    legend: {
+        //        data: ['Workflow']
+        //    },
+        //    xAxis: {
+        //        axisLabel: { rotate: -45 },
+        //        data: Names
+        //    },
+        //    yAxis: {},
+        //    series: [{
+        //        name: 'Workflow',
+        //        type: 'bar',
+        //        data: seriess
+        //    }]
+        //};
+
+
+        option = {
+            title: {
+                text: 'Workflow'
+            },
+            tooltip: {},
+            legend: {
+                data: ['Leave', 'eswipe', 'Overtime']
+            },
+            xAxis: {
+                axisLabel: { rotate: -45 },
+                data: Names
+            },
+
+            yAxis: {},
+            series: [{
+                name: 'Leave',
+                type: 'bar',
+                color: 'gold',
+                data: leave
+            }, {
+                name: 'eswipe',
+                type: 'bar',
+                color: 'green',
+                data: eswipe
+            }, {
+                name: 'Overtime',
+                type: 'bar',
+                color: 'red',
+                data: overtime
+            }]
+        };
+
+        // use configuration item and data specified to show chart
+        myChart.setOption(option);
+    }
+</script>
+@Scripts.Render("~/admin-lte/js/custom.js")
+@Scripts.Render("~/admin-lte/js/plugins/echarts.min.js")
+

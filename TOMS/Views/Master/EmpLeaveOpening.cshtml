@@ -1,0 +1,73 @@
+﻿<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Employee ID <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="2" id="empleaveopening_txtEmpid" placeholder="Enter the Employee ID">        
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Leave Type <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <select id="empleaveopening_sltLeaveName" class="form-control EditDisable Reqrd"></select>
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Max Days <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="2" onkeypress="return $validator.checkDecimal(event,1);" id="empleaveopening_txtIntMaxDays" placeholder="Enter the OTGroup Name" autofocus>
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Used Days <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="2" onkeypress="return $validator.checkDecimal(event, 1);" id="empleaveopening_txtIntUsedDays" placeholder="Enter the OTGroup Name" autofocus>
+    </div>
+</div>
+@*<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Pending Days <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="2" onkeypress="return $validator.checkDecimal(event, 1);" id="empleaveopening_txtIntPendingDays" placeholder="Enter the OTGroup Name" autofocus>
+    </div>
+</div>*@
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Remain Days <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <input type="text" class="form-control Reqrd" maxlength="100" tabindex="2" onkeypress="return $validator.checkDecimal(event, 1);" id="empleaveopening_txtIntRemainDays" placeholder="Enter the OTGroup Name" autofocus>
+    </div>
+</div>
+<script>
+    //$common.loadEmployeeList({ id: 'empleaveopening_txtEmpid' });
+    $('#empleaveopening_txtEmpid').on('change', function (e) {
+        if ($('#empleaveopening_txtEmpid').val() != '') {
+            
+            $common.loadLeaveMaster({ id: 'empleaveopening_sltLeaveName', empid: $('#empleaveopening_txtEmpid').val() });
+            $.ajax({
+                type: 'POST',
+                url: window.location.origin + "/Attendance/GetEmpLeaveOpening",
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ siteId: 0 }),
+                dataType: "json",
+                async: false,
+                success: function (msg) {
+                    $app.CheckSessionExpired(msg);
+                    var out1 = JSON.parse(msg.result);
+                    var out = out1.filter(function (obj) {
+                        return obj.Empid == $('#empleaveopening_txtEmpid').val();
+                    });
+                    
+                    //EditDisable
+                    //$('#frmMasterPopup *').filter(':input').each(function () {
+
+                    //    if (this.id != '') {
+                    //        if ($('#' + this.id).hasClass('EditDisable')) {
+                    //            $('#' + this.id).prop("disabled", true);
+                    //        }
+                    //    }
+                    //});
+                    
+                },
+                error: function (msg) {
+                }
+            });
+        }
+    });
+</script>

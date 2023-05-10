@@ -1,0 +1,263 @@
+﻿@*<script src="~/Js/excelimport.js"></script>*@
+<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ePOEPRS_WF">
+                                    PO Information
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_ePOEPRS_WF" class="panel-collapse collapse ">
+
+                            <div class="col-sm-12 col-md-12 ">
+
+
+                                <div class="col-sm-12 col-md-12 HeaderData">
+
+                                    <div class="row inputrow">
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>PO No.<label style="color: white"></label></label>
+                                            <input id="txtPONumber" class="form-control" type="text" placeholder="PO No">
+                                        </div>
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>Vendor Code：<label style="color:red"></label></label>
+                                            <input id="txtVendorCode" disabled class="form-control" type="text">
+
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>PODate: From<label style="color: white">*</label></label>
+
+                                            <div class="input-group">
+                                                <input id="txtPOFromDate" type="text" class="form-control daterangepicker_Single RReqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>To<label style="color:white">*</label></label>
+
+                                            <div class="input-group">
+                                                <input id="txtPOToDate" type="text" class="form-control daterangepicker_Single RReqrd" data-inputmask="'alias': 'dd/mm/yyyy'" data-mask="">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row inputrow">
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label><label style="color:white">*</label></label>
+                                            <button id="btnPOSearch" class="btn btn-primary btnSend btnPOSearch" type="button">Find</button>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div id="tblePOS_WF" class="box-body table-responsive left25padding">
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!-- /.box -->
+        </div>
+        <!-- /.col -->
+        <div id="dialog" style="display: none"></div>
+
+
+    </div>
+
+    @Scripts.Render("~/admin-lte/js/custom.js")
+    <style type="text/css">
+        body {
+            font-family: Arial;
+            font-size: 10pt;
+        }
+
+        #dialog {
+            height: 600px;
+            overflow: auto;
+            font-size: 10pt !important;
+            font-weight: normal !important;
+            background-color: #FFFFC1;
+            margin: 10px;
+            border: 1px solid #ff6a00;
+        }
+
+            #dialog div {
+                margin-bottom: 15px;
+            }
+    </style>
+    <script type="text/javascript">
+        var value = $app.Luser;
+        $('#txtVendorCode').val(value);
+        $(function () {
+            //$($app.fileName + ' .btnPRSearch').hide();
+
+            $('#btnPOSearch').click(function () {
+                
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var row = '';
+                var err = 0;
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id != "") {
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($('#' + this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                return false;
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                return false;
+
+                            }
+                        }
+
+                    }
+
+                });
+
+
+
+                if (err == 1) {
+                    return false;
+                }
+
+                
+                var data1 = [];
+                $.ajax({
+                    url: window.location.origin + '/Application/GetSupplierPOData',
+                    data: JSON.stringify({ PONumber: $('#txtPONumber').val(), VendorCode: $('#txtVendorCode').val(), POFromDate: $('#txtPOFromDate').val(), POToDate: $('#txtPOToDate').val() }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    type: "POST",
+                    async: false,
+                    success: function (jsonResult) {
+
+                        switch (jsonResult.Status) {
+                            case true:
+                                var gridObject = [];
+
+                                var results = JSON.parse(jsonResult.result);
+                                var tblName = "tblePOS_WF";
+                                //var results = jsonResult.result;  //jsonResult.result;  //JSON.parse(jsonResult.result);
+                                if (results.length > 0) {
+                                    var columnsIn = results[0];
+                                    for (var key in columnsIn) {
+                                        gridObject.push({
+                                            'GridColHeader': key == 'PPID' ? 'Select All' : key,
+                                            'GridcssClass': key == 'Action' ? 'btnPODownload1' : key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'AppCode' ? 'nodisp' : key == 'PID' ? 'nodisp' : ''
+                                        });
+                                    }
+                                    if ($app.WFSingle != "Yes") {
+                                        $app.WFTask_Name = "BM Executive"; //for enable textbox
+                                    }
+                                    $masterGrid.gridObject = gridObject;
+                                    //$masterGrid.gridData = JSON.parse(jsonResult.result);
+                                    $masterGrid.gridData = results;
+                                    var modelContent = $masterGrid.createTable($masterGrid.gridObject, tblName);
+                                    $('#' + tblName).html('');
+                                    $('#' + tblName).html(modelContent);
+                                    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                                    $('#' + tblName).show();
+                                } else {
+                                    $('#' + tblName).html('');
+                                    $('#' + tblName).html('<i>No Records</i>');
+                                }
+                                break;
+                            case false:
+                                $app.showAlert("Error in Saving", 4);
+                                break;
+                        }
+
+
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                    },
+                    complete: function () {
+
+                        $(".Acknowledge_TB").change(function () {
+
+                            var RowsDateCheck = $("#tblMasterGirdtblePOS_WF").dataTable().fnGetNodes();
+                            for (i = 0; i < RowsDateCheck.length; i++) {
+                                if ($(RowsDateCheck[i]).find(".Acknowledge_TB").val().length != 0) {
+                                    $masterGrid.UpdateAckPO($(RowsDateCheck[i]).find("td:nth-child(4)").html(), $(RowsDateCheck[i]).find(".Acknowledge_TB").val());
+                                }
+                            }
+                        });
+
+                    }
+
+                });
+
+            });
+
+
+        });
+    </script>
+
+

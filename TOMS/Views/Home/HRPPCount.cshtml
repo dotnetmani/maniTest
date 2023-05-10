@@ -1,0 +1,292 @@
+﻿<style>
+    .info-box {
+    }
+
+    .bg-light-blue {
+        color: rgb(255, 255, 255);
+        background-color: rgb(3, 169, 244) !important;
+    }
+
+    .bg-orange {
+        color: rgb(255, 255, 255);
+        background-color: rgb(255, 152, 0) !important;
+    }
+
+    .bg-light-green {
+        color: rgb(255, 255, 255);
+        background-color: rgb(139, 195, 74) !important;
+    }
+
+    .bg-purple {
+        color: rgb(255, 255, 255);
+        background-color: rgb(156, 39, 176) !important;
+    }
+
+    .bg-blue-grey {
+        color: rgb(255, 255, 255);
+        background-color: rgb(96, 125, 139) !important;
+    }
+</style>
+<div class="row center-block" style="height: 2%">
+    <a href="#" id="Asft" class="info-box bg-blue-grey Shift" style="margin-top: 10%; padding: 0.2%; margin-left:10%; margin-right:10%">
+
+
+        A Shift
+    </a>
+    <a href="#" id="Bsft" class="info-box bg-blue-grey Shift" style="margin-top: 10%; padding: 0.2%; margin-left: 10%; margin-right: 10%">
+
+
+        B Shift
+    </a>
+    <a href="#" id="Csft" class="info-box bg-blue-grey Shift" style="margin-top: 10%; padding: 0.2%; margin-left: 10%; margin-right: 10%">
+
+
+        C Shift
+    </a>
+    <a href="#" id="ALLsft" class="info-box bg-light-green Shift" style="margin-top: 10%; padding: 0.2%; margin-left: 7%; margin-right: 7%">
+
+
+        All Shift
+    </a>
+</div>
+
+<div id="cal" class="row" style="height: 93%">
+</div>
+<div class="row center-block" style="height: 4%">
+    <button id="btnBack" class="btn btn-block btn-success btnGobtn"
+            style="background-color: #003b7f;
+    border: #003b7f;
+    width: 10%;
+    color: #ffffff;
+    background-color: #003b7f;
+    border-color: #003b7f;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.075);
+    display: inline-block;
+    font-weight: 400;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+    border: 1px solid transparent;
+    padding: 0.5rem 0.50rem;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    border-radius: 0.20rem;
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;">
+        Back To Home
+    </button>
+</div>
+<script src="~/Scripts/jquery-3.1.1.min.js"></script>
+<script src="~/admin-lte/js/plugins/echarts.min.js"></script>
+<script src="~/admin-lte/js/plugins/echarts-gl.min.js"></script>
+@*@Scripts.Render("~/admin-lte/js/plugins/echarts.min.js")*@
+@*<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>*@
+@*<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts-gl/dist/echarts-gl.min.js"></script>*@
+
+<script type="text/javascript">
+    $('#btnBack').click(function () {
+        window.location.href = window.location.origin + "/Home/Index";
+    });
+    var Uservalue = '@Request.RequestContext.HttpContext.Session["UserID"]';
+
+    $('.Shift').click(function () {
+        $('.Shift').removeClass('bg-light-green');
+        $('.Shift').addClass('bg-blue-grey');
+        $(this).addClass('bg-light-green');
+        $(this).removeClass('bg-blue-grey');
+        getChart($(this).attr('id').replace('sft', ''));
+    });
+
+    getChart('ALL');
+
+    function getChart(context) {
+
+
+        var err = 0;
+
+        if (err == 1) {
+            return false;
+        }
+
+
+
+        //var Panel = $(this).attr('id').replace("btn", "");
+        var spname = 'SP_Chart_HR_PPvsPresent'; // 'SP_Chart_HRPP_count';
+        var parameter = 'Shift@shift)~UsrId@empid)';
+        parameter = parameter.replace('shift)', context);
+
+        parameter = parameter.replace('empid)', Uservalue);
+
+        
+
+
+
+
+        $(".overlay").show();
+
+        $.ajax({
+            url: window.location.origin + "/Application/Dynamicaccess",
+            //data: JSON.stringify({ empid: $('#txt' + Panel + 'Empid').val(), month: $('#slt' + Panel + 'Month').val(), year: $('#slt' + Panel + 'Year').val(), siteId: $('#slt' + Panel + 'Site').val(), LabourCatId: $('#slt' + Panel + 'labourcategory').val(), GroupId: $('#slt' + Panel + 'Group').val() == null ? 0 : $('#slt' + Panel + 'Group').val(), DivisionId: $('#slt' + Panel + 'Division').val() == null ? 0 : $('#slt' + Panel + 'Division').val(), DepartId: $('#slt' + Panel + 'Depart').val() == null ? 0 : $('#slt' + Panel + 'Depart').val(), Fromdate: $('#txt' + Panel + 'fromdate').val(), Todate: $('#txt' + Panel + 'todate').val(), Report: $app.MenuId }),
+            data: JSON.stringify({ SP_Name: spname, Parameters: parameter, app: 'wf' }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            success: function (jsonResult) {
+
+                switch (jsonResult.Status) {
+                    case true:
+                        GenerateChart(JSON.parse(jsonResult.result));
+                        //Graph_pie(JSON.parse(jsonResult.result), 'container3', 'Direct Upload', 'HR Special', 'Records');
+                        //Graph_bar(JSON.parse(jsonResult.result), 'container4', 'HR Direct Upload');
+                        break;
+                    case false:
+                        $app.showAlert("Error in Saving", 4);
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+                console.log(errorThrown);
+                $(".overlay").hide();
+            },
+            complete: function () {
+                $(".overlay").hide();
+            }
+
+        });
+    }
+
+    var dom = document.getElementById("cal");
+    var myChart = echarts.init(dom);
+    var app = {};
+    option = null;
+    var cellSize = [120, 120];
+    var pieRadius = 52;
+
+    var scatterData = [];
+
+    function getVirtulData(dataVal) {
+
+        var date = +echarts.number.parseDate(parseInt(dataVal[0].RepDate.substr(6)))
+        var end = +echarts.number.parseDate(parseInt(dataVal[dataVal.length - 1].RepDate.substr(6)))
+        var dayTime = 3600 * 24 * 1000;
+        var data = [];
+        var i = 0;
+        for (var time = date; time <= end; time += dayTime) {
+            data.push([
+                echarts.format.formatTime('yyyy-MM-dd', time),
+                dataVal[i].PPCount,    ///HeadCount,
+                dataVal[i].TotalPresent,  //PresentHC,
+                dataVal[i].GapHC         //AbsentHC
+            ]);
+            i++;
+        }
+        return data;
+    }
+
+    function getPieSeries(scatterData, chart) {
+        return echarts.util.map(scatterData, function (item, index) {
+            var center = chart.convertToPixel('calendar', item);
+            return {
+                id: index + 'pie',
+                type: 'pie',
+                center: center,
+                label: {
+                    normal: {
+                        formatter: '{c}',
+                        position: 'inside'
+                    }
+                },
+                radius: pieRadius,
+                data: [
+                     { name: 'PPCount', value: item[1], itemStyle: { color: '#003b7f' } },  //HeadCount
+                    { name: 'TotalPresent', value: item[2], itemStyle: { color: '#1f9b06' } }, //Present
+                    { name: 'GapHC', value: item[3] < 0 ? item[3] * -1 : item[3], itemStyle: { color: item[3] < 0 ? '#f5282b' : '#897c04' } } //Absent
+                ]
+            };
+        });
+    }
+
+    function getPieSeriesUpdate(scatterData, chart) {
+        return echarts.util.map(scatterData, function (item, index) {
+            var center = chart.convertToPixel('calendar', item);
+            return {
+                id: index + 'pie',
+                center: center
+            };
+        });
+    }
+
+    function GenerateChart(Data) {       
+        scatterData = getVirtulData(Data);
+
+        option = {
+            tooltip: { isHtml: true },
+            legend: {
+                data: ['PPCount', 'TotalPresent', 'GapHC'], //['HeadCount', 'Present', 'Absent'],
+                bottom: 20
+            },
+            calendar: {
+                top: 'middle',
+                left: 'center',
+                orient: 'vertical',
+                cellSize: cellSize,
+                yearLabel: {
+                    show: false,
+                    textStyle: {
+                        fontSize: 30
+                    }
+                },
+                dayLabel: {
+                    margin: 20,
+                    firstDay: 1,
+                    nameMap: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+                },
+                monthLabel: {
+                    show: false
+                },
+                range: [scatterData[0][0].substring(0, 7)]
+            },
+            series: [{
+                id: 'label',
+                type: 'scatter',
+                coordinateSystem: 'calendar',
+                symbolSize: 1,
+                label: {
+                    normal: {
+                        show: true,
+                        formatter: function (params) {
+                            return echarts.format.formatTime('dd', params.value[0]);
+                        },
+                        offset: [-cellSize[0] / 2 + 10, -cellSize[1] / 2 + 10],
+                        textStyle: {
+                            color: '#000',
+                            fontSize: 10
+                        }
+                    }
+                },
+                data: scatterData
+            }]
+        };
+
+        var pieInitialized;
+        setTimeout(function () {
+            pieInitialized = true;
+            myChart.setOption({
+                series: getPieSeries(scatterData, myChart)
+            });
+        }, 10);
+
+        app.onresize = function () {
+            if (pieInitialized) {
+                myChart.setOption({
+                    series: getPieSeriesUpdate(scatterData, myChart)
+                });
+            }
+        };;
+        if (option && typeof option === "object") {
+            myChart.setOption(option, true);
+        }
+    }
+</script>
+

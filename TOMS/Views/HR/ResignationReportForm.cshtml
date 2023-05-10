@@ -1,0 +1,305 @@
+﻿
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+                    <div class="panel box box-primary">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_ResCheckStatus">
+                                    RSMIPL - Resignation Form
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_ResCheckStatus" class="panel-collapse collapse">
+                            <div class="box-header ">
+
+                                <div class="col-sm-12 col-md-12 HeaderData prheadercss">
+                                    <div class="ibox-title" id="MPtitle" style="margin-left: 1%;">
+                                        <h6><i class="icon fa fa-user" aria-hidden="true"></i><span class="title"> Login Employee Details</span></h6>
+                                    </div>
+                                    <div id="DivCol" class="row inputrow">
+                                        <br />
+                                        <br />
+                                        <div class="col-md-12 " align="center">
+
+                                            <span style="font-size:larger;">
+                                                <h1>
+                                                    Resignation Form  <br />
+                                                </h1>
+                                                RISING STARS MOBILE INDIA PVT LTD<br />
+                                                380, Belerica Road, Sri City, Siddam Agraharam Village, Chittoor<br />
+                                                District, Andhra pradesh - 517 541.<br />
+
+                                            </span>
+
+                                            
+
+
+                                                <div class="col-md-12">
+                                                    <div class="col-sm-6 HeaderData prheadercss">
+                                                        Photo
+                                                        <br />
+                                                        <div id="EmpPhoto1"></div>
+
+                                                    </div>
+                                                    <div class="col-md-6 HeaderData prheadercss">
+                                                        EmpID : <br /><br />
+                                                        Name  :
+                                                    </div>
+                                                </div>
+                                                <div id="Grid" class="col-md-12 HeaderData prheadercss">
+                                                    cfsdfdsfsdf
+                                                </div>
+
+
+
+
+                                                @*@using (Html.BeginForm("Export", "Master", FormMethod.Post))
+                                                    {
+                                                        <div style="text-align: center;background-color:yellowgreen;width:100%">
+                                                            <input type="hidden" name="GridHtml" />
+                                                            <span style="font-family: Arial Black;color:red; font-size:larger;font-style: oblique">Export PDF</span>
+                                                            <input type="image" id="btnSubmit" src="~/Images/Pdf.png" alt="Test" value="Pdf" />
+
+                                                        </div>
+                                                        <br />
+
+                                                    }*@                                               
+
+                                       
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                    <button id="pdf" class="btn btn-danger">TO PDF</button>
+                                    <button id="CreatePID" class="btn btn-danger">Create PID</button>
+                                    <input type="button" value="save" onclick="javascript: saveAspdf()" />
+                                    <br />
+
+
+                                    <br />
+                                    <br />
+
+
+                                </div>
+                            </div>
+
+
+
+
+                        </div>
+                    </div>
+                    <!-- /.box-body -->
+                </div>
+                <!-- /.box -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <style>
+            body {
+                background-color: white;
+            }
+
+            table, th, td {
+                /*border: 1px solid black;*/
+                background-color: white;
+                font-family: 'Times New Roman';
+                font-weight: bold;
+                font-size: small;
+            }
+
+            .table {
+                max-width: 2480px;
+                width: 100%;
+            }
+
+                .table td {
+                    width: auto;
+                    overflow: hidden;
+                    word-wrap: break-word;
+                }
+        </style>
+        <script>
+            var value = $app.Lrole;
+            var DowloadPDFvalue = '@Request.RequestContext.HttpContext.Session["DowloadPDFUserID"]';
+           
+          
+            $masterGrid.getEmpPhoto(DowloadPDFvalue, "EmpPhoto1");
+            $('#pdf').on('click', function () {
+
+                $("#example").tableHTMLExport({ type: 'pdf', filename: 'sample.pdf', ignoreColumns: '.ignore' });
+            })
+
+
+            $('#CreatePID').on('click', function () {
+
+
+                $.ajax({
+
+                    url: window.location.origin + '/Master/GetPID',
+                    data: JSON.stringify({}),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        $app.CheckSessionExpired(jsonResult);
+
+                    },
+                    complete: function () {
+
+                    },
+                    error: function () {
+                    }
+                });
+
+            });
+
+            $('#TestPDF').on('click', function () {
+
+
+                $.ajax({
+
+                    url: window.location.origin + '/Master/Export',
+                    data: JSON.stringify({}),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        $app.CheckSessionExpired(jsonResult);
+
+                    },
+                    complete: function () {
+
+                    },
+                    error: function () {
+                    }
+                });
+
+            });
+
+
+            $(function () {
+                $("#btnSubmit").click(function () {
+                    $("input[name='GridHtml']").val($("#Grid").html());
+                });
+            });
+
+
+
+
+            //$("#example").tableHTMLExport({
+
+            //    // csv, txt, json, pdf
+            //    type: 'pdf',
+
+            //    // file name
+            //    filename: 'sample.pdf',
+
+            //    ignoreColumns: '.ignore',
+            //    ignoreRows: '.ignore'
+
+            //});
+
+
+
+        </script>
+
+
+
+        <script type="text/javascript">
+
+
+            function Test1() {
+
+                html2canvas(document.getElementById("Grid"), {
+                    onrendered: function (canvas) {
+                        var pdf = new jsPDF("p", "mm", "a4");
+                        var width = pdf.internal.pageSize.getWidth();
+                        var height = pdf.internal.pageSize.getHeight();
+                        pdf.addImage(canvas, 'JPEG', 0, 0, width, height);
+                        pdf.save('test11.pdf');
+                    }
+                });
+
+            }
+
+            function Test() {
+
+                var divHeight = $('#Grid').height();
+                var divWidth = $('#Grid').width();
+                var ratio = divHeight / divWidth;
+
+                html2canvas(document.getElementById("DivCol"), {
+                    height: divHeight,
+                    width: divWidth,
+                    dpi: 300, // Set to 300 DPI
+                    scale: 3, // Adjusts your resolution
+                    onrendered: function (canvas) {
+                        var image = canvas.toDataURL("image/jpeg");
+                        var doc = new jsPDF(); // using defaults: orientation=portrait, unit=mm, size=A4
+                        doc.setFillColor(204, 204, 204, 0);
+                        var width = doc.internal.pageSize.getWidth();
+                        var height = doc.internal.pageSize.getHeight();
+                        height = ratio * width;
+                        doc.addImage(image, 'JPEG', 0, 0, width - 20, height - 10);
+                        doc.save('myPage.pdf'); //Download the rendered PDF.
+                    }
+                });
+            }
+
+
+
+            function exportTabletoPdf() {
+                var doc = new jsPDF('p', 'pt', 'a4', true);
+                var header = [1, 2, 3, 4];
+                doc.table(10, 10, $('#Grid').get(0), header, {
+                    left: 10,
+                    top: 10,
+                    bottom: 10,
+                    width: 170,
+                    autoSize: false,
+                    printHeaders: true
+                });
+                doc.save('sample-file.pdf');
+            }
+
+            function saveAspdf() {
+
+                $masterGrid.GetResForm1("RS0003054");
+                //
+                //var pdf = new jsPDF('p', 'pt', 'a4', true);
+                //var form = $('#DivCol');
+
+
+                //pdfConf = {
+                //    pagesplit: true,
+                //    background: '#fff',
+
+                //};
+
+                //pdf.addHTML(form, pdfConf, function () {
+
+                //    pdf.save('web.pdf');
+                //});
+            }
+        </script>
+        @Scripts.Render("~/Scripts/html2canvas.js")
+        @Scripts.Render("~/Scripts/jspdf.min.js")
+
+        @Scripts.Render("~/admin-lte/js/custom.js")
+        @Scripts.Render("~/Scripts/tableHTMLExport.js")
+        @Scripts.Render("~/Scripts/jspdf.min.js")
+        @Scripts.Render("~/Scripts/jspdf.plugin.autotable.min.js")
+

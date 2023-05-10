@@ -1,0 +1,1042 @@
+﻿
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+        </div>
+        <!-- /.box-header -->
+        <div class="box-body">
+            <div class="box-group" id="accordion">
+
+                <div class="panel box box-primary">
+                    <div class="box-header with-border box-info bg17a2b8color">
+                        <h4 class="box-title">
+                            <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ManpowerRequest_WF">
+
+                                Request Information
+                            </a>
+                        </h4>
+
+                    </div>
+                </div>
+                <div id="P_ManpowerRequest_WF" class=" panel-collapse collapse">
+
+
+                    <div id="dataCollection" class="col-sm-12 col-md-12 prheadercss">
+                        <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">Applicant Details</span></h5>
+
+                        <div class="col-sm-12 col-md-12 EmpInfo">
+                            <div class="row">
+
+                                <div class="row">
+
+
+                                    <div class="form-group col-sm-12 col-md-5 enbborder hide">
+                                        <label class="fnt17">Dept ID : &nbsp;</label>
+                                        <label id="lblDeptID"></label>
+                                    </div>
+
+                                    <div class="form-group col-xs-12 col-sm-6 col-md-5 enbborder">
+                                        <label class="fnt17">Dept Name : &nbsp;</label>
+                                        <label id="lblApplicantDeptName"></label>
+                                    </div>
+                                    <div class="form-group col-sm-12 col-md-5 enbborder ">
+                                        <label class="fnt17">Section : &nbsp;</label>
+                                        <label id="lblSectionName"></label>
+                                    </div>
+                                    <div class="form-group col-sm-12 col-md-4 enbborder ">
+                                        <label class="fnt17">Request Date : &nbsp;</label>
+                                        <label id="lblRequestDate"></label>
+                                    </div>
+                                    <div class="form-group col-sm-12 col-sm-6 col-md-5 enbborder">
+                                        <label class="fnt17">Applicant ID : &nbsp;</label>
+                                        <label id="lblApplicantID"></label>
+                                    </div>
+                                    <div class="form-group col-sm-12 col-md-6 enbborder">
+                                        <label class="fnt17">Applicant Name : &nbsp;</label>
+                                        <label id="lblApplicantName"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <br />
+                    <div id="dataCollection1" class="col-sm-12 col-md-12 HeaderData prheadercss">
+                        <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">Request Details</span></h5>
+                        <div class="row inputrow">
+                            <div class="form-group col-md-6 col-md-offset-6">
+                                <label>Legal Entity<label style="color:red">*</label></label>
+                                <select id="ddlLegalEntity" class="form-control S2Opt Reqrd"></select>
+                                <input id="txtLegalEntity" class="form-control hide" type="text" readonly>
+
+                            </div>
+                        </div>
+                        <div class="row inputrow">
+
+                            <div class="form-group col-sm-12 col-md-2 left_right_2padding hide">
+                                <label>Emp ID</label>
+                                <input class="form-control" id="Empid" type="text" placeholder="Emp ID">
+                            </div>
+                           
+                            <div class="form-group col-md-3 col-md-offset-3">
+                                <label class="control-label">Type<label style="color:red">*</label></label>
+                                <div class="text-left" id="dvRadioOption">
+                                    <input id="rbtnNew" type="radio" class="Type" name="fieldT" value="New">
+                                    <label for="New">New</label>
+                                    <input id="rbtnReplacement" type="radio" class="Type" name="fieldT" value="Replacement">
+                                    <label for="Replacement">Replacement</label>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-3 col-md-offset-3">
+                                <label>Site<label style="color: red">*</label></label>
+                                <select id="ddlSiteName" class="form-control Reqrd"></select>
+                                <input id="txtSiteName" class="form-control hide" type="text" readonly>
+                            </div>
+                            <div class="form-group col-md-6 col-md-offset-6">
+                                <label class="control-label">Supporting Document<label style="color:red">*</label></label>
+                                <div class="text-left" id="dvRadioOption1">
+                                    <input id="rbtnOrgChart" type="checkbox" class="Doc1" name="field1" value="OrgChart">
+                                    <label for="OrgChart">Org Chart</label>
+                                    <input id="rbtnJobDescription" type="checkbox" class="Doc2" name="field2" value="JobDescription">
+                                    <label for="JobDescription">Job Description</label>
+                                    <input id="rbtnProjectForm" type="checkbox" class="Doc3" name="field3" value="ProjectForm">
+                                    <label for="ProjectForm">Project Form</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row inputrow">
+                            <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                <label>Ref No<label style="color:red">*</label></label>
+                                <input id="txtRefNo" class="form-control DISPONLY" type="text">
+                            </div>
+                            <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                <label>PID<label style="color:red">*</label></label>
+                                <input id="txtPID" class="form-control DISPONLY" type="text">
+                            </div>
+
+                            <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                <label>Apply Date<label style="color:red">*</label></label>
+                                <input id="txtApplyDate" class="form-control DISPONLY" type="text">
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <br />
+                    <div id="dataCollection2" class="col-sm-12 col-md-12 CandidateHeaderData prheadercss">
+                        <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">Candidate Details</span></h5>
+
+                        <div class="row inputrow">
+                            <div class="form-group col-xs-3 left_right_2padding ">
+                                <label>Position&Job Category<label style="color:red">*</label></label>
+                                <input id="textPosition_JobCategory" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
+                            </div>
+                            <div class="form-group col-xs-3 left_right_2padding ">
+                                <label>Major/Profession<label style="color:red">*</label></label>
+                                <input id="textMajor_Profession" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
+                            </div>
+                            <div class="form-group col-xs-3 left_right_2padding ">
+                                <label>Degree<label style="color:red">*</label></label>
+                                <input id="textDegree" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
+                            </div>
+                            <br />
+                            <div class="form-group col-xs-3 left_right_2padding ">
+                                <label>Date of Join<label style="color:red">*</label></label>
+                                <select id="dropDateofJoin" class="form-control RReqrd">
+                                    <option value="0">Select</option>
+                                    <option value="1 week">1 week</option>
+                                    <option value="2 weeks">2 weeks</option>
+                                    <option value="3 weeks">3 weeks</option>
+                                    <option value="1 month">1 month</option>
+                                    <option value="2 months">2 months</option>
+                                    <option value="3 months">3 months</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-xs-3 left_right_2padding ">
+                                <label>SalaryGrade<label style="color:red">*</label></label>
+                                <select id="dropSalaryGrade" class="form-control Reqrd"></select>
+                            </div>
+                            <div class="form-group col-xs-3 left_right_2padding ">
+                                <label>Mgmt Title<label style="color:red">*</label></label>
+                                <input id="textMgmtTitle" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
+                            </div>
+
+                            <div class="form-group col-xs-3 left_right_2padding">
+                                <label>No.Needed <label class="mandatory">*</label></label>
+                                <input class="form-control Reqrd"  id="textNo_Needed" type="text" onkeypress="return $validator.IsNumeric(event,this.id);" maxlength="3" placeholder="Enter the No">
+                            </div>
+                            <div class="form-group col-xs-3 left_right_2padding ">
+                                <label>Gender<label style="color:red">*</label></label>
+                                <select id="dropGender" class="form-control RReqrd">
+                                    <option value="0">Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-xs-3 left_right_2padding">
+                                <label>Experience <label class="mandatory">*</label></label>
+                                <input class="form-control Reqrd" id="textExp" type="text" onkeypress="return $validator.IsNumeric(event,this.id);" maxlength="3" placeholder="Enter the No">
+                            </div>
+                            <div class="form-group col-xs-3 left_right_2padding ">
+                                <label>Remark<label style="color:red">*</label></label>
+                                <input id="textRemark" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
+                            </div>
+
+
+                            <div class="form-group col-xs-6 left_right_2padding">
+                                <button id="btnAddCandidate" class="btn btn-primary btnSend btnAdd" style="margin-left: 50%;" type="button">
+                                    <i class="fa fa-check"></i>&nbsp;ADD
+                                </button>
+                            </div>
+
+                        </div>
+                        <div id="GetCandidate" class="table-responsive">
+
+                        </div>
+                    </div>
+
+                    <br />
+                    <div id="dataCollection3" class="col-sm-12 col-md-12 RHeaderData prheadercss">
+                        <h5><i class="icon fa fa-info-circle" aria-hidden="true"></i><span class="title">Replacement Details</span></h5>
+
+                        <div class="row inputrow">
+                            <div class="form-group col-xs-3 left_right_2padding">
+                                <label>Employee's Search<label style="color:red">*</label></label>
+                                <select id="dropprofile_sltEmployee" class="form-control" tabindex="1"></select>
+                            </div>
+
+                            <div class="form-group col-xs-3 left_right_2padding">
+                                <label>Remark<label style="color:red">*</label></label>
+                                <input id="textRRemark" class="form-control" type="text">
+                            </div>
+
+
+                            <div class="form-group col-xs-6 left_right_2padding">
+                                <button id="btnAddReplacement" class="btn btn-primary btnSend btnAdd" type="button"><i class="fa fa-check"></i>&nbsp;ADD</button>
+                            </div>
+                        </div>
+                        <div id="GetReplacement" class="table-responsive">
+
+                        </div>
+
+                    </div>
+                    <br />
+
+                    <div id="divdoc">
+                        <div class="col-sm-12 col-md-12  ">
+
+
+                            <br />
+                            <div class="box-header DocUpload prheadercss">
+                                @Html.Partial("~/Views/Master/DocumentuploadAll.cshtml")
+                            </div>
+                            <br />
+
+
+                        </div>
+                    </div>
+                    <div id="RequestPage">
+                        <div id="DivApporver" class="DivApporver">
+                            @Html.Partial("~/Views/Workflow/ApproverLevel.cshtml")
+                        </div>
+                        <div class="row inputrow">
+
+                            <div class="col-md-6 ">
+
+                            </div>
+
+                            <div class="form-group col-md-6 col-md-offset-3">
+                                <button id="btnMRFSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Send</button>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div id="ApprovePage" class="nodisp">
+
+                        <h5 id="AttachedDocumentDIV" class="box-title text-center">Attached Documents</h5>
+                        <div id="AttachedDocument">
+
+                        </div>
+                        <h5 class="box-title text-center">Cantidate Details</h5>
+                        <div id="DataShow">
+                            <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
+                            </div>
+                        </div>
+
+                        <div id="GetReplacementData">
+                            <h5 class="box-title text-center">Replacement Details</h5>
+                            <div id="tblGetReplacementData" class="box-body table-responsive left25padding">
+                            </div>
+                        </div>
+                        <h5 class="box-title text-center">Approve History</h5>
+                        <div id="HistoryData">
+                            @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
+                        </div>
+                        <div class="ApproverUC">
+                            @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
+                        </div>
+
+                        <br />
+                        <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                        <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" id="htnAppID" value="ManpowerReqForm" />
+</div>
+
+@Scripts.Render("~/admin-lte/js/custom.js")
+
+<script type="text/javascript">
+    
+    function GetEmpInfo() {
+        var value = $app.Luser;
+        
+        var LeaveName = [];
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Application/GetApplicantInformation',
+            data: { "Empid": value },
+            async: false,
+            success: function (jsonResult) {
+                $app.CheckSessionExpired(jsonResult);
+                var out = JSON.parse(jsonResult.result[0]);
+
+                //Information about Employee
+                var info = JSON.parse(jsonResult.result[2]);
+                $.each(info, function (index, Master) {
+                    for (var key in Master) {
+                        $('#lbl' + key).text(Master[key]);
+                        $('#txt' + key).val(Master[key]);
+                    }
+                });
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            },
+            complete: function () {
+            }
+        });
+    }
+    var value = $app.Luser;
+    
+
+    $('#Empid').val(value);
+    $('#btnMRFSubmit').hide();
+    $('#dataCollection3').hide();
+    setTimeout(function () {
+        var value = $app.Lrole;
+        $('#btnGo').click();
+        if (value == "USER") {
+            $('#btnGo').remove();
+        }
+    }, 50);
+
+    $(function () {
+        GetEmpInfo();
+        $('#btnMRFSubmit').hide();
+        if ($app.WFTask_Name.toLowerCase() == "user" || $app.WFTask_Name.toLowerCase() == "" || $app.WFTask_Name.toLowerCase() == "bm executive") {
+            $('#divdoc').show();
+        }
+        if ($app.WFSingle != "Yes") {
+            $common.loadDropdown({ id: 'dropSalaryGrade', Field: 'SalaryGrade', DispKey: 'ID', DispCol: 'SalaryGrade' });
+            $common.loadEmpMasterData({ id: 'dropprofile_sltEmployee', value: value });
+            $common.loadPRDropdown({ id: 'ddlSiteName', Field: 'GetPMSSite', DispKey: 'Name', DispCol: 'Name' });
+            $common.loadVMFMasterData({ id: 'ddlLegalEntity', value: "LegalEntity" });
+            $('#txtSiteName,#txtLegalEntity').remove();
+
+        } else {
+            $('#ddlSiteName,#ddlLegalEntity').remove();
+
+            $('#txtSiteName,#txtLegalEntity').removeClass('hide');
+        }
+
+      
+        $("#dvRadioOption").change(function () {
+
+            $("#ddlSiteName").val('0');
+            $("#ddlSiteName").change();
+            if ($('#rbtnNew').prop('checked')) {
+                $('#dataCollection3').hide();
+            }
+            else {
+                $('#dataCollection3').show();
+            }
+        });
+        $("#ddlSiteName").change(function () {
+
+            GetApproverList();
+
+        });
+        $('#btnAddCandidate').click(function () {
+            
+
+            var data = [];
+
+            row = "Position_JobCategory~" + $('#textPosition_JobCategory').val() + "$Major_Profession~" + $('#textMajor_Profession').val()
+         + "$Degree~" + $('#textDegree').val() + "$DOJ~" + $('#dropDateofJoin').val()
+         + "$SalaryGrade~" + $("#dropSalaryGrade option:selected").text() + "$MgmtTitle~" + $('#textMgmtTitle').val()
+         + "$No_Needed~" + $('#textNo_Needed').val() + "$Gender~" + $('#dropGender').val() + "$Exp~" + $('#textExp').val() + "$Remark~" + $('#textRemark').val()
+            data.push(row);
+
+            var err = 0;
+
+            if (err == 1) {
+                return false;
+            }
+
+
+            $(".overlay").show();
+
+            $.ajax({
+                url: window.location.origin + "/Application/Dynamicaccess_WithoutDB",
+                data: JSON.stringify({ Lst: data }),
+                dataType: "json",
+                contentType: "application/json",
+                type: "POST",
+                success: function (jsonResult) {
+                    
+                    $app.CheckSessionExpired(jsonResult);
+                    switch (jsonResult.Status) {
+                        case true:
+                            var gridObject = [];
+                            var results = JSON.parse(jsonResult.result);
+                            if (results.length > 0) {
+                                var columnsIn = results[0];
+                                for (var key in columnsIn) {
+                                    if ($(window).width() < 600) {
+                                        gridObject.push({
+                                            'GridColHeader': key,
+                                            'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : (key == 'Empid' || key == 'EmployeeName') ? 'nodisp' : ''  //Iproud
+                                        });
+                                    }
+                                    else {
+                                        gridObject.push({
+                                            'GridColHeader': key,
+                                            'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'EligibleAccess' ? 'nodisp' : ''
+                                        });
+
+                                    }
+                                }
+                                $masterGrid.gridObject = gridObject;
+                                $masterGrid.gridData = JSON.parse(jsonResult.result);
+                                var modelContent = $masterGrid.createTable($masterGrid.gridObject, 'Candidate');
+
+                                $('#GetCandidate').html('');
+                                $('#GetCandidate').html(modelContent);
+
+                                //$('#tbl' + Panel).html('');
+                                //$('#tbl' + Panel).html(modelContent);
+                                $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                                $('.RHeaCandidateHeaderDataderData *').filter(':input').each(function () {
+
+                                    if (this.id != '') {
+                                        $('#' + this.id).val('');
+                                    }
+                                });
+                            } else {
+
+                                $('#GetCandidate').html('');
+                                $('#GetCandidate').html('<i>No Records</i>');
+
+                            }
+                            break;
+                        case false:
+                            $app.showAlert("Error in Saving", 4);
+                            break;
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    
+                    console.log(errorThrown);
+                    $(".overlay").hide();
+                },
+                complete: function () {
+                    //  $('#Progress').modal('toggle');  //Hide Progress
+                    if ($(window).width() < 600) {
+                        $('.dataTables_filter').addClass('nodisp');
+                        $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                    } else {
+                        $('.dataTables_filter').removeClass('nodisp');
+                    }
+                    $(".overlay").hide();
+                }
+
+            });
+
+        });
+
+        $('#btnAddReplacement').click(function () {
+            
+
+            var data = [];
+
+            row = "Employee~" + $('#dropprofile_sltEmployee').val() + "~Remark~" + $('#textRRemark').val()
+            data.push(row);
+
+            var err = 0;
+
+            if (err == 1) {
+                return false;
+            }
+
+
+            $(".overlay").show();
+
+            $.ajax({
+                url: window.location.origin + "/Application/Dynamicaccess_WithDB",
+                data: JSON.stringify({ Lst: data }),
+                dataType: "json",
+                contentType: "application/json",
+                type: "POST",
+                success: function (jsonResult) {
+                    
+                    $app.CheckSessionExpired(jsonResult);
+                    switch (jsonResult.Status) {
+                        case true:
+                            var gridObject = [];
+                            var results = JSON.parse(jsonResult.result);
+                            if (results.length > 0) {
+                                var columnsIn = results[0];
+                                for (var key in columnsIn) {
+                                    if ($(window).width() < 600) {
+                                        gridObject.push({
+                                            'GridColHeader': key,
+                                            'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : (key == 'Empid' || key == 'EmployeeName') ? 'nodisp' : ''  //Iproud
+                                        });
+                                    }
+                                    else {
+                                        gridObject.push({
+                                            'GridColHeader': key,
+                                            'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : key == 'PP_ID' ? 'nodisp' : key == 'ID' ? 'nodisp' : key == 'Select' ? 'selectColumn' : key == 'EligibleAccess' ? 'nodisp' : ''
+                                        });
+
+                                    }
+                                }
+                                $masterGrid.gridObject = gridObject;
+                                $masterGrid.gridData = JSON.parse(jsonResult.result);
+                                var modelContent = $masterGrid.createTable($masterGrid.gridObject, 'Replacement');
+
+                                $('#GetReplacement').html('');
+                                $('#GetReplacement').html(modelContent);
+
+                                //$('#tbl' + Panel).html('');
+                                //$('#tbl' + Panel).html(modelContent);
+                                $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                            } else {
+
+                                $('#GetReplacement').html('');
+                                $('#GetReplacement').html('<i>No Records</i>');
+
+                            }
+                            break;
+                        case false:
+                            $app.showAlert("Error in Saving", 4);
+                            break;
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    
+                    console.log(errorThrown);
+                    $(".overlay").hide();
+                },
+                complete: function () {
+                    //  $('#Progress').modal('toggle');  //Hide Progress
+                    if ($(window).width() < 600) {
+                        $('.dataTables_filter').addClass('nodisp');
+                        $('.dt-buttons').addClass('nodisp');  // Iproud
+
+                    } else {
+                        $('.dataTables_filter').removeClass('nodisp');
+                    }
+                    $(".overlay").hide();
+                }
+
+            });
+
+        });
+
+        $('.DISPONLY').hide();
+
+
+        function GetApproverList() {
+
+            var data = [];
+            var data1 = [];
+            var Col = 'PID';
+            var ColVal = '~$PID~';
+            var row = '';
+            var err = 0;
+
+            $($app.fileName + ' *').filter(':input').each(function () {
+
+                if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                }
+                else {
+
+                    if (this.id != '') {
+                        if (this.id.indexOf("rbtn") >= 0) {
+                            if ($("#" + this.id).prop("checked")) {
+                                if (Col == "") {
+                                    Col = $("#" + this.id).attr("class");
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + $("#" + this.id).attr("class");
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+
+                        }
+
+                        else if (this.id.indexOf("ddl") >= 0) {
+                            if (Col == "") {
+                                Col = this.id.replace('ddl', '').trim();
+                                ColVal = "~" + $(this).val() + "~";
+                            }
+                            else {
+                                Col = Col + "," + this.id.replace('ddl', '').trim();
+                                ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                            }
+
+                        }
+                    }
+                }
+
+                row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+            });
+            data.push(row);
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                async: false,
+                url: window.location.origin + '/Master/PGetApprovalMatrix',
+                data: JSON.stringify({ AppID: $app.AppId, FormData: data }),
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (jsonResult) {
+                    
+                    switch (jsonResult.Status) {
+                        case true:
+                            
+                            if (jsonResult.result.length > 0) {
+
+                                
+                                $("#htnAppID").val(jsonResult.result[0]);
+                                if ($("#htnAppID").val() == "0") {
+
+                                    $("#btnMRFSubmit").hide();
+                                    $('#DivApporver').hide();
+
+                                }
+                                else {
+
+                                    $APPmasterGrid.CheckApporvelIncharge();
+                                    $APPmasterGrid.loadApporvelLevel("0");
+                                    $common.loadIncharge();
+                                    $("#btnMRFSubmit").show();
+                                    $('#DivApporver').show();
+                                }
+
+                            }
+                            break;
+                        case false:
+                            $app.showAlert(jsonResult.Message, 4);
+                            break;
+                    }
+                },
+                error: function (xhr, status, p3, p4) {
+
+                    
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                },
+
+                complete: function () {
+
+                }
+            });
+        }
+
+        $('#btnMRFSubmit').click(function () {
+
+
+            $(".overlay").show();
+            setTimeout(function () {
+                
+                var DocTable = $('#tblMasterGirdtblDocTable').dataTable().fnGetNodes();
+                var Selectedmenu = $app.fileName;
+                var Selectedmenu = $app.fileName.replace("#P_", "");
+                var data = [];
+                var data1 = [];
+                var Col = 'PID';
+                var ColVal = '~$PID~';
+                var row = '';
+                var err = 0;
+                var datat = [];
+                var rowt = '';
+                var errt = 0;
+                var datat1 = [];
+                var rowt1 = '';
+                var errt1 = 0;
+
+
+
+                if (err == 1) {
+                    return false;
+                }
+
+                if (DocTable.length == 0) {
+                    err = 1;
+                    $app.showAlert("Please upload the required document ", 4);
+                    $(".overlay").hide();
+                    return false;
+                }
+
+
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+                    }
+                    else {
+
+
+                        if (this.id.indexOf("ddl") >= 0) {
+
+                            if ($(this.id).val() == 0) {
+                                $app.showAlert("Please Select  " + $(this.id).parent().find('label').text().replace('**', '').replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+                        }
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
+                                $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+
+                            }
+                        }
+
+                        else if (this.name.indexOf("_Appsel") >= 0) {
+
+                            if ($(this).val() == 0) {
+                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $(this).focus();
+                                err = 1;
+                                $(".overlay").hide();
+                                return false;
+
+                            }
+
+
+                        }
+
+
+                    }
+
+                });
+
+                $($app.fileName + " .Reqrd").each(function () {
+
+                    if (this.id.indexOf("_Appsel") >= 0) {
+                        if ($('#' + this.id).val() == 0) {
+                            $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 'danger');
+                            $(this).focus();
+                            err = 1;
+                            return false;
+                        }
+                    }
+                });
+
+                var RowsDateCheck = $("#tblMasterGirdCandidate").dataTable().fnGetNodes();
+                var RowsDateCheck1 = $("#tblMasterGirdReplacement").dataTable().fnGetNodes();
+                if (err == 1) {
+                    return false;
+                }
+
+                $($app.fileName + ' *').filter(':input').each(function () {
+
+                    if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                    }
+                    else {
+
+                        if (this.id != '') {
+                            if (this.id.indexOf("rbtn") >= 0) {
+                                if ($("#" + this.id).prop("checked")) {
+                                    if (Col == "") {
+                                        Col = $("#" + this.id).attr("class");
+                                        ColVal = "~" + $(this).val() + "~";
+                                    } else {
+                                        Col = Col + "," + $("#" + this.id).attr("class");
+                                        ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                    }
+                                }
+
+                            }
+
+                            if (this.id.indexOf("txt") >= 0) {
+
+                                if (Col == "") {
+                                    Col = this.id.replace('txt', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                } else {
+                                    Col = Col + "," + this.id.replace('txt', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+                            }
+                            else if (this.id.indexOf("ddl") >= 0) {
+                                if (Col == "") {
+                                    Col = this.id.replace('ddl', '').trim();
+                                    ColVal = "~" + $(this).val() + "~";
+                                }
+                                else {
+                                    Col = Col + "," + this.id.replace('ddl', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                                }
+
+                            }
+                        }
+                    }
+
+                    row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+                });
+                data.push(row);
+
+                
+                var data1 = [];
+
+                $($app.fileName + " .DivApporver *").filter('select').each(function () {
+                    
+                    if (this.id != '') {
+                        if (this.name.indexOf("_Appsel") >= 0) {
+                            if ($(this).val() != "SystemUser") {
+                                data1.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                            }
+                        }
+                    }
+                });
+
+                if (row == "") {
+                    $app.showAlert('Select aleast one Date', 4);
+                    return false;
+                }
+
+
+
+                for (i = 0; i < RowsDateCheck.length; i++) {
+                    rowt = "Position_JobCategory~" + $(RowsDateCheck[i]).find("td:nth-child(1)").html() + "$Major_Profession~" + $(RowsDateCheck[i]).find("td:nth-child(2)").html() +
+                                       "$Degree~" + $(RowsDateCheck[i]).find("td:nth-child(3)").html() +
+                                        "$DateofJoin~" + $(RowsDateCheck[i]).find("td:nth-child(4)").html() +
+                                        "$SalaryGrade~" + $(RowsDateCheck[i]).find("td:nth-child(5)").html() +
+                                        "$MgmtTitle~" + $(RowsDateCheck[i]).find("td:nth-child(6)").html() +
+                                        "$No_Needed~" + $(RowsDateCheck[i]).find("td:nth-child(7)").html() +
+                                        "$Gender~" + $(RowsDateCheck[i]).find("td:nth-child(8)").html() +
+                                        "$Exp~" + $(RowsDateCheck[i]).find("td:nth-child(9)").html() +
+                                         "$Remark~" + $(RowsDateCheck[i]).find("td:nth-child(10)").html()
+                    datat.push(rowt);
+                }
+
+
+                for (J = 0; J < RowsDateCheck1.length; J++) {
+                    rowt1 = "Empid~" + $(RowsDateCheck1[J]).find("td:nth-child(1)").html() + "$Remark~" + $(RowsDateCheck1[J]).find("td:nth-child(8)").html()
+                    datat1.push(rowt1);
+                }
+                $.ajax({
+                    url: window.location.origin + '/Master/MEntryUpload',
+                    data: JSON.stringify({ tbl: datat, Empid: $("#Empid").val(), MenuId: "Excel_ManpowerRequest_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID() }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    async: false,
+                    type: "POST",
+                    success: function (jsonResult) {
+                        $app.CheckSessionExpired(jsonResult);
+                        switch (jsonResult.Status) {
+                            case true:
+                                
+
+                                if (jsonResult.result.length > 0) {
+
+                                    
+                                    $masterGrid.gridObject = jsonResult.result[0];
+                                    $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                    var modelContent = $masterGrid.createTable($masterGrid.gridObject);
+                                    $($app.fileName + ' .dvTable').html('');
+                                    $($app.fileName + ' .dvTable').html(modelContent);
+                                    $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                    if (jsonResult.result[2] == "Yes")
+                                        $($app.fileName + ' .btnFIHSubmit').show();
+                                    else
+                                        $($app.fileName + ' .btnFIHSubmit').hide();
+
+                                    $masterGrid.SPID = jsonResult.result[3];
+                                    $APPmasterGrid.UpdatePID($masterGrid.SPID);
+                                    var SPID = jsonResult.result[3];
+                                    $app.showAlert('Manpower Requested successfully PID - ' + SPID, 2);
+                                    $masterGrid.ImportDoc("CD", "0", SPID, $app.getAppID(), "tblDocTable");
+                                    $masterGrid.ImportMRFData(datat1, $("#Empid").val(), SPID);
+                                    $('#WFI_WorkflowIndex_Outbox').click();
+                                    $masterGrid.SPID = '';
+
+                                }
+                                else {
+                                    $app.showAlert('There is some error while importing the Excel File.', 3);
+                                }
+
+                                break;
+                            case false:
+                                $app.showAlert(jsonResult.Message, 4);
+                                break;
+                        }
+                    },
+                    complete: function () {
+                        // $('#Progress').modal('toggle');  //Hide Progress
+                        $('#tblMasterGird').DataTable().page.len(-1).draw();
+                        $('#tblMasterGird_length').hide();
+                        $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                        $('.dataTables_filter>label').remove();
+                        $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                        //Hide Pagenation
+                        $('.dataTables_paginate').hide();
+                        //$('.DocUpload').show();
+                        $('#btnDocUpload').hide();
+                        $(".overlay").hide();
+
+                    },
+                    error: function () {
+                        //     $('#Progress').modal('toggle');  //Hide Progress
+                        $(".overlay").hide();
+                    }
+
+                });
+
+                $(".overlay").hide();
+            }, 5);
+
+        });
+
+
+        $('#btnBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Outbox').click();
+            $masterGrid.SPID = '';
+
+            setTimeout(function () {
+                
+
+                $("#ddloutboxApplication").val($app.WFAppId);
+                $("#txtoutboxfromdate").val($app.Fromdt);
+                $("#txtoutboxtodate").val($app.Todt);
+                $('#dvTitle').html('<h4>' + 'Finished Tasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+        $('#btnInboxBack').click(function () {
+            $('.SideBarDisp').addClass('content-wrapper');
+            $('.content-wrapper').removeClass('SideBarDisp');
+            $('.main-sidebar').show();
+            $('#WorkFlow').click();
+            $('#Inbox').click();
+            $masterGrid.SPID = '';
+            setTimeout(function () {
+                
+
+                $("#ddlInboxApplication").val($app.WFAppId);
+                $("#txtInboxfromdate").val($app.Fromdt);
+                $("#txtInboxtodate").val($app.Todt);
+
+                $("#ddlBInboxApplication").val($app.WFAppId);
+                $("#txtBInboxfromdate").val($app.Fromdt);
+                $("#txtBInboxtodate").val($app.Todt);
+
+                $('#dvTitle').html('<h4>' + 'To DoTasks - ' + $app.WFTitle + '</h4>');
+                $('.btnGobtn_WF').click();
+                $('.WFSingle').click();
+            }, 400);
+        });
+
+    });
+    if ($('#ApprovePage').css('display') == "block") {
+        if ($app.WFPanel.toLowerCase().indexOf("inbox") > 0) {
+            $('#btnBack').hide();
+        }
+
+        if ($app.WFPanel.toLowerCase().indexOf("outbox") > 0) {
+            $('#btnInboxBack').hide();
+            console.log($('.ApproverUC').html());
+            $('.ApproverUC').remove();
+        }
+    }
+    if ($app.WFSingle == "Yes") {
+        $masterGrid.HideProcess();
+        $('#dataCollection3').hide();
+        $('#dataCollection2').hide();
+        $('#dataCollection').hide();
+        $('#dataCollection').hide();
+        
+    }
+
+
+
+
+</script>
+
+<script type="text/javascript">
+
+
+</script>
+
+<style>
+    .prheadercss {
+        min-height: 36px;
+        background-position-x: right 6px !important;
+        background-position-y: 15% !important;
+        background-position-x: 98% !important;
+        background: url(/admin-lte/img/globe24x24.png) no-repeat 10% 15%;
+        background-position: right 3px;
+        text-align: left;
+        padding-top: 7px;
+        border: 0;
+        vertical-align: baseline;
+        display: block;
+        background-color: #ffffff;
+        text-shadow: none;
+        box-shadow: 0 2px 15px #000;
+        border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border: 2px solid #003b7f;
+        color: #0d0c0c;
+        padding-bottom: 1%;
+        margin-right: 1%;
+    }
+</style>
+
+
+

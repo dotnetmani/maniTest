@@ -1,0 +1,36 @@
+﻿<br />
+<label class="col-md-2 control-label">Choose File <label style="color:red">*</label></label>
+<div class="col-md-7 uploadcnt">
+    <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+        <div class="form-control" style="width: 65%;" data-trigger="fileinput"><i class="glyphicon glyphicon-file fileinput-exists"></i><span class="fileinput-filename responsive"></span></div>
+        <span class="input-group-addon btn btn-default btn-file">
+            <span class="fileinput-new" style="color:black;">Select file</span><span class="fileinput-exists" id="btnChangefile" style="color:black;">Change</span>
+            <input type="file" class="fileData" name="...">
+        </span> <a href="#" class="input-group-addon btn btn-default fileinput-exists btnRemovefile" data-dismiss="fileinput" style="color:black;">Remove</a>
+    </div>
+
+</div>
+
+<button id="impexcel" class="btn btn-primary" type="button" value="Download" onclick="$importscreen.importExcel();"><i class="icon fa fa-download"></i>&nbsp;&nbsp;<span class="bold">Download</span></button>
+<button class="btn btn-primary btnP2PCheckData" type="button">Check Data</button>
+
+<div class="row table-responsive">
+    <div id="dvRecord" class="dvRecord nodisp">
+        <div style="float: left; font-style: italic; font-size: small; padding-left: 18%;" id="dvInfo">
+            <span><b>Total No.of Records :</b><label id="lbltot"></label></span>
+            <span>Ready to Import :<label id="lblcorrect" style="color:green;"></label></span>
+            <span>Error Record(s) :<label id="lblerror" style="color:Red;"></label></span>
+        </div>
+    </div>
+    <div class="col-sm-12 dvTable table-responsive" style="overflow: hidden; padding-left: 1.5%;">
+    </div>
+</div>
+<div style="padding-left: 1%;">
+    <div id="DivApporver" class="DivApporver" style="display: none;">
+        @Html.Partial("~/Views/Workflow/ApproverLevel.cshtml")
+    </div></div>
+    <div class="form-group text-center">
+        <div class="row">
+            @*<button class="btn btn-primary btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Submit</button>*@
+        </div>
+    </div>

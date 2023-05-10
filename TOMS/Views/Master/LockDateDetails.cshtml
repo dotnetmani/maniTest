@@ -1,0 +1,64 @@
+﻿<div class="form-group">
+   
+    
+    <label for="Site" class="col-sm-4 control-label">Site <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <select id="lockdatedetails_sltIntSiteID" tabindex="1" class="form-control Reqrd"></select>  
+    </div>
+</div>
+<div class="form-group">
+
+    <label for="LabourCategory" class="col-sm-4 control-label">Labour Category <label style="color:red">*</label></label>
+    <div class="col-sm-6">
+        <select id="lockdatedetails_sltIntLabourCategoryID" tabindex="2" class="form-control Reqrd"></select>
+    </div>
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">Paid Days From <label style="color:red">*</label></label>
+    <div class="input-group col-sm-6">
+        <input type="text" class="form-control daterangepicker_Single Reqrd" tabindex="3" maxlength="100" id="lockdatedetails_txtIntFromLockDate" placeholder="Enter the From Date">
+        <div class="input-group-append">
+            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+        </div>
+    </div>  
+</div>
+<div class="form-group">
+    <label for="Code" class="col-sm-4 control-label">To <label style="color:red">*</label></label>
+    <div class="input-group col-sm-6">
+        <input type="text" class="form-control daterangepicker_Single Reqrd" tabindex="4" maxlength="100" id="lockdatedetails_txtIntLockDate" placeholder="Enter the To Date">
+        <div class="input-group-append">
+            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+        </div>
+    </div>     
+</div>
+<div class="form-group">
+    <label for="IsActive" class="col-sm-4 control-label">Active</label>
+    <div class="col-sm-6">
+        <select id="lockdatedetails_sltIsActive" tabindex="5" class="form-control Reqrd">
+            <option value="1">True</option>
+            <option value="0">False</option>
+        </select>
+    </div>
+</div>
+<script>
+    //$common.loadSiteName({ id: 'lockdatedetails_sltIntSiteID' });
+    $common.loadDropdown({ id: 'lockdatedetails_sltIntSiteID', Field: 'UC_Site', DispKey: 'SiteID', DispCol: 'SiteName' });
+    $common.loadLabourCategory({ id: 'lockdatedetails_sltIntLabourCategoryID' });
+
+    $("#lockdatedetails_txtIntLockDate").change(function () {
+        if ($(this).val() == $("#lockdatedetails_txtIntFromLockDate").val()) {
+            $app.showAlert('From and To Date should not be Same ', 4);
+            $(this).val('');
+            return false;
+        }
+        else if (Date.parse($(this).val()) < Date.parse($("#lockdatedetails_txtIntFromLockDate").val())) {
+            $app.showAlert('To Date should be greater than From Date ', 4);
+            $(this).val('');
+            return false;
+        }
+    });
+
+    $('#lockdatedetails_sltIntSiteID').focus();
+        
+</script>
+@Scripts.Render("~/admin-lte/js/custom.js")
