@@ -9,6 +9,8 @@ using TOMS.Common;
 using TOMS.Models;
 using JSM;
 using System.Data;
+using System.Net;
+
 
 namespace TOMS.Controllers
 {
@@ -132,6 +134,7 @@ namespace TOMS.Controllers
                     Users uc = new Users();
                     if (uc.IsvalisUser(employeeid.ToUpper(), Session.SessionID, IP))    //Users.objUserSession.ContainsKey(employeeid))
                     {
+                         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
                         TeamplateFacade.TeamplateFacade TF = new TeamplateFacade.TeamplateFacade();
                         //TeamplateFacade.TeamplateFacadeSoapClient TF = new TeamplateFacade.TeamplateFacadeSoapClient();
                         int USERID = TF.GetUserID(employeeid.ToUpper());
