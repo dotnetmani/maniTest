@@ -1,0 +1,497 @@
+﻿@*<script src="~/Js/excelimport.js"></script>*@
+<style>
+    input[type=checkbox]:not(old),
+    input[type=radio ]:not(old) {
+        width: 28px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+    }
+
+        input[type=checkbox]:not(old) + label,
+        input[type=radio ]:not(old) + label {
+            display: inline-block;
+            margin-left: -28px;
+            padding-left: 28px;
+            background: url( '/admin-lte/img/checks.png') no-repeat 0 0;
+            line-height: 24px;
+        }
+
+        input[type=checkbox]:not(old):checked + label {
+            background-position: 0 -24px;
+        }
+
+        input[type=radio]:not(old):checked + label {
+            background-position: 0 -48px;
+        }
+</style>
+
+
+
+<div class="row">
+    <div class="box box-success col-md-12">
+        <div class="box box-solid">
+            <div class="box-header with-border">
+                @*<h3 class="box-title">Reports</h3>*@
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+                <div class="box-group" id="accordion">
+                    <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+
+                    <div class="panel box box-primary card-title">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ePurchaseRequestTemplateEPRS_Test_WF">
+                                    Memo Transfer
+                                </a>
+                            </h4>
+                        </div>
+
+                        @*<div class="panel box box-primary BulkProcess">
+                            <div class="box-header with-border box-info bg17a2b8color">
+                                <h4 class="box-title">
+                                    <a data-toggle="collapse" data-parent="#accordion" href="#P_View_WF">
+                                        Transfer History
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="P_View_WF" class="panel-collapse collapse">
+                                <div id="tblVendorView" class="col-sm-12 tblVendorView table-responsive" style="padding: 10px;">
+                                </div>
+                            </div>
+                        </div>*@
+
+
+
+                        <div id="P_ePurchaseRequestTemplateEPRS_Test_WF" class="panel-collapse collapse ">
+
+
+
+
+
+
+                            <h4>From:</h4>
+                            <div class="row inputrow" style="margin-left:100px;">
+
+
+
+                                <div class="form-group col-md-3 col-md-offset-3" id="demo">
+                                    <label>Memo Number<label style="color:red">*</label></label>
+                                    <select id="tdlMemoNumber" class="form-control S2Opt Reqrd"></select>
+                                    <input id="txtMemoNumber" class="form-control hide" type="text" readonly>
+
+                                </div>
+
+
+                                <div class="form-group col-md-3 col-md-offset-3" id="memow">
+                                    <label>WBS-Id<label style="color:red">*</label></label>
+                                    <select id="tdlWBSId" class="form-control S2Opt Reqrd"></select>
+                                    <input id="txtWBSId" class="form-control hide" type="text" readonly>
+                                </div>
+
+                                <div class="form-group col-md-3 col-md-offset-3" id="memo">
+                                    <label>Memo Budget Balance<label style="color:red">*</label></label>
+                                    
+                                    <input id="txtMemoBalance" class="form-control" type="text" readonly>
+                                </div>
+
+                                <div class="form-group col-md-3 col-md-offset-3" id="memocurrency">
+                                    <label>Currency<label style="color:red">*</label></label>
+                                    <input id="txtMemoCurrency" class="form-control" type="text" readonly>
+                                </div>
+
+
+                                <div class="form-group col-md-3 col-md-offset-3" id="Transamt">
+                                    <label>Transfer Amount<label style="color:red">*</label></label>
+                                    <input id="txttransMemoBalance" class="form-control" type="text">
+                                </div>
+                                
+
+                            </div>
+
+
+                            <h4>To:</h4>
+                            <div class="row inputrow" style="margin-left:100px;">
+
+
+
+                                
+
+                                <div class="form-group col-md-3 col-md-offset-3" id="demotos">
+                                    <label>Memo Number<label style="color:red">*</label></label>
+                                    <select id="tdlMemoNumbertos" class="form-control S2Opt Reqrd"></select>
+                                    <input id="txtMemoNumbertos" class="form-control hide" type="text" readonly>
+                                </div>
+
+                                <div class="form-group col-md-3 col-md-offset-3" id="memowtos">
+                                    <label>WBS-Id<label style="color:red">*</label></label>
+                                    <select id="tdlWBSIdtos" class="form-control S2Opt Reqrd"></select>
+                                    <input id="txtWBSIdtos" class="form-control hide" type="text" readonly>
+                                </div>
+
+                                <div class="form-group col-md-3 col-md-offset-3" id="memotos">
+                                    <label>Memo Budget Balance<label style="color:red">*</label></label>
+                                    <input id="txtMemoBalancetos" class="form-control" type="text" readonly>
+                                </div>
+
+                                <div class="form-group col-md-3 col-md-offset-3" id="memocurrencytos">
+                                    <label>Currency<label style="color:red">*</label></label>
+                                    <input id="txtMemoCurrencytos" class="form-control" type="text" readonly>
+                                </div>
+
+                              
+
+                                <div class="form-group col-md-3 col-md-offset-3" id="memotransnote">
+                                    <label>Transfer Note<label style="color:red">*</label></label>
+                                    <input id="txttransfernote" class="form-control" type="text">
+                                </div>
+
+
+
+
+
+                                <div>
+                                    <button id="btnKAddSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button" style="margin-top:40px; margin-left:500px;">
+                                        <i class="fa fa-check"></i>&nbsp;Transfer
+                                    </button>
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+                        </div>
+                    </div>
+
+
+                    <div class="panel box box-primary BulkProcess">
+                        <div class="box-header with-border box-info bg17a2b8color">
+                            <h4 class="box-title">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#P_View_WF">
+                                    Transfer History
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="P_View_WF" class="panel-collapse collapse">
+                            <div id="tblVendorView" class="col-sm-12 tblVendorView table-responsive" style="padding: 10px;">
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@Scripts.Render("~/admin-lte/js/custom.js")
+<script type="text/javascript">
+
+
+  
+    $common.loadMemo({ id: 'tdlMemoNumber' });
+    debugger;
+    $("#tdlWBSId").change(function () {
+        $("#txtMemoBalance").val($("#tdlWBSId").val());
+    });
+
+    $("#tdlMemoNumber").change(function () {
+        $common.loadWBSId({ id: 'tdlWBSId' });
+    });
+
+    $("#tdlWBSId").change(function () {
+        debugger;
+        $("#txtMemoBalance").val($("#tdlWBSId").val());
+        $("#txtMemoCurrency").val($("#tdlWBSId").find("option:selected").attr("CurrencyType"));
+
+    });
+
+
+
+
+    $common.loadMemo({ id: 'tdlMemoNumbertos' });
+
+    $("#tdlWBSIdtos").change(function () {
+        $("#txtMemoBalancetos").val($("#tdlWBSIdtos").val());
+    });
+     
+    $("#tdlMemoNumbertos").change(function () {
+        $common.loadWBSIdto({ id: 'tdlWBSIdtos' });
+    });
+
+    $("#tdlWBSIdtos").change(function () {
+        debugger;
+        $("#txtMemoBalancetos").val($("#tdlWBSIdtos").val());
+        $("#txtMemoCurrencytos").val($("#tdlWBSIdtos").find("option:selected").attr("CurrencyType"));
+
+    });
+     
+
+
+
+
+
+    $('#btnKAddSubmit').click(function () {
+        debugger;
+
+        var Selectedmenu = $app.fileName;
+        var Selectedmenu = $app.fileName.replace("#P_", "");
+        var data = [];
+        var data1 = [];
+        var Col = 'UploadBy';
+        var ColVal = '~' + value + '~';
+        var row;
+        var err = 0;
+
+
+        if (parseInt($("#tdlMemoNumber").val()) <= 0) {
+            debugger;
+            $app.showAlert('Select From Section MemoNumber', 4)
+            err = 1;
+        }
+        else if (parseInt($("#tdlWBSId").val()) <= 0) {
+            debugger;
+            $app.showAlert('Select From Section WBSId', 4)
+            err = 1;
+        }
+        else if (parseInt($("#tdlMemoNumbertos").val()) <= 0) {
+            debugger;
+            $app.showAlert('Select To Section MemoNumber', 4)
+            err = 1;
+        }
+        else if (parseInt($("#tdlWBSIdtos").val()) <= 0) {
+            debugger;
+            $app.showAlert('Select To Section WBSId ', 4)
+            err = 1;
+        }
+        else if ($("#txttransMemoBalance").val().length === 0) {
+            debugger;
+            $app.showAlert('Enter Transfer Amount', 4)
+            err = 1;
+        }
+
+        else if ($("#tdlWBSId").val() === $("#tdlWBSIdtos").val()) {
+            debugger;
+            $app.showAlert('Memo should not be same', 4)
+            err = 1;
+        }
+
+        else if ($("#txtMemoCurrency").val() != $("#txtMemoCurrencytos").val()) {
+            //debugger;
+            $app.showAlert('Currency Type Must be same', 4)
+            err = 1;
+        }
+
+        else if (parseInt($("#txtMemoBalance").val()) < parseInt($("#txttransMemoBalance").val())) {
+            debugger;
+            $app.showAlert('Transfer Amount should be Less than or Equal to Selected Memo Budget Value', 4)
+            err = 1;
+        }
+
+       
+
+
+        if (err == 1) {
+            $(".overlay").hide();
+            return false;
+        }
+
+
+        debugger;
+        $(".overlay").show();
+        setTimeout(function () {
+
+
+            $($app.fileName + ' *').filter(':input').each(function () {
+
+                if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+                }
+                else {
+
+
+                    if (this.id.indexOf("txt") >= 0) {
+
+                        if (Col == "") {
+                            Col = this.id.replace('txt', '').trim();
+                            ColVal = "~" + $(this).val() + "~";
+                        } else {
+                            Col = Col + "," + this.id.replace('txt', '').trim();
+                            ColVal = ColVal + "," + "~" + $(this).val() + "~";
+                        }
+                       
+
+
+                    }
+                }
+
+                row = "(" + Col + ")" + "values(" + ColVal + ")";
+
+            });
+            data.push(row);
+
+            debugger;
+            var data1 = [];
+            debugger;
+            $.ajax({
+                url: window.location.origin + '/Memo/NewMemoTransfer',
+                //data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "MasterTBL_WF", Lst: data, MASTBL: "KaizenProcessOwner" }),
+                // data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Get_Memotransfer", FromMemoNumber: SeletMemoNo.toString(), ToMemoNumber: $("#tdlNewmemo").find("option:selected").text() }),
+                data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Get_Memotransfer", FromMemoNumber: $("#tdlMemoNumber").find("option:selected").text(), FromWBSId: $("#tdlWBSId").find("option:selected").text(), ToMemoNumber: $("#tdlMemoNumbertos").find("option:selected").text(), ToWBSId: $("#tdlWBSIdtos").find("option:selected").text(), TransferAmount: $("#txttransMemoBalance").val(), TransferNote: $("#txttransfernote").val() }),
+
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                success: function (jsonResult) {
+
+                    switch (jsonResult.Status) {
+                        case true:
+
+                            $app.CheckSessionExpired(jsonResult.result);
+                            if (jsonResult.result.length > 0) {
+
+
+                                $app.showAlert('Trasfered Successfully.', 2);
+                                $('#STRMemoTransfer').trigger('click');
+                                $('#txtEmployeeName').text('');
+                                $('#txtEmailID').text('');
+                                $('#txtEmpid').text('');
+
+                            }
+                            else {
+                                $app.showAlert('There is some error while importing the Excel File.', 3);
+                            }
+
+                            break;
+                        case false:
+                            $app.showAlert(jsonResult.Message, 4);
+                           
+                            break;
+                    }
+                },
+                complete: function () {
+                    // $('#Progress').modal('toggle');  //Hide Progress
+                    $('#tblMasterGird').DataTable().page.len(-1).draw();
+                    $('#tblMasterGird_length').hide();
+                    $('#tblMasterGird_filter').html($('#tblMasterGird_filter').html());
+                    $('.dataTables_filter>label').remove();
+                    $('#tblMasterGird_wrapper').css('overflow', 'auto');
+                    //Hide Pagenation
+                    $('.dataTables_paginate').hide();
+                    //$('.DocUpload').show();
+                    $('#btnDocUpload').hide();
+                    $(".overlay").hide();
+                    $("#STRNewMemoTransfer").click();
+                    //$(".P_View_WF").click();
+
+                },
+                error: function () {
+                    //     $('#Progress').modal('toggle');  //Hide Progress
+                    $(".overlay").hide();
+                }
+
+            });
+
+            $(".overlay").hide();
+        }, 5);
+
+    });
+
+
+
+
+
+
+
+
+
+
+
+    $(function () {
+        $("#tdlWBSId").select1();
+    });
+    $("#tdlWBSId-limit").select2(
+{
+    maximumSelectionLength: 2
+});
+
+
+
+    $(function () {
+        var dt = new Date();
+        var month = (dt.getMonth() + 1) < 10 ? '0' + (dt.getMonth() + 1) : (dt.getMonth() + 1);
+        var day = (dt.getDate() < 10) ? '0' + dt.getDate() : dt.getDate();
+        //$('#txtReqDate').val(month + '/' + day + '/' + dt.getFullYear());
+        //$('#txtPRSRDate').val(month + '/' + day + '/' + dt.getFullYear());
+
+        GetView();
+
+        function GetView() {
+            var value = $app.Luser;
+
+            $.ajax({
+                url: window.location.origin + '/Memo/GeMemoTransferView',
+                data: JSON.stringify({ Empid: value }),
+                dataType: "json",
+                contentType: "application/json",
+                async: false,
+                type: "POST",
+                //type: 'POST',
+                //url: window.location.origin + '/Application/GetKaizenScoreCard',
+                //data: { "Empid": value },
+                //async: false,
+                success: function (jsonResult) {
+                    debugger;
+                    $app.CheckSessionExpired(jsonResult);
+                    var info = JSON.parse(jsonResult.result[0]);
+                    var K_Data = JSON.parse(jsonResult.result[0]);
+                    if (K_Data.length > 0) {
+                        gridObjectData = [];
+                        var columnsIn = K_Data[0];
+                        for (var key in columnsIn) {
+                            gridObjectData.push({
+                                'GridColHeader': key,
+                                'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'btnMemoDown' : key == 'AppCode' ? 'nodisp' : key == 'RowID' ? 'nodisp' : ''
+                            });
+                        }
+                        $app.WFTask_Name = "BM Executive"; //for enable textbox
+                        $masterGrid.gridObject = gridObjectData;
+                        $masterGrid.gridData = K_Data;
+                        var modelContent = $masterGrid.createTable($masterGrid.gridObject, 'tblVendorView');
+                        $('#tblVendorView').html('');
+                        $('#tblVendorView').html(modelContent);
+                        $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                        var RowsDateCheck = $("#tblMasterGirdtblVendorView").dataTable().fnGetNodes();
+                        for (i = 0; i < RowsDateCheck.length; i++) {
+                            $(RowsDateCheck[i]).find("td:nth-child(1)").addClass("SNo" + $(RowsDateCheck[i]).find("td:nth-child(1)").html());
+                        }
+                    }
+                    else {
+                        $('#tblVendorView').html('');
+                        $('#tblVendorView').html('<i>No Records</i>');
+                        $('#tblVendorView').remove()
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                },
+                complete: function () {
+
+                }
+            });
+        }
+    });
+
+
+
+
+
+
+
+
+
+</script>

@@ -594,6 +594,23 @@ $importscreen = {
 
 
                     }
+
+
+                    //Arun
+                    if (this.id.indexOf("tdl") >= 0) {
+                        debugger;
+
+                        Col = this.id.replace('tdl', '').trim();
+                        ColVal = "~" + $(this).find("option:selected").text() + "~";
+
+                        if (row == "(select ") {
+                            row = row + ColVal + " as " + Col
+                        }
+                        else {
+                            row = row + "," + ColVal + " as " + Col
+                        }
+
+                    }
                 }
             }
 
@@ -632,7 +649,7 @@ $importscreen = {
                 async: false,
                 url: window.location.origin + '/Master/ProcessImport_FIH',
                 data: JSON.stringify({ "MenuId": Selected, xlImport: $importscreen.fileResponseData, aprvLst: data, AppID: $app.AppId, xlImport: $importscreen.fileResponseData, FormData: data1 }),
-                dataType: "json",
+                dataType: "json", 
                 contentType: "application/json; charset=utf-8",
                 success: function (jsonResult) {
                     $app.CheckSessionExpired(jsonResult);

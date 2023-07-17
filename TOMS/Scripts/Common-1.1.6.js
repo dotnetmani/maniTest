@@ -168,6 +168,177 @@
 
     },
 
+    //----------------------------Memo--------------------------------------------
+    loadMemo: function (dropControl) {
+        debugger;
+
+        $.ajax({
+            type: 'POST',
+            url: window.location.origin + "/Memo/GetMemoMaster",
+            contentType: "application/json; charset=utf-8",
+            data: null,
+            dataType: "json",
+            async: false,
+            success: function (msg) {
+                $app.CheckSessionExpired(msg);
+                var out1 = JSON.parse(msg.result);
+                localStorage.setItem("memobal", msg.result);
+                $('#' + dropControl.id).html('');
+                $('#' + dropControl.id).append($("<option></option>").val(0).html('--Select--'));
+                $.each(out1, function (index, MemoMaster) {
+                    //$('#' + dropControl.id).append($("<option></option>").val(MemoMaster.MemoNumber).html(MemoMaster.MemoValue));
+                    $('#' + dropControl.id).append($("<option></option>").val(MemoMaster.MemoBalance).text(MemoMaster.MemoValue));
+                });
+            },
+            error: function (msg) {
+            },
+            complete: function () {
+                $('#' + dropControl.id).select2({
+                    dropdownAutoWidth: true,
+                    width: '100%'
+                });
+            },
+        });
+
+    },
+    //---------------------WBSId-----------------------
+
+
+    loadWBSId: function (dropControl) {
+        debugger;
+
+        $.ajax({
+            type: 'POST',
+            url: window.location.origin + "/Memo/GetWBSid",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify({ ID: $("#tdlMemoNumber").find("option:selected").text() }),
+            //  data: JSON.stringify({ ID: $("#tdlMemoNumbertos").find("option:selected").text() }),
+            dataType: "json",
+            async: false,
+            success: function (msg) {
+                $app.CheckSessionExpired(msg);
+                var out1 = JSON.parse(msg.result);
+                localStorage.setItem("memobal", msg.result);
+                $('#' + dropControl.id).html('');
+                $('#' + dropControl.id).append($("<option></option>").val(0).html('--Select--'));
+                $.each(out1, function (index, MemoMaster) {
+                    //$('#' + dropControl.id).append($("<option></option>").val(MemoMaster.MemoNumber).html(MemoMaster.MemoValue));
+                    $('#' + dropControl.id).append($("<option></option>").val(MemoMaster.AvailbaleWBSValue).text(MemoMaster.WBSIdValue).attr("CurrencyType", MemoMaster.CurrencyType));
+                    // $('#' + dropControl.id).append($("<option></option>").val(MemoMaster.CurrencyType).text(MemoMaster.WBSIdValue));
+
+                });
+            },
+
+            error: function (msg) {
+            },
+            complete: function () {
+                $('#' + dropControl.id).select2({
+                    dropdownAutoWidth: true,
+                    width: '100%'
+                });
+            },
+        });
+
+    },
+
+
+    loadWBSIdto: function (dropControl) {
+
+
+        $.ajax({
+            type: 'POST',
+            url: window.location.origin + "/Memo/GetWBSid",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify({ ID: $("#tdlMemoNumbertos").find("option:selected").text() }),
+            //  data: JSON.stringify({ ID: $("#tdlMemoNumbertos").find("option:selected").text() }),
+            dataType: "json",
+            async: false,
+            success: function (msg) {
+                $app.CheckSessionExpired(msg);
+                var out1 = JSON.parse(msg.result);
+                localStorage.setItem("memobal", msg.result);
+                $('#' + dropControl.id).html('');
+                $('#' + dropControl.id).append($("<option></option>").val(0).html('--Select--'));
+                $.each(out1, function (index, MemoMaster) {
+                    //$('#' + dropControl.id).append($("<option></option>").val(MemoMaster.MemoNumber).html(MemoMaster.MemoValue));
+                    $('#' + dropControl.id).append($("<option></option>").val(MemoMaster.AvailbaleWBSValue).text(MemoMaster.WBSIdValue).attr("CurrencyType", MemoMaster.CurrencyType));
+                });
+            },
+            error: function (msg) {
+            },
+            complete: function () {
+                $('#' + dropControl.id).select2({
+                    dropdownAutoWidth: true,
+                    width: '100%'
+                });
+            },
+        });
+
+    },
+
+    //----------------------------------------------------
+
+    loadMemoBalance: function (dropControl) {
+        $.ajax({
+            type: 'POST',
+            url: window.location.origin + "/Memo/GetMemoBalance",
+            contentType: "application/json; charset=utf-8",
+            data: null,
+            dataType: "json",
+            async: false,
+            success: function (msg) {
+                $app.CheckSessionExpired(msg);
+                var out1 = JSON.parse(msg.result);
+
+                $('#' + dropControl.id).html('');
+                $('#' + dropControl.id).append($("<option></option>").val(0).html('--Select--'));
+                $.each(out1, function (index, MemoMaster) {
+                    //$('#' + dropControl.id).append($("<option></option>").val(MemoMaster.MemoNumber).html(MemoMaster.MemoValue));
+                    $('#' + dropControl.id).append($("<option></option>").val(MemoMaster.MemoBalance).text(MemoMaster.MemoNumber));
+                });
+            },
+            error: function (msg) {
+            }
+        });
+
+    },
+
+    //------------------------BalanceMemo ------------------------------      
+
+    loadEmpMasterData: function (dropControl) {
+        $.ajax({
+
+            url: window.location.origin + "/Application/loadEmpMasterData",
+            data: JSON.stringify({ "Empid": "" }),
+            dataType: "json",
+            contentType: "application/json",
+            type: "POST",
+            async: false,
+            success: function (msg) {
+                $app.CheckSessionExpired(msg);
+                var out = JSON.parse(msg.result);
+                $('#' + dropControl.id).html('');
+                $('#' + dropControl.id).append($("<option></option>").val(0).html('--Select--'));
+
+                $.each(out, function (index, result) {
+                    $('#' + dropControl.id).append($("<option></option>").val(result.EmpDetails).html(result.EmpDetails));
+
+                });
+            },
+            error: function (msg) {
+            },
+            complete: function () {
+                $('#' + dropControl.id).select2({
+                    dropdownAutoWidth: true,
+                    width: '100%'
+                });
+            },
+
+        });
+
+
+    },
+
     loadShift: function (dropControl) {
         
 
