@@ -8,5 +8,8 @@
     <Setting Name="TOMS_TeamplateFacade_TeamplateFacade" Type="(Web Service URL)" Scope="Application">
       <Value Profile="(Default)">https://workflow.efihmb.com/teamflowws/teamplateFacade.asmx</Value>
     </Setting>
+    <Setting Name="TOMS_TOS_TOSServices" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.208.46.36:8050/TOSServices.asmx</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

@@ -234,6 +234,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service References\TestM\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Service References\TOS_Services\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -291,6 +296,11 @@
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
     <Compile Include="Web References\TeamplateFacade\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\TOS\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
@@ -1609,7 +1619,6 @@
     <Content Include="Service References\SSO_Services\TOMS.SSO_Services.PidInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\SSO_Services\WorkFlowServices.wsdl" />
     <None Include="Service References\FIHServices\configuration91.svcinfo" />
     <None Include="Service References\FIHServices\configuration.svcinfo" />
     <None Include="Service References\FIHServices\Reference.svcmap">
@@ -1623,13 +1632,21 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Service References\SSO_Services\WorkFlowServices.disco" />
     <None Include="Service References\SSO_Services\configuration91.svcinfo" />
     <None Include="Service References\SSO_Services\configuration.svcinfo" />
     <None Include="Service References\SSO_Services\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Service References\SSO_Services\WorkFlowServices.wsdl" />
+    <None Include="Service References\TestM\teamplateFacade.disco" />
+    <None Include="Service References\TestM\configuration91.svcinfo" />
+    <None Include="Service References\TestM\configuration.svcinfo" />
+    <None Include="Service References\TestM\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\SSO_Services\WorkFlowServices.disco" />
     <Content Include="Service References\TOS_Services\TOMS.TOS_Services.CurrentMonthTOS.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -1903,6 +1920,52 @@
     <Content Include="Service References\TOS_Services\TOMS.TOS_Services.EmpLeaveCancel.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\TestM\teamplateFacade.wsdl" />
+    <Content Include="Service References\TestM\TOMS.TestM.BEmployee.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.DeptIsLVorLX1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.GetAppTaskListLessParameters1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.GetAppTaskListMoreParameters1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.getUserDefaultLanguage1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.getUserNameByUserCode1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.getUsersInfoByUserCodes1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.LogonAndWriteLog21.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.LogonAndWriteLogAD1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.ModelTask.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.SetProcessOwnerByUserName1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.Task.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.TaskApproverInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.User.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\TestM\TOMS.TestM.WfTaskResponsible.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Service References\TOS_Services\configuration91.svcinfo" />
     <None Include="Service References\TOS_Services\configuration.svcinfo" />
     <None Include="Service References\TOS_Services\Reference.svcmap">
@@ -2017,6 +2080,98 @@
       <DependentUpon>Reference.map</DependentUpon>
     </Content>
     <None Include="Web References\TeamplateFacade\teamplateFacade.disco" />
+    <Content Include="Web References\TOS\CurrentMonthTOS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\EmpBusinessTripDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\EmpeSwipeDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\EmpLeaveCancel.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\EmpLeaveDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\EmpOvertimeDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\EmpShiftDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\EMPShiftExtend.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\EMP_Mas_WeekScheme.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\EMP_Trans_Weekoff.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\EMP_Weekoff_History.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\eSwipeDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\GeneralData.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\HolidayDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\LeaveMaster.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\LeaveOpening.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\MemoDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\OTGroup.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\OTType.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\ProductionBreak.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\punch_records2018.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </Content>
+    <Content Include="Web References\TOS\ResultData.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\RoleDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\RoleMaster.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\RoleRights.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\ShiftDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\ShiftMapping.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\ShiftPattern.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\TOS\TOSLockDate.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\TOS\TOSServices.disco" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -2277,6 +2432,7 @@
     <Content Include="Web References\TeamplateFacade\WfTaskResponsible.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </Content>
+    <None Include="Web References\TOS\TOSServices.wsdl" />
     <None Include="WorkflowDataSet.xsd">
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>WorkflowDataSet.Designer.cs</LastGenOutput>
@@ -2337,6 +2493,7 @@
     <WCFMetadataStorage Include="Service References\HRServices\" />
     <WCFMetadataStorage Include="Service References\ITServices\" />
     <WCFMetadataStorage Include="Service References\SSO_Services\" />
+    <WCFMetadataStorage Include="Service References\TestM\" />
     <WCFMetadataStorage Include="Service References\TOS_Services\" />
     <WCFMetadataStorage Include="Service References\WFServices\" />
   </ItemGroup>
@@ -2385,6 +2542,17 @@
       </CachedDynamicPropName>
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
       <CachedSettingsPropName>TOMS_ESignWSE_ESignWSE</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://10.208.46.36:8050/">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\TOS\</RelPath>
+      <UpdateFromURL>http://10.208.46.36:8050/</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>TOMS_TOS_TOSServices</CachedSettingsPropName>
     </WebReferenceUrl>
     <WebReferenceUrl Include="https://workflow.efihmb.com/teamflowws/teamplateFacade.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>

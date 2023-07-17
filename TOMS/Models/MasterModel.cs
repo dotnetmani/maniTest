@@ -1760,7 +1760,10 @@ namespace TOMS.Models
             string res = string.Empty;
             try
             {
-                TOS_Services.TOSServicesSoapClient tf = new TOS_Services.TOSServicesSoapClient();
+
+                TOS.TOSServices tf = new TOS.TOSServices();
+
+                //TOS_Services.TOSServicesSoapClient tf = new TOS_Services.TOSServicesSoapClient();
                 res = tf.GetJsonRoleRights(id, this.UserID);
             }
             catch (Exception ex)
