@@ -94,13 +94,13 @@
                                 <input id="txtSiteName" class="form-control hide" type="text" readonly>
                             </div>
                             <div class="form-group col-md-6 col-md-offset-6">
-                                <label class="control-label">Supporting Document<label style="color:red">*</label></label>
+                                <label class="control-label Reqrd">Supporting Document<label style="color:red">*</label></label>
                                 <div class="text-left" id="dvRadioOption1">
-                                    <input id="rbtnOrgChart" type="checkbox" class="Doc1" name="field1" value="OrgChart">
+                                    <input id="rbtnOrgChart" type="checkbox" class="Doc1 chkbox" name="field1" value="OrgChart">
                                     <label for="OrgChart">Org Chart</label>
-                                    <input id="rbtnJobDescription" type="checkbox" class="Doc2" name="field2" value="JobDescription">
+                                    <input id="rbtnJobDescription" type="checkbox" class="Doc2 chkbox" name="field2" value="JobDescription">
                                     <label for="JobDescription">Job Description</label>
-                                    <input id="rbtnProjectForm" type="checkbox" class="Doc3" name="field3" value="ProjectForm">
+                                    <input id="rbtnProjectForm" type="checkbox" class="Doc3 chkbox" name="field3" value="ProjectForm">
                                     <label for="ProjectForm">Project Form</label>
                                 </div>
                             </div>
@@ -130,20 +130,20 @@
                         <div class="row inputrow">
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Position&Job Category<label style="color:red">*</label></label>
-                                <input id="textPosition_JobCategory" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
+                                <input id="txtPosition_JobCategory" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Req" type="text">
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Major/Profession<label style="color:red">*</label></label>
-                                <input id="textMajor_Profession" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
+                                <input id="txtMajor_Profession" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Req" type="text">
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Degree<label style="color:red">*</label></label>
-                                <input id="textDegree" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
+                                <input id="txtDegree" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Req" type="text">
                             </div>
                             <br />
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Date of Join<label style="color:red">*</label></label>
-                                <select id="dropDateofJoin" class="form-control RReqrd">
+                                <select id="dropDateofJoin" class="form-control Req">
                                     <option value="0">Select</option>
                                     <option value="1 week">1 week</option>
                                     <option value="2 weeks">2 weeks</option>
@@ -155,20 +155,20 @@
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>SalaryGrade<label style="color:red">*</label></label>
-                                <select id="dropSalaryGrade" class="form-control Reqrd"></select>
+                                <select id="dropSalaryGrade" class="form-control Req"></select>
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Mgmt Title<label style="color:red">*</label></label>
-                                <input id="textMgmtTitle" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
+                                <input id="txtMgmtTitle" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Req" type="text">
                             </div>
 
                             <div class="form-group col-xs-3 left_right_2padding">
                                 <label>No.Needed <label class="mandatory">*</label></label>
-                                <input class="form-control Reqrd"  id="textNo_Needed" type="text" onkeypress="return $validator.IsNumeric(event,this.id);" maxlength="3" placeholder="Enter the No">
+                                <input class="form-control Req"  id="txtNo_Needed" type="text" onkeypress="return $validator.IsNumeric(event,this.id);" maxlength="3" placeholder="Enter the No">
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Gender<label style="color:red">*</label></label>
-                                <select id="dropGender" class="form-control RReqrd">
+                                <select id="dropGender" class="form-control Req">
                                     <option value="0">Select</option>
                                     <option value="Male">Male</option>
                                     <option value="Female">Female</option>
@@ -176,11 +176,11 @@
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding">
                                 <label>Experience <label class="mandatory">*</label></label>
-                                <input class="form-control Reqrd" id="textExp" type="text" onkeypress="return $validator.IsNumeric(event,this.id);" maxlength="3" placeholder="Enter the No">
+                                <input class="form-control Req" id="txtExp" type="text" onkeypress="return $validator.IsNumeric(event,this.id);" maxlength="3" placeholder="Enter the No">
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Remark<label style="color:red">*</label></label>
-                                <input id="textRemark" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
+                                <input id="txtRemark" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control RReq" type="text">
                             </div>
 
 
@@ -375,21 +375,56 @@
             
 
             var data = [];
-
-            row = "Position_JobCategory~" + $('#textPosition_JobCategory').val() + "$Major_Profession~" + $('#textMajor_Profession').val()
-         + "$Degree~" + $('#textDegree').val() + "$DOJ~" + $('#dropDateofJoin').val()
-         + "$SalaryGrade~" + $("#dropSalaryGrade option:selected").text() + "$MgmtTitle~" + $('#textMgmtTitle').val()
-         + "$No_Needed~" + $('#textNo_Needed').val() + "$Gender~" + $('#dropGender').val() + "$Exp~" + $('#textExp').val() + "$Remark~" + $('#textRemark').val()
-            data.push(row);
-
             var err = 0;
 
+            row = "Position_JobCategory~" + $('#txtPosition_JobCategory').val() + "$Major_Profession~" + $('#txtMajor_Profession').val()
+         + "$Degree~" + $('#txtDegree').val() + "$DOJ~" + $('#dropDateofJoin').val()
+         + "$SalaryGrade~" + $("#dropSalaryGrade option:selected").text() + "$MgmtTitle~" + $('#txtMgmtTitle').val()
+         + "$No_Needed~" + $('#txtNo_Needed').val() + "$Gender~" + $('#dropGender').val() + "$Exp~" + $('#txtExp').val() + "$Remark~" + $('#txtRemark').val()
+            data.push(row);
+            //debugger;
+            $($app.fileName + " .Req").each(function () {
+
+                if (this.id.indexOf("txt") >= 0) {
+                    if ($('#' + this.id).val().trim() == "") {
+                        $app.showAlert("Please Enter " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
+                        $(this).focus();
+                        err = 1;
+                        $(".overlay").hide();
+                        return false;
+
+                    }
+                }
+                if (this.id.indexOf("drop") >= 0) {
+                    if ($('#' + this.id).val() == "0") {
+                        $app.showAlert("Please Select " + $('#' + this.id).parent().find('label').text().replace('**', '').trim() ,4);
+                        $(this).focus();
+                        err = 1;
+                        $(".overlay").hide();
+                        return false;
+
+                    }
+                }
+
+                if (this.id.indexOf("_Appsel") >= 0) {
+                    if ($('#' + this.id).val() == 0) {
+                        $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim() ,'danger');
+                        $(this).focus();
+                        err = 1;
+                        $(".overlay").hide();
+                        return false;
+                    }
+                }
+
+
+
+            });
             if (err == 1) {
                 return false;
             }
-
-
-            $(".overlay").show();
+            else {
+                $(".overlay").show();
+            }
 
             $.ajax({
                 url: window.location.origin + "/Application/Dynamicaccess_WithoutDB",
@@ -669,7 +704,7 @@
 
         $('#btnMRFSubmit').click(function () {
 
-
+            //debugger;
             $(".overlay").show();
             setTimeout(function () {
                 
@@ -694,7 +729,29 @@
                 if (err == 1) {
                     return false;
                 }
-
+                //debugger;
+                if ($('.chkbox').is(":checked")==false) {
+                    $app.showAlert("Please select atleast one Supporting Document" ,4)
+                    $(".overlay").hide();
+                    $(this.id).focus();
+                    return false;
+                }
+                if ($('#tblMasterGirdCandidate').length == 0) {
+                    $app.showAlert("Please Enter Candidate Details", 4);
+                    $(".overlay").hide();
+                    $(this.id).focus();
+                    return false;
+                }
+                //debugger;
+                if ($('#rbtnReplacement').prop('checked') == true) {
+                    if ($('#tblMasterGirdReplacement').length == 0) {
+                        err = 1;
+                        $app.showAlert("Please Select Replacement Employee Details", 4);
+                        $(".overlay").hide();
+                        $(this.id).focus();
+                        return false;
+                    }
+                }
                 if (DocTable.length == 0) {
                     err = 1;
                     $app.showAlert("Please upload the required document ", 4);
@@ -703,15 +760,14 @@
                 }
 
 
-
+                //debugger;
                 $($app.fileName + " .Reqrd").each(function () {
-
                     if (this.id.indexOf("shiftchangemaster_") >= 0) {
 
                     }
                     else {
 
-
+                        //debugger;
                         if (this.id.indexOf("ddl") >= 0) {
 
                             if ($(this.id).val() == 0) {
@@ -724,8 +780,8 @@
                             }
 
                         }
-                        else if (this.id.indexOf("txt") >= 0) {
-                            if ($('#' + this.id).val().trim() == "") {
+                        if (this.id.indexOf("txt") >= 0) {
+                            if ($(this.id).val() == "") {
                                 $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
                                 $(this).focus();
                                 err = 1;
@@ -736,10 +792,10 @@
                             }
                         }
 
-                        else if (this.name.indexOf("_Appsel") >= 0) {
+                        if (this.id.indexOf("_Appsel") >= 0) {
 
                             if ($(this).val() == 0) {
-                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 4);
+                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 'danger');
                                 $(this).focus();
                                 err = 1;
                                 $(".overlay").hide();
