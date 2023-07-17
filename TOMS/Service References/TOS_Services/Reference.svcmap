@@ -19,11 +19,11 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.208.38.157:8021/TOSServices.asmx" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://localhost:3360/" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="TOSServices1.disco" MetadataType="Disco" ID="813d9112-3878-4976-b52d-05d98c0621e1" SourceId="1" SourceUrl="http://10.208.38.157:8021/TOSServices.asmx?disco" />
-    <MetadataFile FileName="TOSServices1.wsdl" MetadataType="Wsdl" ID="0fb98b4e-968c-4e1b-a258-9dd465d7f0bb" SourceId="1" SourceUrl="http://10.208.38.157:8021/TOSServices.asmx?wsdl" />
+    <MetadataFile FileName="TOSServices1.wsdl" MetadataType="Wsdl" ID="9ba40c99-3d41-46ee-bb85-a21de1190915" SourceId="1" SourceUrl="http://localhost:3360/TOSServices.asmx?wsdl" />
+    <MetadataFile FileName="TOSServices1.disco" MetadataType="Disco" ID="5e0490a7-4259-4bca-8b5a-700d5dcf16e7" SourceId="1" SourceUrl="http://localhost:3360/TOSServices.asmx?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

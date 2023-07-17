@@ -2,34 +2,281 @@
 <wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
-      <s:element name="DeleteProductionBreak">
+      <s:element name="GetJsonHelpDocument">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objProductionBreak" type="tns:ProductionBreak" />
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:complexType name="ProductionBreak">
+      <s:element name="GetJsonHelpDocumentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonHelpDocumentResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonGetHelpDocumentlist">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonGetHelpDocumentlistResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonGetHelpDocumentlistResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveHelpDocument">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objHelp" type="tns:HelpDocument" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="HelpDocument">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="strRollID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DocID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strFileName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsActive" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ModifiedAt" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveHelpDocumentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveHelpDocumentResult" type="tns:ResultData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResultData">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Status" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdOut" type="s:long" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetJsonMemoDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonMemoDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonMemoDetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonWBSId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonWBSIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonWBSIdResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonMemoBalanceDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MemoNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonMemoBalanceDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonMemoBalanceDetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMemoDetailsList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMemoDetailsListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMemoDetailsListResult" type="tns:ArrayOfMemoDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfMemoDetails">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="MemoDetails" nillable="true" type="tns:MemoDetails" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MemoDetails">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="MemoNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MemoBalance" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetJsonBalancMemoNumber">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonBalancMemoNumberResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonBalancMemoNumberResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonBalancMemoNumberList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonBalancMemoNumberListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonBalancMemoNumberListResult" type="tns:ArrayOfMemoDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonMemoTransfer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FromMemoNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ToMemoNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonMemoTransferResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonMemoTransferResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonNewMemoTransfer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FromMemoNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FromWBSid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ToMemoNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ToWBSId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TransferAmount" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TransferNote" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonNewMemoTransferResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonNewMemoTransferResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonPostingRetrigger">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Type" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Legalentity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Userid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonPostingRetriggerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonPostingRetriggerResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveEmpLeaveDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objEmpLeaveDetails" type="tns:EmpLeaveDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EmpLeaveDetails">
         <s:sequence>
           <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
           <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="IsPB" type="s:boolean" />
-          <s:element minOccurs="1" maxOccurs="1" name="Date" type="s:dateTime" />
-          <s:element minOccurs="1" maxOccurs="1" name="Fromdate" type="s:dateTime" />
-          <s:element minOccurs="1" maxOccurs="1" name="Todate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="LeaveDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="strLeaveType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="strFirstSession" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="strSecondSession" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="strReason" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
           <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
         </s:sequence>
       </s:complexType>
-      <s:element name="DeleteProductionBreakResponse">
+      <s:element name="SaveEmpLeaveDetailsResponse">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="DeleteProductionBreakResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="SaveEmpLeaveDetailsResult" type="tns:ResultData" />
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="GetJsonEmpShiftDetails">
+      <s:element name="DeleteEmpLeaveDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objEmpLeaveDetails" type="tns:EmpLeaveDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEmpLeaveDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteEmpLeaveDetailsResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonEmpBusinessTripDetails">
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="EmpId" type="s:string" />
@@ -49,6 +296,393 @@
           <s:element minOccurs="1" maxOccurs="1" name="SectionId" type="s:int" />
         </s:sequence>
       </s:complexType>
+      <s:element name="GetJsonEmpBusinessTripDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonEmpBusinessTripDetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpBusinessTripDetailsList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpBusinessTripDetailsListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEmpBusinessTripDetailsListResult" type="tns:ArrayOfEmpBusinessTripDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfEmpBusinessTripDetails">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="EmpBusinessTripDetails" nillable="true" type="tns:EmpBusinessTripDetails" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EmpBusinessTripDetails">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FromDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ToDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="strRemarks" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveEmpBusinessTripDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objEmpBusinessTripDetails" type="tns:EmpBusinessTripDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveEmpBusinessTripDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveEmpBusinessTripDetailsResult" type="tns:ResultData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEmpBusinessTripDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objEmpBusinessTripDetails" type="tns:EmpBusinessTripDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEmpBusinessTripDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteEmpBusinessTripDetailsResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonEmpeSwipeDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmpId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="omis" type="tns:OMIS" />
+            <s:element minOccurs="0" maxOccurs="1" name="Fromdate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Todate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonEmpeSwipeDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonEmpeSwipeDetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpeSwipeDetailsList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpeSwipeDetailsListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEmpeSwipeDetailsListResult" type="tns:ArrayOfEmpeSwipeDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfEmpeSwipeDetails">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="EmpeSwipeDetails" nillable="true" type="tns:EmpeSwipeDetails" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EmpeSwipeDetails">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="eSwipeDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="eSwipeTypeId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strCategory" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="StartTime" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="EndTime" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="strReason" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveEmpeSwipeDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objEmpeSwipeDetails" type="tns:EmpeSwipeDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveEmpeSwipeDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveEmpeSwipeDetailsResult" type="tns:ResultData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEmpeSwipeDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objEmpeSwipeDetails" type="tns:EmpeSwipeDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEmpeSwipeDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteEmpeSwipeDetailsResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonEmpOvertimeDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Empid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="omis" type="tns:OMIS" />
+            <s:element minOccurs="0" maxOccurs="1" name="Fromdate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Todate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonEmpOvertimeDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonEmpOvertimeDetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpOvertimeDetailsList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpOvertimeDetailsListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEmpOvertimeDetailsListResult" type="tns:ArrayOfEmpOvertimeDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfEmpOvertimeDetails">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="EmpOvertimeDetails" nillable="true" type="tns:EmpOvertimeDetails" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EmpOvertimeDetails">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="OvertimeDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="OTGroupID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="OTTypeID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="StartTime" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="EndTime" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="strReason" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveEmpOvertimeDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objEmpOvertimeDetails" type="tns:EmpOvertimeDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveEmpOvertimeDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveEmpOvertimeDetailsResult" type="tns:ResultData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEmpOvertimeDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objEmpOvertimeDetails" type="tns:EmpOvertimeDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEmpOvertimeDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteEmpOvertimeDetailsResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonEMPShiftExtend">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmpId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="omis" type="tns:OMIS" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonEMPShiftExtendResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonEMPShiftExtendResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEMPShiftExtendList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEMPShiftExtendListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEMPShiftExtendListResult" type="tns:ArrayOfEMPShiftExtend" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfEMPShiftExtend">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="EMPShiftExtend" nillable="true" type="tns:EMPShiftExtend" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EMPShiftExtend">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ShiftExtendDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ShiftRotate" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="RotateDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsActive" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveEMPShiftExtend">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objEMPShiftExtend" type="tns:EMPShiftExtend" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveEMPShiftExtendResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveEMPShiftExtendResult" type="tns:ResultData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEMPShiftExtend">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objEMPShiftExtend" type="tns:EMPShiftExtend" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEMPShiftExtendResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteEMPShiftExtendResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonProductionBreak">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmpId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="omis" type="tns:OMIS" />
+            <s:element minOccurs="0" maxOccurs="1" name="Fromdate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Todate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonProductionBreakResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJsonProductionBreakResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProductionBreakList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProductionBreakListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProductionBreakListResult" type="tns:ArrayOfProductionBreak" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfProductionBreak">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ProductionBreak" nillable="true" type="tns:ProductionBreak" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ProductionBreak">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsPB" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="Date" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Fromdate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Todate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="strReason" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveProductionBreak">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objProductionBreak" type="tns:ProductionBreak" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveProductionBreakResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveProductionBreakResult" type="tns:ResultData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteProductionBreak">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objProductionBreak" type="tns:ProductionBreak" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteProductionBreakResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteProductionBreakResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJsonEmpShiftDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmpId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="omis" type="tns:OMIS" />
+            <s:element minOccurs="0" maxOccurs="1" name="Fromdate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Todate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="GetJsonEmpShiftDetailsResponse">
         <s:complexType>
           <s:sequence>
@@ -102,12 +736,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:complexType name="ResultData">
-        <s:sequence>
-          <s:element minOccurs="1" maxOccurs="1" name="Status" type="s:boolean" />
-          <s:element minOccurs="1" maxOccurs="1" name="IdOut" type="s:long" />
-        </s:sequence>
-      </s:complexType>
       <s:element name="DeleteEmpShiftDetails">
         <s:complexType>
           <s:sequence>
@@ -880,58 +1508,6 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="GetJsonGetRoleResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonHelpDocument">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonHelpDocumentResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetJsonHelpDocumentResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonGetHelpDocumentlist">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonGetHelpDocumentlistResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetJsonGetHelpDocumentlistResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="SaveHelpDocument">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objHelp" type="tns:HelpDocument" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="HelpDocument">
-        <s:sequence>
-          <s:element minOccurs="1" maxOccurs="1" name="strRollID" type="s:int" />
-          <s:element minOccurs="1" maxOccurs="1" name="DocID" type="s:int" />
-          <s:element minOccurs="0" maxOccurs="1" name="strFileName" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="IsActive" type="s:boolean" />
-          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="ModifiedAt" type="s:string" />
-        </s:sequence>
-      </s:complexType>
-      <s:element name="SaveHelpDocumentResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="SaveHelpDocumentResult" type="tns:ResultData" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -2068,409 +2644,206 @@
           <s:element minOccurs="0" maxOccurs="unbounded" name="EmpLeaveDetails" nillable="true" type="tns:EmpLeaveDetails" />
         </s:sequence>
       </s:complexType>
-      <s:complexType name="EmpLeaveDetails">
-        <s:sequence>
-          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
-          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="LeaveDate" type="s:dateTime" />
-          <s:element minOccurs="0" maxOccurs="1" name="strLeaveType" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="strFirstSession" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="strSecondSession" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="strReason" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
-        </s:sequence>
-      </s:complexType>
-      <s:element name="SaveEmpLeaveDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objEmpLeaveDetails" type="tns:EmpLeaveDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="SaveEmpLeaveDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="SaveEmpLeaveDetailsResult" type="tns:ResultData" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteEmpLeaveDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objEmpLeaveDetails" type="tns:EmpLeaveDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteEmpLeaveDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="DeleteEmpLeaveDetailsResult" type="s:boolean" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonEmpBusinessTripDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="EmpId" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="omis" type="tns:OMIS" />
-            <s:element minOccurs="0" maxOccurs="1" name="Fromdate" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="Todate" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonEmpBusinessTripDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetJsonEmpBusinessTripDetailsResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetEmpBusinessTripDetailsList">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetEmpBusinessTripDetailsListResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetEmpBusinessTripDetailsListResult" type="tns:ArrayOfEmpBusinessTripDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="ArrayOfEmpBusinessTripDetails">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="EmpBusinessTripDetails" nillable="true" type="tns:EmpBusinessTripDetails" />
-        </s:sequence>
-      </s:complexType>
-      <s:complexType name="EmpBusinessTripDetails">
-        <s:sequence>
-          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
-          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="FromDate" type="s:dateTime" />
-          <s:element minOccurs="1" maxOccurs="1" name="ToDate" type="s:dateTime" />
-          <s:element minOccurs="0" maxOccurs="1" name="strRemarks" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
-        </s:sequence>
-      </s:complexType>
-      <s:element name="SaveEmpBusinessTripDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objEmpBusinessTripDetails" type="tns:EmpBusinessTripDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="SaveEmpBusinessTripDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="SaveEmpBusinessTripDetailsResult" type="tns:ResultData" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteEmpBusinessTripDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objEmpBusinessTripDetails" type="tns:EmpBusinessTripDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteEmpBusinessTripDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="DeleteEmpBusinessTripDetailsResult" type="s:boolean" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonEmpeSwipeDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="EmpId" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="omis" type="tns:OMIS" />
-            <s:element minOccurs="0" maxOccurs="1" name="Fromdate" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="Todate" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonEmpeSwipeDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetJsonEmpeSwipeDetailsResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetEmpeSwipeDetailsList">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetEmpeSwipeDetailsListResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetEmpeSwipeDetailsListResult" type="tns:ArrayOfEmpeSwipeDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="ArrayOfEmpeSwipeDetails">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="EmpeSwipeDetails" nillable="true" type="tns:EmpeSwipeDetails" />
-        </s:sequence>
-      </s:complexType>
-      <s:complexType name="EmpeSwipeDetails">
-        <s:sequence>
-          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
-          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="eSwipeDate" type="s:dateTime" />
-          <s:element minOccurs="1" maxOccurs="1" name="eSwipeTypeId" type="s:int" />
-          <s:element minOccurs="0" maxOccurs="1" name="strCategory" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="StartTime" type="s:dateTime" />
-          <s:element minOccurs="1" maxOccurs="1" name="EndTime" type="s:dateTime" />
-          <s:element minOccurs="0" maxOccurs="1" name="strReason" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
-        </s:sequence>
-      </s:complexType>
-      <s:element name="SaveEmpeSwipeDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objEmpeSwipeDetails" type="tns:EmpeSwipeDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="SaveEmpeSwipeDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="SaveEmpeSwipeDetailsResult" type="tns:ResultData" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteEmpeSwipeDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objEmpeSwipeDetails" type="tns:EmpeSwipeDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteEmpeSwipeDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="DeleteEmpeSwipeDetailsResult" type="s:boolean" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonEmpOvertimeDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="Empid" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="omis" type="tns:OMIS" />
-            <s:element minOccurs="0" maxOccurs="1" name="Fromdate" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="Todate" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonEmpOvertimeDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetJsonEmpOvertimeDetailsResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetEmpOvertimeDetailsList">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetEmpOvertimeDetailsListResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetEmpOvertimeDetailsListResult" type="tns:ArrayOfEmpOvertimeDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="ArrayOfEmpOvertimeDetails">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="EmpOvertimeDetails" nillable="true" type="tns:EmpOvertimeDetails" />
-        </s:sequence>
-      </s:complexType>
-      <s:complexType name="EmpOvertimeDetails">
-        <s:sequence>
-          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
-          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="OvertimeDate" type="s:dateTime" />
-          <s:element minOccurs="1" maxOccurs="1" name="OTGroupID" type="s:int" />
-          <s:element minOccurs="1" maxOccurs="1" name="OTTypeID" type="s:int" />
-          <s:element minOccurs="1" maxOccurs="1" name="StartTime" type="s:dateTime" />
-          <s:element minOccurs="1" maxOccurs="1" name="EndTime" type="s:dateTime" />
-          <s:element minOccurs="0" maxOccurs="1" name="strReason" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
-        </s:sequence>
-      </s:complexType>
-      <s:element name="SaveEmpOvertimeDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objEmpOvertimeDetails" type="tns:EmpOvertimeDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="SaveEmpOvertimeDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="SaveEmpOvertimeDetailsResult" type="tns:ResultData" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteEmpOvertimeDetails">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objEmpOvertimeDetails" type="tns:EmpOvertimeDetails" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteEmpOvertimeDetailsResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="DeleteEmpOvertimeDetailsResult" type="s:boolean" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonEMPShiftExtend">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="EmpId" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="omis" type="tns:OMIS" />
-            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonEMPShiftExtendResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetJsonEMPShiftExtendResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetEMPShiftExtendList">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetEMPShiftExtendListResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetEMPShiftExtendListResult" type="tns:ArrayOfEMPShiftExtend" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="ArrayOfEMPShiftExtend">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="EMPShiftExtend" nillable="true" type="tns:EMPShiftExtend" />
-        </s:sequence>
-      </s:complexType>
-      <s:complexType name="EMPShiftExtend">
-        <s:sequence>
-          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
-          <s:element minOccurs="0" maxOccurs="1" name="strEmpid" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="ShiftExtendDate" type="s:dateTime" />
-          <s:element minOccurs="1" maxOccurs="1" name="ShiftRotate" type="s:boolean" />
-          <s:element minOccurs="1" maxOccurs="1" name="RotateDate" type="s:dateTime" />
-          <s:element minOccurs="1" maxOccurs="1" name="IsActive" type="s:boolean" />
-          <s:element minOccurs="1" maxOccurs="1" name="ModifiedAt" type="s:dateTime" />
-          <s:element minOccurs="0" maxOccurs="1" name="strModifiedBy" type="s:string" />
-        </s:sequence>
-      </s:complexType>
-      <s:element name="SaveEMPShiftExtend">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objEMPShiftExtend" type="tns:EMPShiftExtend" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="SaveEMPShiftExtendResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="SaveEMPShiftExtendResult" type="tns:ResultData" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteEMPShiftExtend">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objEMPShiftExtend" type="tns:EMPShiftExtend" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteEMPShiftExtendResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="DeleteEMPShiftExtendResult" type="s:boolean" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonProductionBreak">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="EmpId" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="omis" type="tns:OMIS" />
-            <s:element minOccurs="0" maxOccurs="1" name="Fromdate" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="Todate" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetJsonProductionBreakResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetJsonProductionBreakResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetProductionBreakList">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetProductionBreakListResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetProductionBreakListResult" type="tns:ArrayOfProductionBreak" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="ArrayOfProductionBreak">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="ProductionBreak" nillable="true" type="tns:ProductionBreak" />
-        </s:sequence>
-      </s:complexType>
-      <s:element name="SaveProductionBreak">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="objProductionBreak" type="tns:ProductionBreak" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="SaveProductionBreakResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="SaveProductionBreakResult" type="tns:ResultData" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
     </s:schema>
   </wsdl:types>
+  <wsdl:message name="GetJsonHelpDocumentSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonHelpDocument" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonHelpDocumentSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonHelpDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonGetHelpDocumentlistSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonGetHelpDocumentlist" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonGetHelpDocumentlistSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonGetHelpDocumentlistResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveHelpDocumentSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveHelpDocument" />
+  </wsdl:message>
+  <wsdl:message name="SaveHelpDocumentSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveHelpDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonMemoDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonMemoDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonMemoDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonMemoDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonWBSIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonWBSId" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonWBSIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonWBSIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonMemoBalanceDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonMemoBalanceDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonMemoBalanceDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonMemoBalanceDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMemoDetailsListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMemoDetailsList" />
+  </wsdl:message>
+  <wsdl:message name="GetMemoDetailsListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMemoDetailsListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonBalancMemoNumberSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonBalancMemoNumber" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonBalancMemoNumberSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonBalancMemoNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonBalancMemoNumberListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonBalancMemoNumberList" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonBalancMemoNumberListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonBalancMemoNumberListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonMemoTransferSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonMemoTransfer" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonMemoTransferSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonMemoTransferResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonNewMemoTransferSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonNewMemoTransfer" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonNewMemoTransferSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonNewMemoTransferResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonPostingRetriggerSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonPostingRetrigger" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonPostingRetriggerSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonPostingRetriggerResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveEmpLeaveDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveEmpLeaveDetails" />
+  </wsdl:message>
+  <wsdl:message name="SaveEmpLeaveDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveEmpLeaveDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEmpLeaveDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteEmpLeaveDetails" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEmpLeaveDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteEmpLeaveDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonEmpBusinessTripDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonEmpBusinessTripDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonEmpBusinessTripDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonEmpBusinessTripDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpBusinessTripDetailsListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEmpBusinessTripDetailsList" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpBusinessTripDetailsListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEmpBusinessTripDetailsListResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveEmpBusinessTripDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveEmpBusinessTripDetails" />
+  </wsdl:message>
+  <wsdl:message name="SaveEmpBusinessTripDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveEmpBusinessTripDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEmpBusinessTripDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteEmpBusinessTripDetails" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEmpBusinessTripDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteEmpBusinessTripDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonEmpeSwipeDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonEmpeSwipeDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonEmpeSwipeDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonEmpeSwipeDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpeSwipeDetailsListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEmpeSwipeDetailsList" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpeSwipeDetailsListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEmpeSwipeDetailsListResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveEmpeSwipeDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveEmpeSwipeDetails" />
+  </wsdl:message>
+  <wsdl:message name="SaveEmpeSwipeDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveEmpeSwipeDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEmpeSwipeDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteEmpeSwipeDetails" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEmpeSwipeDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteEmpeSwipeDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonEmpOvertimeDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonEmpOvertimeDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonEmpOvertimeDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonEmpOvertimeDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpOvertimeDetailsListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEmpOvertimeDetailsList" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpOvertimeDetailsListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEmpOvertimeDetailsListResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveEmpOvertimeDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveEmpOvertimeDetails" />
+  </wsdl:message>
+  <wsdl:message name="SaveEmpOvertimeDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveEmpOvertimeDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEmpOvertimeDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteEmpOvertimeDetails" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEmpOvertimeDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteEmpOvertimeDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonEMPShiftExtendSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonEMPShiftExtend" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonEMPShiftExtendSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonEMPShiftExtendResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEMPShiftExtendListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEMPShiftExtendList" />
+  </wsdl:message>
+  <wsdl:message name="GetEMPShiftExtendListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEMPShiftExtendListResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveEMPShiftExtendSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveEMPShiftExtend" />
+  </wsdl:message>
+  <wsdl:message name="SaveEMPShiftExtendSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveEMPShiftExtendResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEMPShiftExtendSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteEMPShiftExtend" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEMPShiftExtendSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteEMPShiftExtendResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonProductionBreakSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJsonProductionBreak" />
+  </wsdl:message>
+  <wsdl:message name="GetJsonProductionBreakSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJsonProductionBreakResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProductionBreakListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProductionBreakList" />
+  </wsdl:message>
+  <wsdl:message name="GetProductionBreakListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProductionBreakListResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveProductionBreakSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveProductionBreak" />
+  </wsdl:message>
+  <wsdl:message name="SaveProductionBreakSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveProductionBreakResponse" />
+  </wsdl:message>
   <wsdl:message name="DeleteProductionBreakSoapIn">
     <wsdl:part name="parameters" element="tns:DeleteProductionBreak" />
   </wsdl:message>
@@ -2728,24 +3101,6 @@
   </wsdl:message>
   <wsdl:message name="GetJsonGetRoleSoapOut">
     <wsdl:part name="parameters" element="tns:GetJsonGetRoleResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonHelpDocumentSoapIn">
-    <wsdl:part name="parameters" element="tns:GetJsonHelpDocument" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonHelpDocumentSoapOut">
-    <wsdl:part name="parameters" element="tns:GetJsonHelpDocumentResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonGetHelpDocumentlistSoapIn">
-    <wsdl:part name="parameters" element="tns:GetJsonGetHelpDocumentlist" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonGetHelpDocumentlistSoapOut">
-    <wsdl:part name="parameters" element="tns:GetJsonGetHelpDocumentlistResponse" />
-  </wsdl:message>
-  <wsdl:message name="SaveHelpDocumentSoapIn">
-    <wsdl:part name="parameters" element="tns:SaveHelpDocument" />
-  </wsdl:message>
-  <wsdl:message name="SaveHelpDocumentSoapOut">
-    <wsdl:part name="parameters" element="tns:SaveHelpDocumentResponse" />
   </wsdl:message>
   <wsdl:message name="SaveErrorLogSoapIn">
     <wsdl:part name="parameters" element="tns:SaveErrorLog" />
@@ -3119,133 +3474,139 @@
   <wsdl:message name="GetEmpLeaveDetailsListSoapOut">
     <wsdl:part name="parameters" element="tns:GetEmpLeaveDetailsListResponse" />
   </wsdl:message>
-  <wsdl:message name="SaveEmpLeaveDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:SaveEmpLeaveDetails" />
-  </wsdl:message>
-  <wsdl:message name="SaveEmpLeaveDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:SaveEmpLeaveDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="DeleteEmpLeaveDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:DeleteEmpLeaveDetails" />
-  </wsdl:message>
-  <wsdl:message name="DeleteEmpLeaveDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:DeleteEmpLeaveDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonEmpBusinessTripDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:GetJsonEmpBusinessTripDetails" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonEmpBusinessTripDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:GetJsonEmpBusinessTripDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetEmpBusinessTripDetailsListSoapIn">
-    <wsdl:part name="parameters" element="tns:GetEmpBusinessTripDetailsList" />
-  </wsdl:message>
-  <wsdl:message name="GetEmpBusinessTripDetailsListSoapOut">
-    <wsdl:part name="parameters" element="tns:GetEmpBusinessTripDetailsListResponse" />
-  </wsdl:message>
-  <wsdl:message name="SaveEmpBusinessTripDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:SaveEmpBusinessTripDetails" />
-  </wsdl:message>
-  <wsdl:message name="SaveEmpBusinessTripDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:SaveEmpBusinessTripDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="DeleteEmpBusinessTripDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:DeleteEmpBusinessTripDetails" />
-  </wsdl:message>
-  <wsdl:message name="DeleteEmpBusinessTripDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:DeleteEmpBusinessTripDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonEmpeSwipeDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:GetJsonEmpeSwipeDetails" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonEmpeSwipeDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:GetJsonEmpeSwipeDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetEmpeSwipeDetailsListSoapIn">
-    <wsdl:part name="parameters" element="tns:GetEmpeSwipeDetailsList" />
-  </wsdl:message>
-  <wsdl:message name="GetEmpeSwipeDetailsListSoapOut">
-    <wsdl:part name="parameters" element="tns:GetEmpeSwipeDetailsListResponse" />
-  </wsdl:message>
-  <wsdl:message name="SaveEmpeSwipeDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:SaveEmpeSwipeDetails" />
-  </wsdl:message>
-  <wsdl:message name="SaveEmpeSwipeDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:SaveEmpeSwipeDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="DeleteEmpeSwipeDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:DeleteEmpeSwipeDetails" />
-  </wsdl:message>
-  <wsdl:message name="DeleteEmpeSwipeDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:DeleteEmpeSwipeDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonEmpOvertimeDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:GetJsonEmpOvertimeDetails" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonEmpOvertimeDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:GetJsonEmpOvertimeDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetEmpOvertimeDetailsListSoapIn">
-    <wsdl:part name="parameters" element="tns:GetEmpOvertimeDetailsList" />
-  </wsdl:message>
-  <wsdl:message name="GetEmpOvertimeDetailsListSoapOut">
-    <wsdl:part name="parameters" element="tns:GetEmpOvertimeDetailsListResponse" />
-  </wsdl:message>
-  <wsdl:message name="SaveEmpOvertimeDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:SaveEmpOvertimeDetails" />
-  </wsdl:message>
-  <wsdl:message name="SaveEmpOvertimeDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:SaveEmpOvertimeDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="DeleteEmpOvertimeDetailsSoapIn">
-    <wsdl:part name="parameters" element="tns:DeleteEmpOvertimeDetails" />
-  </wsdl:message>
-  <wsdl:message name="DeleteEmpOvertimeDetailsSoapOut">
-    <wsdl:part name="parameters" element="tns:DeleteEmpOvertimeDetailsResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonEMPShiftExtendSoapIn">
-    <wsdl:part name="parameters" element="tns:GetJsonEMPShiftExtend" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonEMPShiftExtendSoapOut">
-    <wsdl:part name="parameters" element="tns:GetJsonEMPShiftExtendResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetEMPShiftExtendListSoapIn">
-    <wsdl:part name="parameters" element="tns:GetEMPShiftExtendList" />
-  </wsdl:message>
-  <wsdl:message name="GetEMPShiftExtendListSoapOut">
-    <wsdl:part name="parameters" element="tns:GetEMPShiftExtendListResponse" />
-  </wsdl:message>
-  <wsdl:message name="SaveEMPShiftExtendSoapIn">
-    <wsdl:part name="parameters" element="tns:SaveEMPShiftExtend" />
-  </wsdl:message>
-  <wsdl:message name="SaveEMPShiftExtendSoapOut">
-    <wsdl:part name="parameters" element="tns:SaveEMPShiftExtendResponse" />
-  </wsdl:message>
-  <wsdl:message name="DeleteEMPShiftExtendSoapIn">
-    <wsdl:part name="parameters" element="tns:DeleteEMPShiftExtend" />
-  </wsdl:message>
-  <wsdl:message name="DeleteEMPShiftExtendSoapOut">
-    <wsdl:part name="parameters" element="tns:DeleteEMPShiftExtendResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonProductionBreakSoapIn">
-    <wsdl:part name="parameters" element="tns:GetJsonProductionBreak" />
-  </wsdl:message>
-  <wsdl:message name="GetJsonProductionBreakSoapOut">
-    <wsdl:part name="parameters" element="tns:GetJsonProductionBreakResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetProductionBreakListSoapIn">
-    <wsdl:part name="parameters" element="tns:GetProductionBreakList" />
-  </wsdl:message>
-  <wsdl:message name="GetProductionBreakListSoapOut">
-    <wsdl:part name="parameters" element="tns:GetProductionBreakListResponse" />
-  </wsdl:message>
-  <wsdl:message name="SaveProductionBreakSoapIn">
-    <wsdl:part name="parameters" element="tns:SaveProductionBreak" />
-  </wsdl:message>
-  <wsdl:message name="SaveProductionBreakSoapOut">
-    <wsdl:part name="parameters" element="tns:SaveProductionBreakResponse" />
-  </wsdl:message>
   <wsdl:portType name="TOSServicesSoap">
+    <wsdl:operation name="GetJsonHelpDocument">
+      <wsdl:input message="tns:GetJsonHelpDocumentSoapIn" />
+      <wsdl:output message="tns:GetJsonHelpDocumentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonGetHelpDocumentlist">
+      <wsdl:input message="tns:GetJsonGetHelpDocumentlistSoapIn" />
+      <wsdl:output message="tns:GetJsonGetHelpDocumentlistSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveHelpDocument">
+      <wsdl:input message="tns:SaveHelpDocumentSoapIn" />
+      <wsdl:output message="tns:SaveHelpDocumentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonMemoDetails">
+      <wsdl:input message="tns:GetJsonMemoDetailsSoapIn" />
+      <wsdl:output message="tns:GetJsonMemoDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonWBSId">
+      <wsdl:input message="tns:GetJsonWBSIdSoapIn" />
+      <wsdl:output message="tns:GetJsonWBSIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonMemoBalanceDetails">
+      <wsdl:input message="tns:GetJsonMemoBalanceDetailsSoapIn" />
+      <wsdl:output message="tns:GetJsonMemoBalanceDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMemoDetailsList">
+      <wsdl:input message="tns:GetMemoDetailsListSoapIn" />
+      <wsdl:output message="tns:GetMemoDetailsListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonBalancMemoNumber">
+      <wsdl:input message="tns:GetJsonBalancMemoNumberSoapIn" />
+      <wsdl:output message="tns:GetJsonBalancMemoNumberSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonBalancMemoNumberList">
+      <wsdl:input message="tns:GetJsonBalancMemoNumberListSoapIn" />
+      <wsdl:output message="tns:GetJsonBalancMemoNumberListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonMemoTransfer">
+      <wsdl:input message="tns:GetJsonMemoTransferSoapIn" />
+      <wsdl:output message="tns:GetJsonMemoTransferSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonNewMemoTransfer">
+      <wsdl:input message="tns:GetJsonNewMemoTransferSoapIn" />
+      <wsdl:output message="tns:GetJsonNewMemoTransferSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonPostingRetrigger">
+      <wsdl:input message="tns:GetJsonPostingRetriggerSoapIn" />
+      <wsdl:output message="tns:GetJsonPostingRetriggerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpLeaveDetails">
+      <wsdl:input message="tns:SaveEmpLeaveDetailsSoapIn" />
+      <wsdl:output message="tns:SaveEmpLeaveDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpLeaveDetails">
+      <wsdl:input message="tns:DeleteEmpLeaveDetailsSoapIn" />
+      <wsdl:output message="tns:DeleteEmpLeaveDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEmpBusinessTripDetails">
+      <wsdl:input message="tns:GetJsonEmpBusinessTripDetailsSoapIn" />
+      <wsdl:output message="tns:GetJsonEmpBusinessTripDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpBusinessTripDetailsList">
+      <wsdl:input message="tns:GetEmpBusinessTripDetailsListSoapIn" />
+      <wsdl:output message="tns:GetEmpBusinessTripDetailsListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpBusinessTripDetails">
+      <wsdl:input message="tns:SaveEmpBusinessTripDetailsSoapIn" />
+      <wsdl:output message="tns:SaveEmpBusinessTripDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpBusinessTripDetails">
+      <wsdl:input message="tns:DeleteEmpBusinessTripDetailsSoapIn" />
+      <wsdl:output message="tns:DeleteEmpBusinessTripDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEmpeSwipeDetails">
+      <wsdl:input message="tns:GetJsonEmpeSwipeDetailsSoapIn" />
+      <wsdl:output message="tns:GetJsonEmpeSwipeDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpeSwipeDetailsList">
+      <wsdl:input message="tns:GetEmpeSwipeDetailsListSoapIn" />
+      <wsdl:output message="tns:GetEmpeSwipeDetailsListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpeSwipeDetails">
+      <wsdl:input message="tns:SaveEmpeSwipeDetailsSoapIn" />
+      <wsdl:output message="tns:SaveEmpeSwipeDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpeSwipeDetails">
+      <wsdl:input message="tns:DeleteEmpeSwipeDetailsSoapIn" />
+      <wsdl:output message="tns:DeleteEmpeSwipeDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEmpOvertimeDetails">
+      <wsdl:input message="tns:GetJsonEmpOvertimeDetailsSoapIn" />
+      <wsdl:output message="tns:GetJsonEmpOvertimeDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpOvertimeDetailsList">
+      <wsdl:input message="tns:GetEmpOvertimeDetailsListSoapIn" />
+      <wsdl:output message="tns:GetEmpOvertimeDetailsListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpOvertimeDetails">
+      <wsdl:input message="tns:SaveEmpOvertimeDetailsSoapIn" />
+      <wsdl:output message="tns:SaveEmpOvertimeDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpOvertimeDetails">
+      <wsdl:input message="tns:DeleteEmpOvertimeDetailsSoapIn" />
+      <wsdl:output message="tns:DeleteEmpOvertimeDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEMPShiftExtend">
+      <wsdl:input message="tns:GetJsonEMPShiftExtendSoapIn" />
+      <wsdl:output message="tns:GetJsonEMPShiftExtendSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEMPShiftExtendList">
+      <wsdl:input message="tns:GetEMPShiftExtendListSoapIn" />
+      <wsdl:output message="tns:GetEMPShiftExtendListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveEMPShiftExtend">
+      <wsdl:input message="tns:SaveEMPShiftExtendSoapIn" />
+      <wsdl:output message="tns:SaveEMPShiftExtendSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEMPShiftExtend">
+      <wsdl:input message="tns:DeleteEMPShiftExtendSoapIn" />
+      <wsdl:output message="tns:DeleteEMPShiftExtendSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonProductionBreak">
+      <wsdl:input message="tns:GetJsonProductionBreakSoapIn" />
+      <wsdl:output message="tns:GetJsonProductionBreakSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProductionBreakList">
+      <wsdl:input message="tns:GetProductionBreakListSoapIn" />
+      <wsdl:output message="tns:GetProductionBreakListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveProductionBreak">
+      <wsdl:input message="tns:SaveProductionBreakSoapIn" />
+      <wsdl:output message="tns:SaveProductionBreakSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="DeleteProductionBreak">
       <wsdl:input message="tns:DeleteProductionBreakSoapIn" />
       <wsdl:output message="tns:DeleteProductionBreakSoapOut" />
@@ -3417,18 +3778,6 @@
     <wsdl:operation name="GetJsonGetRole">
       <wsdl:input message="tns:GetJsonGetRoleSoapIn" />
       <wsdl:output message="tns:GetJsonGetRoleSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonHelpDocument">
-      <wsdl:input message="tns:GetJsonHelpDocumentSoapIn" />
-      <wsdl:output message="tns:GetJsonHelpDocumentSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonGetHelpDocumentlist">
-      <wsdl:input message="tns:GetJsonGetHelpDocumentlistSoapIn" />
-      <wsdl:output message="tns:GetJsonGetHelpDocumentlistSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="SaveHelpDocument">
-      <wsdl:input message="tns:SaveHelpDocumentSoapIn" />
-      <wsdl:output message="tns:SaveHelpDocumentSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="SaveErrorLog">
       <wsdl:input message="tns:SaveErrorLogSoapIn" />
@@ -3678,93 +4027,306 @@
       <wsdl:input message="tns:GetEmpLeaveDetailsListSoapIn" />
       <wsdl:output message="tns:GetEmpLeaveDetailsListSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="SaveEmpLeaveDetails">
-      <wsdl:input message="tns:SaveEmpLeaveDetailsSoapIn" />
-      <wsdl:output message="tns:SaveEmpLeaveDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpLeaveDetails">
-      <wsdl:input message="tns:DeleteEmpLeaveDetailsSoapIn" />
-      <wsdl:output message="tns:DeleteEmpLeaveDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEmpBusinessTripDetails">
-      <wsdl:input message="tns:GetJsonEmpBusinessTripDetailsSoapIn" />
-      <wsdl:output message="tns:GetJsonEmpBusinessTripDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetEmpBusinessTripDetailsList">
-      <wsdl:input message="tns:GetEmpBusinessTripDetailsListSoapIn" />
-      <wsdl:output message="tns:GetEmpBusinessTripDetailsListSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="SaveEmpBusinessTripDetails">
-      <wsdl:input message="tns:SaveEmpBusinessTripDetailsSoapIn" />
-      <wsdl:output message="tns:SaveEmpBusinessTripDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpBusinessTripDetails">
-      <wsdl:input message="tns:DeleteEmpBusinessTripDetailsSoapIn" />
-      <wsdl:output message="tns:DeleteEmpBusinessTripDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEmpeSwipeDetails">
-      <wsdl:input message="tns:GetJsonEmpeSwipeDetailsSoapIn" />
-      <wsdl:output message="tns:GetJsonEmpeSwipeDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetEmpeSwipeDetailsList">
-      <wsdl:input message="tns:GetEmpeSwipeDetailsListSoapIn" />
-      <wsdl:output message="tns:GetEmpeSwipeDetailsListSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="SaveEmpeSwipeDetails">
-      <wsdl:input message="tns:SaveEmpeSwipeDetailsSoapIn" />
-      <wsdl:output message="tns:SaveEmpeSwipeDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpeSwipeDetails">
-      <wsdl:input message="tns:DeleteEmpeSwipeDetailsSoapIn" />
-      <wsdl:output message="tns:DeleteEmpeSwipeDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEmpOvertimeDetails">
-      <wsdl:input message="tns:GetJsonEmpOvertimeDetailsSoapIn" />
-      <wsdl:output message="tns:GetJsonEmpOvertimeDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetEmpOvertimeDetailsList">
-      <wsdl:input message="tns:GetEmpOvertimeDetailsListSoapIn" />
-      <wsdl:output message="tns:GetEmpOvertimeDetailsListSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="SaveEmpOvertimeDetails">
-      <wsdl:input message="tns:SaveEmpOvertimeDetailsSoapIn" />
-      <wsdl:output message="tns:SaveEmpOvertimeDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpOvertimeDetails">
-      <wsdl:input message="tns:DeleteEmpOvertimeDetailsSoapIn" />
-      <wsdl:output message="tns:DeleteEmpOvertimeDetailsSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEMPShiftExtend">
-      <wsdl:input message="tns:GetJsonEMPShiftExtendSoapIn" />
-      <wsdl:output message="tns:GetJsonEMPShiftExtendSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetEMPShiftExtendList">
-      <wsdl:input message="tns:GetEMPShiftExtendListSoapIn" />
-      <wsdl:output message="tns:GetEMPShiftExtendListSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="SaveEMPShiftExtend">
-      <wsdl:input message="tns:SaveEMPShiftExtendSoapIn" />
-      <wsdl:output message="tns:SaveEMPShiftExtendSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEMPShiftExtend">
-      <wsdl:input message="tns:DeleteEMPShiftExtendSoapIn" />
-      <wsdl:output message="tns:DeleteEMPShiftExtendSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonProductionBreak">
-      <wsdl:input message="tns:GetJsonProductionBreakSoapIn" />
-      <wsdl:output message="tns:GetJsonProductionBreakSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetProductionBreakList">
-      <wsdl:input message="tns:GetProductionBreakListSoapIn" />
-      <wsdl:output message="tns:GetProductionBreakListSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="SaveProductionBreak">
-      <wsdl:input message="tns:SaveProductionBreakSoapIn" />
-      <wsdl:output message="tns:SaveProductionBreakSoapOut" />
-    </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="TOSServicesSoap" type="tns:TOSServicesSoap">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetJsonHelpDocument">
+      <soap:operation soapAction="http://tempuri.org/GetJsonHelpDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonGetHelpDocumentlist">
+      <soap:operation soapAction="http://tempuri.org/GetJsonGetHelpDocumentlist" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveHelpDocument">
+      <soap:operation soapAction="http://tempuri.org/SaveHelpDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonMemoDetails">
+      <soap:operation soapAction="http://tempuri.org/GetJsonMemoDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonWBSId">
+      <soap:operation soapAction="http://tempuri.org/GetJsonWBSId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonMemoBalanceDetails">
+      <soap:operation soapAction="http://tempuri.org/GetJsonMemoBalanceDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMemoDetailsList">
+      <soap:operation soapAction="http://tempuri.org/GetMemoDetailsList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonBalancMemoNumber">
+      <soap:operation soapAction="http://tempuri.org/GetJsonBalancMemoNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonBalancMemoNumberList">
+      <soap:operation soapAction="http://tempuri.org/GetJsonBalancMemoNumberList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonMemoTransfer">
+      <soap:operation soapAction="http://tempuri.org/GetJsonMemoTransfer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonNewMemoTransfer">
+      <soap:operation soapAction="http://tempuri.org/GetJsonNewMemoTransfer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonPostingRetrigger">
+      <soap:operation soapAction="http://tempuri.org/GetJsonPostingRetrigger" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpLeaveDetails">
+      <soap:operation soapAction="http://tempuri.org/SaveEmpLeaveDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpLeaveDetails">
+      <soap:operation soapAction="http://tempuri.org/DeleteEmpLeaveDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEmpBusinessTripDetails">
+      <soap:operation soapAction="http://tempuri.org/GetJsonEmpBusinessTripDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpBusinessTripDetailsList">
+      <soap:operation soapAction="http://tempuri.org/GetEmpBusinessTripDetailsList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpBusinessTripDetails">
+      <soap:operation soapAction="http://tempuri.org/SaveEmpBusinessTripDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpBusinessTripDetails">
+      <soap:operation soapAction="http://tempuri.org/DeleteEmpBusinessTripDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEmpeSwipeDetails">
+      <soap:operation soapAction="http://tempuri.org/GetJsonEmpeSwipeDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpeSwipeDetailsList">
+      <soap:operation soapAction="http://tempuri.org/GetEmpeSwipeDetailsList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpeSwipeDetails">
+      <soap:operation soapAction="http://tempuri.org/SaveEmpeSwipeDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpeSwipeDetails">
+      <soap:operation soapAction="http://tempuri.org/DeleteEmpeSwipeDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEmpOvertimeDetails">
+      <soap:operation soapAction="http://tempuri.org/GetJsonEmpOvertimeDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpOvertimeDetailsList">
+      <soap:operation soapAction="http://tempuri.org/GetEmpOvertimeDetailsList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpOvertimeDetails">
+      <soap:operation soapAction="http://tempuri.org/SaveEmpOvertimeDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpOvertimeDetails">
+      <soap:operation soapAction="http://tempuri.org/DeleteEmpOvertimeDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEMPShiftExtend">
+      <soap:operation soapAction="http://tempuri.org/GetJsonEMPShiftExtend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEMPShiftExtendList">
+      <soap:operation soapAction="http://tempuri.org/GetEMPShiftExtendList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveEMPShiftExtend">
+      <soap:operation soapAction="http://tempuri.org/SaveEMPShiftExtend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEMPShiftExtend">
+      <soap:operation soapAction="http://tempuri.org/DeleteEMPShiftExtend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonProductionBreak">
+      <soap:operation soapAction="http://tempuri.org/GetJsonProductionBreak" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProductionBreakList">
+      <soap:operation soapAction="http://tempuri.org/GetProductionBreakList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveProductionBreak">
+      <soap:operation soapAction="http://tempuri.org/SaveProductionBreak" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="DeleteProductionBreak">
       <soap:operation soapAction="http://tempuri.org/DeleteProductionBreak" style="document" />
       <wsdl:input>
@@ -4145,33 +4707,6 @@
     </wsdl:operation>
     <wsdl:operation name="GetJsonGetRole">
       <soap:operation soapAction="http://tempuri.org/GetJsonGetRole" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonHelpDocument">
-      <soap:operation soapAction="http://tempuri.org/GetJsonHelpDocument" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonGetHelpDocumentlist">
-      <soap:operation soapAction="http://tempuri.org/GetJsonGetHelpDocumentlist" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveHelpDocument">
-      <soap:operation soapAction="http://tempuri.org/SaveHelpDocument" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -4737,198 +5272,306 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="SaveEmpLeaveDetails">
-      <soap:operation soapAction="http://tempuri.org/SaveEmpLeaveDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpLeaveDetails">
-      <soap:operation soapAction="http://tempuri.org/DeleteEmpLeaveDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEmpBusinessTripDetails">
-      <soap:operation soapAction="http://tempuri.org/GetJsonEmpBusinessTripDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetEmpBusinessTripDetailsList">
-      <soap:operation soapAction="http://tempuri.org/GetEmpBusinessTripDetailsList" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveEmpBusinessTripDetails">
-      <soap:operation soapAction="http://tempuri.org/SaveEmpBusinessTripDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpBusinessTripDetails">
-      <soap:operation soapAction="http://tempuri.org/DeleteEmpBusinessTripDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEmpeSwipeDetails">
-      <soap:operation soapAction="http://tempuri.org/GetJsonEmpeSwipeDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetEmpeSwipeDetailsList">
-      <soap:operation soapAction="http://tempuri.org/GetEmpeSwipeDetailsList" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveEmpeSwipeDetails">
-      <soap:operation soapAction="http://tempuri.org/SaveEmpeSwipeDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpeSwipeDetails">
-      <soap:operation soapAction="http://tempuri.org/DeleteEmpeSwipeDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEmpOvertimeDetails">
-      <soap:operation soapAction="http://tempuri.org/GetJsonEmpOvertimeDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetEmpOvertimeDetailsList">
-      <soap:operation soapAction="http://tempuri.org/GetEmpOvertimeDetailsList" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveEmpOvertimeDetails">
-      <soap:operation soapAction="http://tempuri.org/SaveEmpOvertimeDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpOvertimeDetails">
-      <soap:operation soapAction="http://tempuri.org/DeleteEmpOvertimeDetails" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEMPShiftExtend">
-      <soap:operation soapAction="http://tempuri.org/GetJsonEMPShiftExtend" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetEMPShiftExtendList">
-      <soap:operation soapAction="http://tempuri.org/GetEMPShiftExtendList" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveEMPShiftExtend">
-      <soap:operation soapAction="http://tempuri.org/SaveEMPShiftExtend" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEMPShiftExtend">
-      <soap:operation soapAction="http://tempuri.org/DeleteEMPShiftExtend" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonProductionBreak">
-      <soap:operation soapAction="http://tempuri.org/GetJsonProductionBreak" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetProductionBreakList">
-      <soap:operation soapAction="http://tempuri.org/GetProductionBreakList" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveProductionBreak">
-      <soap:operation soapAction="http://tempuri.org/SaveProductionBreak" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="TOSServicesSoap12" type="tns:TOSServicesSoap">
     <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetJsonHelpDocument">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonHelpDocument" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonGetHelpDocumentlist">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonGetHelpDocumentlist" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveHelpDocument">
+      <soap12:operation soapAction="http://tempuri.org/SaveHelpDocument" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonMemoDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonMemoDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonWBSId">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonWBSId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonMemoBalanceDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonMemoBalanceDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMemoDetailsList">
+      <soap12:operation soapAction="http://tempuri.org/GetMemoDetailsList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonBalancMemoNumber">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonBalancMemoNumber" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonBalancMemoNumberList">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonBalancMemoNumberList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonMemoTransfer">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonMemoTransfer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonNewMemoTransfer">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonNewMemoTransfer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonPostingRetrigger">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonPostingRetrigger" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpLeaveDetails">
+      <soap12:operation soapAction="http://tempuri.org/SaveEmpLeaveDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpLeaveDetails">
+      <soap12:operation soapAction="http://tempuri.org/DeleteEmpLeaveDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEmpBusinessTripDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonEmpBusinessTripDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpBusinessTripDetailsList">
+      <soap12:operation soapAction="http://tempuri.org/GetEmpBusinessTripDetailsList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpBusinessTripDetails">
+      <soap12:operation soapAction="http://tempuri.org/SaveEmpBusinessTripDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpBusinessTripDetails">
+      <soap12:operation soapAction="http://tempuri.org/DeleteEmpBusinessTripDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEmpeSwipeDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonEmpeSwipeDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpeSwipeDetailsList">
+      <soap12:operation soapAction="http://tempuri.org/GetEmpeSwipeDetailsList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpeSwipeDetails">
+      <soap12:operation soapAction="http://tempuri.org/SaveEmpeSwipeDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpeSwipeDetails">
+      <soap12:operation soapAction="http://tempuri.org/DeleteEmpeSwipeDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEmpOvertimeDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonEmpOvertimeDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpOvertimeDetailsList">
+      <soap12:operation soapAction="http://tempuri.org/GetEmpOvertimeDetailsList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveEmpOvertimeDetails">
+      <soap12:operation soapAction="http://tempuri.org/SaveEmpOvertimeDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEmpOvertimeDetails">
+      <soap12:operation soapAction="http://tempuri.org/DeleteEmpOvertimeDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonEMPShiftExtend">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonEMPShiftExtend" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEMPShiftExtendList">
+      <soap12:operation soapAction="http://tempuri.org/GetEMPShiftExtendList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveEMPShiftExtend">
+      <soap12:operation soapAction="http://tempuri.org/SaveEMPShiftExtend" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEMPShiftExtend">
+      <soap12:operation soapAction="http://tempuri.org/DeleteEMPShiftExtend" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJsonProductionBreak">
+      <soap12:operation soapAction="http://tempuri.org/GetJsonProductionBreak" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProductionBreakList">
+      <soap12:operation soapAction="http://tempuri.org/GetProductionBreakList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveProductionBreak">
+      <soap12:operation soapAction="http://tempuri.org/SaveProductionBreak" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="DeleteProductionBreak">
       <soap12:operation soapAction="http://tempuri.org/DeleteProductionBreak" style="document" />
       <wsdl:input>
@@ -5309,33 +5952,6 @@
     </wsdl:operation>
     <wsdl:operation name="GetJsonGetRole">
       <soap12:operation soapAction="http://tempuri.org/GetJsonGetRole" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonHelpDocument">
-      <soap12:operation soapAction="http://tempuri.org/GetJsonHelpDocument" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonGetHelpDocumentlist">
-      <soap12:operation soapAction="http://tempuri.org/GetJsonGetHelpDocumentlist" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveHelpDocument">
-      <soap12:operation soapAction="http://tempuri.org/SaveHelpDocument" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -5901,202 +6517,13 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="SaveEmpLeaveDetails">
-      <soap12:operation soapAction="http://tempuri.org/SaveEmpLeaveDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpLeaveDetails">
-      <soap12:operation soapAction="http://tempuri.org/DeleteEmpLeaveDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEmpBusinessTripDetails">
-      <soap12:operation soapAction="http://tempuri.org/GetJsonEmpBusinessTripDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetEmpBusinessTripDetailsList">
-      <soap12:operation soapAction="http://tempuri.org/GetEmpBusinessTripDetailsList" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveEmpBusinessTripDetails">
-      <soap12:operation soapAction="http://tempuri.org/SaveEmpBusinessTripDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpBusinessTripDetails">
-      <soap12:operation soapAction="http://tempuri.org/DeleteEmpBusinessTripDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEmpeSwipeDetails">
-      <soap12:operation soapAction="http://tempuri.org/GetJsonEmpeSwipeDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetEmpeSwipeDetailsList">
-      <soap12:operation soapAction="http://tempuri.org/GetEmpeSwipeDetailsList" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveEmpeSwipeDetails">
-      <soap12:operation soapAction="http://tempuri.org/SaveEmpeSwipeDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpeSwipeDetails">
-      <soap12:operation soapAction="http://tempuri.org/DeleteEmpeSwipeDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEmpOvertimeDetails">
-      <soap12:operation soapAction="http://tempuri.org/GetJsonEmpOvertimeDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetEmpOvertimeDetailsList">
-      <soap12:operation soapAction="http://tempuri.org/GetEmpOvertimeDetailsList" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveEmpOvertimeDetails">
-      <soap12:operation soapAction="http://tempuri.org/SaveEmpOvertimeDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEmpOvertimeDetails">
-      <soap12:operation soapAction="http://tempuri.org/DeleteEmpOvertimeDetails" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonEMPShiftExtend">
-      <soap12:operation soapAction="http://tempuri.org/GetJsonEMPShiftExtend" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetEMPShiftExtendList">
-      <soap12:operation soapAction="http://tempuri.org/GetEMPShiftExtendList" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveEMPShiftExtend">
-      <soap12:operation soapAction="http://tempuri.org/SaveEMPShiftExtend" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteEMPShiftExtend">
-      <soap12:operation soapAction="http://tempuri.org/DeleteEMPShiftExtend" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetJsonProductionBreak">
-      <soap12:operation soapAction="http://tempuri.org/GetJsonProductionBreak" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetProductionBreakList">
-      <soap12:operation soapAction="http://tempuri.org/GetProductionBreakList" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SaveProductionBreak">
-      <soap12:operation soapAction="http://tempuri.org/SaveProductionBreak" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="TOSServices">
     <wsdl:port name="TOSServicesSoap" binding="tns:TOSServicesSoap">
-      <soap:address location="http://10.208.38.157:8021/TOSServices.asmx" />
+      <soap:address location="http://localhost:3360/TOSServices.asmx" />
     </wsdl:port>
     <wsdl:port name="TOSServicesSoap12" binding="tns:TOSServicesSoap12">
-      <soap12:address location="http://10.208.38.157:8021/TOSServices.asmx" />
+      <soap12:address location="http://localhost:3360/TOSServices.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

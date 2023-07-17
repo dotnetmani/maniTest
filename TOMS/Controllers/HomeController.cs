@@ -416,7 +416,12 @@ namespace TOMS.Controllers
                         return PartialView("~/Views/GS/VehicleReqForm.cshtml");
                     case "VehicleAllocation":
                         return PartialView("~/Views/GS/VehicleAllocation.cshtml");
-                    case "VehicleQueryForm":
+                //Arun
+                case "STRMemoDetails":
+                    return PartialView("~/Views/Master/MemoDetails.cshtml");
+                case "STRMemoTransfer":
+                    return PartialView("~/Views/Master/NewMemoTransfer.cshtml");
+                case "VehicleQueryForm":
                         return PartialView("~/Views/GS/VehicleQueryForm.cshtml");
                     case "FoodQueryForm":
                         return PartialView("~/Views/GS/FoodQueryForm.cshtml");

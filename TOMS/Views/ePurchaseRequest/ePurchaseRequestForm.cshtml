@@ -40,12 +40,12 @@
                     <div class="panel box box-primary card-title">
                         <div class="box-header with-border box-info bg17a2b8color">
                             <h4 class="box-title">
-                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ePurchaseRequestTemplateEPRS_WF">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ePurchaseRequestTemplateEPRS_Test_WF">
                                     Request Information
                                 </a>
                             </h4>
                         </div>
-                        <div id="P_ePurchaseRequestTemplateEPRS_WF" class="panel-collapse collapse ">
+                        <div id="P_ePurchaseRequestTemplateEPRS_Test_WF" class="panel-collapse collapse ">
 
                             <div class="col-sm-12 col-md-12 ">
 
@@ -101,7 +101,7 @@
                                         </div>
                                     </div>
                                     <div class="row inputrow">
-                                       
+
 
                                         <div class="form-group col-md-6 col-md-offset-3">
                                             <label class="control-label">Purchase Items <label style="color:red">*</label></label>
@@ -127,7 +127,7 @@
 
                                     <div class="row inputrow">
 
-                                       
+
 
                                         <div class="form-group col-md-3 col-md-offset-3">
                                             <label>Applicant Department Leader<label style="color:red">*</label></label>
@@ -155,7 +155,7 @@
                                     </div>
 
                                     <div class="row inputrow">
-                                       
+
                                         <div class="form-group col-md-3 col-md-offset-3">
                                             <label>User Dept Extn.<label style="color:red">*</label></label>
                                             <input id="txtUserDeptExtn" class="form-control Reqrd" onkeypress="return $validator.IsNumeric(event, this.id);" maxlength="12" type="text" placeholder="Extn.No">
@@ -182,26 +182,59 @@
                                             </div>
                                         </div>
 
-                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
-                                            <label>Purchase Request No<label style="color:red">*</label></label>
-                                            <input id="txtPurchaseRequestNo" class="form-control DISPONLY" type="text">
+                                        @*Arun*@
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3" style="display: none" id="demo">
+                                            <label>Memo Number<label style="color:red">*</label></label>
+                                            <select id="tdlMemoNumber" class="form-control S2Opt Reqrd"></select>
+                                            <input id="txtMemoNumber" class="form-control hide" type="text" readonly>
                                         </div>
-                                        <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
-                                            <label>INR Total<label style="color:red">*</label></label>
-                                            <input id="txtINRTotal" style="background: YELLOW;" class="form-control DISPONLY" type="text">
+
+
+                                        <div class="form-group col-md-3 col-md-offset-3" style="display: none" id="memow">
+                                            <label>WBS-Id<label style="color:red">*</label></label>
+                                            <select id="tdlWBSId" class="form-control S2Opt Reqrd"></select>
+                                            <input id="dxttWBSId" class="form-control hide" type="text" readonly>
                                         </div>
 
-                                        @*<div class="form-group col-md-3 col-md-offset-3">
-                                                <label>Purchase Request No.<label style="color:red">*</label></label>
-                                                <input id="txtPurchaseRequestNo"  disabled="disabled" class="form-control" type="text" placeholder="">
-                                            </div>*@
+                                        <div class="form-group col-md-3 col-md-offset-3" style="display: none" id="memo">
+                                            <label>Memo Budget Balance<label style="color:red">*</label></label>
+                                            @*<select id="ddlMemoBalance" class="form-control S2Opt Reqrd"></select>*@
+                                            <input id="txtMemoBalance" class="form-control" type="text" readonly>
+                                        </div>
 
-                                        @*<div class="form-group col-md-3 col-md-offset-3">
-                                                <label>Total Amount in INR.<label style="color:red">*</label></label>
-                                                <input id="txtINRTotal" disabled="disabled" style="background-color: yellow" class="form-control" type="text" placeholder="">
-                                            </div>*@
-
+                                        <div class="form-group col-md-3 col-md-offset-3" style="display: none" id="memocurrency">
+                                            <label>Currency<label style="color:red">*</label></label>
+                                            @*<select id="tdlMemoCurrency" class="form-control S2Opt Reqrd"></select>*@
+                                            <input id="txtMemoCurrency" class="form-control" type="text" readonly>
+                                        </div>
                                     </div>
+
+
+
+                                    @*Arun*@
+
+                                    <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                        <label>Purchase Request No<label style="color:red">*</label></label>
+                                        <input id="txtPurchaseRequestNo" class="form-control DISPONLY" type="text">
+                                    </div>
+                                    <div class="form-group col-md-3 col-md-offset-3 DISPONLY">
+                                        <label>INR Total<label style="color:red">*</label></label>
+                                        <input id="txtINRTotal" style="background: YELLOW;" class="form-control DISPONLY" type="text">
+                                    </div>
+
+                                    @*<div class="form-group col-md-3 col-md-offset-3">
+            <label>Purchase Request No.<label style="color:red">*</label></label>
+            <input id="txtPurchaseRequestNo"  disabled="disabled" class="form-control" type="text" placeholder="">
+        </div>*@
+
+                                    @*<div class="form-group col-md-3 col-md-offset-3">
+            <label>Total Amount in INR.<label style="color:red">*</label></label>
+            <input id="txtINRTotal" disabled="disabled" style="background-color: yellow" class="form-control" type="text" placeholder="">
+        </div>*@
+
+                                </div>
 
 
 
@@ -315,6 +348,55 @@
 </div>
 @Scripts.Render("~/admin-lte/js/custom.js")
 <script type="text/javascript">
+
+
+    $(document).ready(function () {
+        debugger;
+        $("#rbtnNon-BOM-Material").click(function () {
+            $("#demo").hide();
+            $("#memo").hide();
+            $("#memow").hide();
+            $("#memocurrency").hide();
+            $("#tdlMemoNumber").removeClass("Reqrd");
+            $("#txtMemoBalance").removeClass("Reqrd");
+            $("#dxttWBSId").removeClass("Reqrd");
+
+
+        });
+        $("#rbtnNon-BOM-Asset").click(function () {
+            debugger;
+            $("#demo").show();
+            $("#memo").show();
+            $("#memow").show();
+            $("#memocurrency").show();
+            $("#tdlMemoNumber").addClass("Reqrd");
+            $("#txtMemoBalance").addClass("Reqrd");
+            $("#dxttWBSId").addClass("Reqrd");
+        });
+
+
+
+
+    });
+    //------------------------Memo------------------------------
+    $common.loadMemo({ id: 'tdlMemoNumber' });
+
+    $("#tdlMemoNumber").change(function () {
+        $common.loadWBSId({ id: 'tdlWBSId' });
+    });
+
+    $("#tdlWBSId").change(function () {
+        debugger;
+        $("#txtMemoBalance").val($("#tdlWBSId").val());
+        $("#txtMemoCurrency").val($("#tdlWBSId").find("option:selected").attr("CurrencyType"));
+
+
+    });
+    //------------------------Memo------------------------------
+
+
+
+
     $('.lod').hide();
     function GetEmpInfo() {
         var value = $app.Luser;
@@ -377,12 +459,12 @@
             $common.loadPRDropdown({ id: 'ddlPurchaseDeptName', Field: 'GetePRPurchseDeptList', DispKey: 'PurchaseDeptName', DispCol: 'PurchaseDeptName' });
             $common.loadPRDropdown({ id: 'ddlCurrency', Field: 'GetePRCurrencyType', DispKey: 'Currency', DispCol: 'Currency' });
             $common.loadVMFMasterData({ id: 'ddlLegalEntity', value: "LegalEntity" });
-            $('#txtLegalEntity,#txtReqType,#txtUserDeptName,#txtPurchaseDeptName,#txtCurrency,#txtUserDeptManager,#txtUserDeptLeader,#txtPurchaseHead').remove();
+            $('#txtLegalEntity,#txtReqType,#txtUserDeptName,#txtPurchaseDeptName,#txtCurrency,#txtUserDeptManager,#txtUserDeptLeader,#txtPurchaseHead, #txtMemoNumber').remove();
 
         } else {
-            $('#ddlLegalEntity,#ddlReqType,#ddlUserDeptName,#ddlPurchaseDeptName,#ddlCurrency,#ddlUserDeptManager,#ddlUserDeptLeader,#ddlPurchaseHead').remove();
+            $('#ddlLegalEntity,#ddlReqType,#ddlUserDeptName,#ddlPurchaseDeptName,#ddlCurrency,#ddlUserDeptManager,#ddlUserDeptLeader,#ddlPurchaseHead, #tdlMemoNumber').remove();
 
-            $('#txtLegalEntity,#txtReqType,#txtUserDeptName,#txtPurchaseDeptName,#txtCurrency,#txtUserDeptManager,#txtUserDeptLeader,#txtPurchaseHead').removeClass('hide');
+            $('#txtLegalEntity,#txtReqType,#txtUserDeptName,#txtPurchaseDeptName,#txtCurrency,#txtUserDeptManager,#txtUserDeptLeader,#txtPurchaseHead, #txtMemoNumber').removeClass('hide');
         }
         //$common.loadePRTypeList({ id: 'ddlPurchaseRequestType' });
         //$common.loadePRUserDeptList({ id: 'ddlUserdeptname' });
@@ -424,7 +506,7 @@
 
         $('#btnPurchaseSubmit').click(function () {
 
-            var PurchaseRequestTemplate = $('#tblMasterGirdePurchaseRequestTemplateEPRS_WF').dataTable().fnGetNodes();
+            var PurchaseRequestTemplate = $('#tblMasterGirdePurchaseRequestTemplateEPRS_Test_WF').dataTable().fnGetNodes();
 
             var INRTotal = $(PurchaseRequestTemplate).find('td').eq(11).text();
 
@@ -570,6 +652,22 @@
                                 }
 
                             }
+                              //Arun Memo
+
+                            else if (this.id.indexOf("tdl") >= 0) {
+                                if (Col == "") {
+                                    Col = this.id.replace('tdl', '').trim();
+                                    ColVal = "~" + $(this).find("option:selected").text() + "~";
+                                }
+                                else {
+                                    Col = Col + "," + this.id.replace('tdl', '').trim();
+                                    ColVal = ColVal + "," + "~" + $(this).find("option:selected").text() + "~";
+                                }
+
+                            }
+
+
+                        //Arun Memo
                         }
                     }
 
@@ -616,7 +714,7 @@
 
                 $.ajax({
                     url: window.location.origin + '/Master/ePurchaseEntryUpload',
-                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_ePurchaseRequestTemplateEPRS_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID(), xlImport: $importscreen.fileResponseData }),
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_ePurchaseRequestTemplateEPRS_Test_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID(), xlImport: $importscreen.fileResponseData }),
                     dataType: "json",
                     contentType: "application/json",
                     async: false,

@@ -3570,7 +3570,79 @@ namespace TOMS.Models
         }
         #endregion
 
+        #region "MemoDetails"
+        public string GetJsonMemoDetails(int id)
+        {
 
+            string res = string.Empty;
+            try
+            {
+                TOS_Services.TOSServicesSoapClient tf = new TOS_Services.TOSServicesSoapClient();
+                res = tf.GetJsonMemoDetails(id, this.UserID);
+            }
+            catch (Exception ex)
+            {
+                errLog.LogError(ex);
+            }
+            return res;
+        }
+        //--------------------WBSId-------------------------
+        public string GetJsonWBSId(string id)
+        {
+
+            string res = string.Empty;
+            try
+            {
+                TOS_Services.TOSServicesSoapClient tf = new TOS_Services.TOSServicesSoapClient();
+                res = tf.GetJsonWBSId(id, this.UserID);
+            }
+            catch (Exception ex)
+            {
+                errLog.LogError(ex);
+            }
+            return res;
+        }
+
+        //--------------------WBSId-------------------------
+
+        public TOS_Services.MemoDetails GetMemoDetails(int id)
+        {
+            TOS_Services.MemoDetails res = new TOS_Services.MemoDetails();
+            try
+            {
+                TOS_Services.TOSServicesSoapClient tf = new TOS_Services.TOSServicesSoapClient();
+                var result = tf.GetMemoDetailsList(0, this.UserID);
+                //res = result.Where(x => x.ID == id).FirstOrDefault();
+                res = result.FirstOrDefault();
+            }
+            catch (Exception ex)
+            {
+                errLog.LogError(ex);
+                return res;
+            }
+            return res;
+        }
+
+        //---------------------------New Memo Transfer
+
+        public DataTable GetJsonNewMemoTransfer(string Sp_Name, string FromMemoNumber, string FromWBSid, string ToMemoNumber, string ToWBSId, string TransferAmount, string TransferNote, string UserID)
+        {
+
+            // string res = string.Empty;
+            DataTable res = new DataTable();
+            try
+            {
+                TOS_Services.TOSServicesSoapClient tf = new TOS_Services.TOSServicesSoapClient();
+                res = tf.GetJsonNewMemoTransfer(FromMemoNumber, FromWBSid, ToMemoNumber, ToWBSId, TransferAmount, TransferNote, this.UserID);
+            }
+            catch (Exception ex)
+            {
+                errLog.LogError(ex);
+            }
+            return res;
+        }
+
+        #endregion
 
 
     }
