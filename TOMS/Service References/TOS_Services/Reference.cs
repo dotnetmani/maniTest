@@ -16,237 +16,6 @@ namespace TOMS.TOS_Services {
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="TOS_Services.TOSServicesSoap")]
     public interface TOSServicesSoap {
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonHelpDocument", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonHelpDocument(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonHelpDocument", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonHelpDocumentAsync(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonGetHelpDocumentlist", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonGetHelpDocumentlist(string Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonGetHelpDocumentlist", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonGetHelpDocumentlistAsync(string Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveHelpDocument", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.ResultData SaveHelpDocument(TOMS.TOS_Services.HelpDocument objHelp);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveHelpDocument", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveHelpDocumentAsync(TOMS.TOS_Services.HelpDocument objHelp);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonMemoDetails(int Id, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonMemoDetailsAsync(int Id, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonWBSId", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonWBSId(string Id, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonWBSId", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonWBSIdAsync(string Id, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoBalanceDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonMemoBalanceDetails(string MemoNumber);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoBalanceDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonMemoBalanceDetailsAsync(string MemoNumber);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetMemoDetailsList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.MemoDetails[] GetMemoDetailsList(int Id, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetMemoDetailsList", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.MemoDetails[]> GetMemoDetailsListAsync(int Id, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonBalancMemoNumber", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonBalancMemoNumber(int Id, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonBalancMemoNumber", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonBalancMemoNumberAsync(int Id, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonBalancMemoNumberList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.MemoDetails[] GetJsonBalancMemoNumberList(int Id, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonBalancMemoNumberList", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.MemoDetails[]> GetJsonBalancMemoNumberListAsync(int Id, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoTransfer", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        System.Data.DataTable GetJsonMemoTransfer(string FromMemoNumber, string ToMemoNumber, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoTransfer", ReplyAction="*")]
-        System.Threading.Tasks.Task<System.Data.DataTable> GetJsonMemoTransferAsync(string FromMemoNumber, string ToMemoNumber, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonNewMemoTransfer", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        System.Data.DataTable GetJsonNewMemoTransfer(string FromMemoNumber, string FromWBSid, string ToMemoNumber, string ToWBSId, string TransferAmount, string TransferNote, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonNewMemoTransfer", ReplyAction="*")]
-        System.Threading.Tasks.Task<System.Data.DataTable> GetJsonNewMemoTransferAsync(string FromMemoNumber, string FromWBSid, string ToMemoNumber, string ToWBSId, string TransferAmount, string TransferNote, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPostingRetrigger", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        System.Data.DataTable GetJsonPostingRetrigger(string Type, string Legalentity, string PID, string Userid, [System.ServiceModel.MessageParameterAttribute(Name="UserID")] string UserID1);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPostingRetrigger", ReplyAction="*")]
-        System.Threading.Tasks.Task<System.Data.DataTable> GetJsonPostingRetriggerAsync(string Type, string Legalentity, string PID, string Userid, [System.ServiceModel.MessageParameterAttribute(Name="UserID")] string UserID1);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpLeaveDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.ResultData SaveEmpLeaveDetails(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpLeaveDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpLeaveDetailsAsync(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpLeaveDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        bool DeleteEmpLeaveDetails(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpLeaveDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<bool> DeleteEmpLeaveDetailsAsync(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpBusinessTripDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonEmpBusinessTripDetails(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpBusinessTripDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonEmpBusinessTripDetailsAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpBusinessTripDetailsList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.EmpBusinessTripDetails[] GetEmpBusinessTripDetailsList(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpBusinessTripDetailsList", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.EmpBusinessTripDetails[]> GetEmpBusinessTripDetailsListAsync(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpBusinessTripDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.ResultData SaveEmpBusinessTripDetails(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpBusinessTripDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpBusinessTripDetailsAsync(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpBusinessTripDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        bool DeleteEmpBusinessTripDetails(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpBusinessTripDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<bool> DeleteEmpBusinessTripDetailsAsync(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpeSwipeDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonEmpeSwipeDetails(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpeSwipeDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonEmpeSwipeDetailsAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpeSwipeDetailsList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.EmpeSwipeDetails[] GetEmpeSwipeDetailsList(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpeSwipeDetailsList", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.EmpeSwipeDetails[]> GetEmpeSwipeDetailsListAsync(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpeSwipeDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.ResultData SaveEmpeSwipeDetails(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpeSwipeDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpeSwipeDetailsAsync(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpeSwipeDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        bool DeleteEmpeSwipeDetails(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpeSwipeDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<bool> DeleteEmpeSwipeDetailsAsync(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpOvertimeDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonEmpOvertimeDetails(string Empid, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpOvertimeDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonEmpOvertimeDetailsAsync(string Empid, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpOvertimeDetailsList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.EmpOvertimeDetails[] GetEmpOvertimeDetailsList(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpOvertimeDetailsList", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.EmpOvertimeDetails[]> GetEmpOvertimeDetailsListAsync(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpOvertimeDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.ResultData SaveEmpOvertimeDetails(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpOvertimeDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpOvertimeDetailsAsync(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpOvertimeDetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        bool DeleteEmpOvertimeDetails(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpOvertimeDetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<bool> DeleteEmpOvertimeDetailsAsync(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEMPShiftExtend", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonEMPShiftExtend(string EmpId, TOMS.TOS_Services.OMIS omis, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEMPShiftExtend", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonEMPShiftExtendAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEMPShiftExtendList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.EMPShiftExtend[] GetEMPShiftExtendList(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEMPShiftExtendList", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.EMPShiftExtend[]> GetEMPShiftExtendListAsync(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEMPShiftExtend", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.ResultData SaveEMPShiftExtend(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEMPShiftExtend", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEMPShiftExtendAsync(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEMPShiftExtend", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        bool DeleteEMPShiftExtend(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEMPShiftExtend", ReplyAction="*")]
-        System.Threading.Tasks.Task<bool> DeleteEMPShiftExtendAsync(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonProductionBreak", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonProductionBreak(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonProductionBreak", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonProductionBreakAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetProductionBreakList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.ProductionBreak[] GetProductionBreakList(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetProductionBreakList", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.ProductionBreak[]> GetProductionBreakListAsync(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveProductionBreak", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.TOS_Services.ResultData SaveProductionBreak(TOMS.TOS_Services.ProductionBreak objProductionBreak);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveProductionBreak", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveProductionBreakAsync(TOMS.TOS_Services.ProductionBreak objProductionBreak);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteProductionBreak", ReplyAction="*")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         bool DeleteProductionBreak(TOMS.TOS_Services.ProductionBreak objProductionBreak);
@@ -547,6 +316,97 @@ namespace TOMS.TOS_Services {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonGetRole", ReplyAction="*")]
         System.Threading.Tasks.Task<string> GetJsonGetRoleAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonHelpDocument", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonHelpDocument(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonHelpDocument", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonHelpDocumentAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonGetHelpDocumentlist", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonGetHelpDocumentlist(string Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonGetHelpDocumentlist", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonGetHelpDocumentlistAsync(string Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveHelpDocument", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.ResultData SaveHelpDocument(TOMS.TOS_Services.HelpDocument objHelp);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveHelpDocument", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveHelpDocumentAsync(TOMS.TOS_Services.HelpDocument objHelp);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonMemoDetails(int Id, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonMemoDetailsAsync(int Id, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonWBSId", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonWBSId(string Id, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonWBSId", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonWBSIdAsync(string Id, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoBalanceDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonMemoBalanceDetails(string MemoNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoBalanceDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonMemoBalanceDetailsAsync(string MemoNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetMemoDetailsList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.MemoDetails[] GetMemoDetailsList(int Id, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetMemoDetailsList", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.MemoDetails[]> GetMemoDetailsListAsync(int Id, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonBalancMemoNumber", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonBalancMemoNumber(int Id, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonBalancMemoNumber", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonBalancMemoNumberAsync(int Id, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonBalancMemoNumberList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.MemoDetails[] GetJsonBalancMemoNumberList(int Id, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonBalancMemoNumberList", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.MemoDetails[]> GetJsonBalancMemoNumberListAsync(int Id, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoTransfer", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        System.Data.DataTable GetJsonMemoTransfer(string FromMemoNumber, string ToMemoNumber, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonMemoTransfer", ReplyAction="*")]
+        System.Threading.Tasks.Task<System.Data.DataTable> GetJsonMemoTransferAsync(string FromMemoNumber, string ToMemoNumber, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonNewMemoTransfer", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        System.Data.DataTable GetJsonNewMemoTransfer(string FromMemoNumber, string FromWBSid, string ToMemoNumber, string ToWBSId, string TransferAmount, string TransferNote, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonNewMemoTransfer", ReplyAction="*")]
+        System.Threading.Tasks.Task<System.Data.DataTable> GetJsonNewMemoTransferAsync(string FromMemoNumber, string FromWBSid, string ToMemoNumber, string ToWBSId, string TransferAmount, string TransferNote, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPostingRetrigger", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        System.Data.DataTable GetJsonPostingRetrigger(string Type, string Legalentity, string PID, string Userid, [System.ServiceModel.MessageParameterAttribute(Name="UserID")] string UserID1);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPostingRetrigger", ReplyAction="*")]
+        System.Threading.Tasks.Task<System.Data.DataTable> GetJsonPostingRetriggerAsync(string Type, string Legalentity, string PID, string Userid, [System.ServiceModel.MessageParameterAttribute(Name="UserID")] string UserID1);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPInfoReportData", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonPInfoReportData(string EmpId, string FromDate, string ToDate, string PID, string Info_Type, string Site, string Status);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPInfoReportData", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonPInfoReportDataAsync(string EmpId, string FromDate, string ToDate, string PID, string Info_Type, string Site, string Status);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveErrorLog", ReplyAction="*")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
@@ -981,78 +841,267 @@ namespace TOMS.TOS_Services {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpLeaveDetailsList", ReplyAction="*")]
         System.Threading.Tasks.Task<TOMS.TOS_Services.EmpLeaveDetails[]> GetEmpLeaveDetailsListAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpLeaveDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.ResultData SaveEmpLeaveDetails(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpLeaveDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpLeaveDetailsAsync(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpLeaveDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        bool DeleteEmpLeaveDetails(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpLeaveDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<bool> DeleteEmpLeaveDetailsAsync(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpBusinessTripDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonEmpBusinessTripDetails(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpBusinessTripDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonEmpBusinessTripDetailsAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpBusinessTripDetailsList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.EmpBusinessTripDetails[] GetEmpBusinessTripDetailsList(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpBusinessTripDetailsList", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.EmpBusinessTripDetails[]> GetEmpBusinessTripDetailsListAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpBusinessTripDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.ResultData SaveEmpBusinessTripDetails(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpBusinessTripDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpBusinessTripDetailsAsync(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpBusinessTripDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        bool DeleteEmpBusinessTripDetails(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpBusinessTripDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<bool> DeleteEmpBusinessTripDetailsAsync(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpeSwipeDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonEmpeSwipeDetails(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpeSwipeDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonEmpeSwipeDetailsAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpeSwipeDetailsList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.EmpeSwipeDetails[] GetEmpeSwipeDetailsList(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpeSwipeDetailsList", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.EmpeSwipeDetails[]> GetEmpeSwipeDetailsListAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpeSwipeDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.ResultData SaveEmpeSwipeDetails(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpeSwipeDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpeSwipeDetailsAsync(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpeSwipeDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        bool DeleteEmpeSwipeDetails(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpeSwipeDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<bool> DeleteEmpeSwipeDetailsAsync(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpOvertimeDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonEmpOvertimeDetails(string Empid, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEmpOvertimeDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonEmpOvertimeDetailsAsync(string Empid, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpOvertimeDetailsList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.EmpOvertimeDetails[] GetEmpOvertimeDetailsList(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEmpOvertimeDetailsList", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.EmpOvertimeDetails[]> GetEmpOvertimeDetailsListAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpOvertimeDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.ResultData SaveEmpOvertimeDetails(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEmpOvertimeDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpOvertimeDetailsAsync(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpOvertimeDetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        bool DeleteEmpOvertimeDetails(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEmpOvertimeDetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<bool> DeleteEmpOvertimeDetailsAsync(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEMPShiftExtend", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonEMPShiftExtend(string EmpId, TOMS.TOS_Services.OMIS omis, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonEMPShiftExtend", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonEMPShiftExtendAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEMPShiftExtendList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.EMPShiftExtend[] GetEMPShiftExtendList(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetEMPShiftExtendList", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.EMPShiftExtend[]> GetEMPShiftExtendListAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEMPShiftExtend", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.ResultData SaveEMPShiftExtend(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveEMPShiftExtend", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEMPShiftExtendAsync(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEMPShiftExtend", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        bool DeleteEMPShiftExtend(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteEMPShiftExtend", ReplyAction="*")]
+        System.Threading.Tasks.Task<bool> DeleteEMPShiftExtendAsync(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonProductionBreak", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonProductionBreak(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonProductionBreak", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonProductionBreakAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetProductionBreakList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.ProductionBreak[] GetProductionBreakList(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetProductionBreakList", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.ProductionBreak[]> GetProductionBreakListAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveProductionBreak", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.TOS_Services.ResultData SaveProductionBreak(TOMS.TOS_Services.ProductionBreak objProductionBreak);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveProductionBreak", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveProductionBreakAsync(TOMS.TOS_Services.ProductionBreak objProductionBreak);
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class HelpDocument : object, System.ComponentModel.INotifyPropertyChanged {
+    public partial class ProductionBreak : object, System.ComponentModel.INotifyPropertyChanged {
         
-        private int strRollIDField;
+        private int idField;
         
-        private int docIDField;
+        private string strEmpidField;
         
-        private string strFileNameField;
+        private bool isPBField;
         
-        private bool isActiveField;
+        private System.DateTime dateField;
+        
+        private System.DateTime fromdateField;
+        
+        private System.DateTime todateField;
+        
+        private string strReasonField;
         
         private string strModifiedByField;
         
-        private string modifiedAtField;
+        private System.DateTime modifiedAtField;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int strRollID {
+        public int ID {
             get {
-                return this.strRollIDField;
+                return this.idField;
             }
             set {
-                this.strRollIDField = value;
-                this.RaisePropertyChanged("strRollID");
+                this.idField = value;
+                this.RaisePropertyChanged("ID");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public int DocID {
+        public string strEmpid {
             get {
-                return this.docIDField;
+                return this.strEmpidField;
             }
             set {
-                this.docIDField = value;
-                this.RaisePropertyChanged("DocID");
+                this.strEmpidField = value;
+                this.RaisePropertyChanged("strEmpid");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public string strFileName {
+        public bool IsPB {
             get {
-                return this.strFileNameField;
+                return this.isPBField;
             }
             set {
-                this.strFileNameField = value;
-                this.RaisePropertyChanged("strFileName");
+                this.isPBField = value;
+                this.RaisePropertyChanged("IsPB");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public bool IsActive {
+        public System.DateTime Date {
             get {
-                return this.isActiveField;
+                return this.dateField;
             }
             set {
-                this.isActiveField = value;
-                this.RaisePropertyChanged("IsActive");
+                this.dateField = value;
+                this.RaisePropertyChanged("Date");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public System.DateTime Fromdate {
+            get {
+                return this.fromdateField;
+            }
+            set {
+                this.fromdateField = value;
+                this.RaisePropertyChanged("Fromdate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public System.DateTime Todate {
+            get {
+                return this.todateField;
+            }
+            set {
+                this.todateField = value;
+                this.RaisePropertyChanged("Todate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public string strReason {
+            get {
+                return this.strReasonField;
+            }
+            set {
+                this.strReasonField = value;
+                this.RaisePropertyChanged("strReason");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
         public string strModifiedBy {
             get {
                 return this.strModifiedByField;
@@ -1064,8 +1113,8 @@ namespace TOMS.TOS_Services {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public string ModifiedAt {
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public System.DateTime ModifiedAt {
             get {
                 return this.modifiedAtField;
             }
@@ -1086,7 +1135,713 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class EMPShiftExtend : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int idField;
+        
+        private string strEmpidField;
+        
+        private System.DateTime shiftExtendDateField;
+        
+        private bool shiftRotateField;
+        
+        private System.DateTime rotateDateField;
+        
+        private bool isActiveField;
+        
+        private System.DateTime modifiedAtField;
+        
+        private string strModifiedByField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int ID {
+            get {
+                return this.idField;
+            }
+            set {
+                this.idField = value;
+                this.RaisePropertyChanged("ID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string strEmpid {
+            get {
+                return this.strEmpidField;
+            }
+            set {
+                this.strEmpidField = value;
+                this.RaisePropertyChanged("strEmpid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public System.DateTime ShiftExtendDate {
+            get {
+                return this.shiftExtendDateField;
+            }
+            set {
+                this.shiftExtendDateField = value;
+                this.RaisePropertyChanged("ShiftExtendDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public bool ShiftRotate {
+            get {
+                return this.shiftRotateField;
+            }
+            set {
+                this.shiftRotateField = value;
+                this.RaisePropertyChanged("ShiftRotate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public System.DateTime RotateDate {
+            get {
+                return this.rotateDateField;
+            }
+            set {
+                this.rotateDateField = value;
+                this.RaisePropertyChanged("RotateDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public bool IsActive {
+            get {
+                return this.isActiveField;
+            }
+            set {
+                this.isActiveField = value;
+                this.RaisePropertyChanged("IsActive");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public System.DateTime ModifiedAt {
+            get {
+                return this.modifiedAtField;
+            }
+            set {
+                this.modifiedAtField = value;
+                this.RaisePropertyChanged("ModifiedAt");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public string strModifiedBy {
+            get {
+                return this.strModifiedByField;
+            }
+            set {
+                this.strModifiedByField = value;
+                this.RaisePropertyChanged("strModifiedBy");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class EmpOvertimeDetails : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int idField;
+        
+        private string strEmpidField;
+        
+        private System.DateTime overtimeDateField;
+        
+        private int oTGroupIDField;
+        
+        private int oTTypeIDField;
+        
+        private System.DateTime startTimeField;
+        
+        private System.DateTime endTimeField;
+        
+        private string strReasonField;
+        
+        private string strModifiedByField;
+        
+        private System.DateTime modifiedAtField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int ID {
+            get {
+                return this.idField;
+            }
+            set {
+                this.idField = value;
+                this.RaisePropertyChanged("ID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string strEmpid {
+            get {
+                return this.strEmpidField;
+            }
+            set {
+                this.strEmpidField = value;
+                this.RaisePropertyChanged("strEmpid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public System.DateTime OvertimeDate {
+            get {
+                return this.overtimeDateField;
+            }
+            set {
+                this.overtimeDateField = value;
+                this.RaisePropertyChanged("OvertimeDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public int OTGroupID {
+            get {
+                return this.oTGroupIDField;
+            }
+            set {
+                this.oTGroupIDField = value;
+                this.RaisePropertyChanged("OTGroupID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public int OTTypeID {
+            get {
+                return this.oTTypeIDField;
+            }
+            set {
+                this.oTTypeIDField = value;
+                this.RaisePropertyChanged("OTTypeID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public System.DateTime StartTime {
+            get {
+                return this.startTimeField;
+            }
+            set {
+                this.startTimeField = value;
+                this.RaisePropertyChanged("StartTime");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public System.DateTime EndTime {
+            get {
+                return this.endTimeField;
+            }
+            set {
+                this.endTimeField = value;
+                this.RaisePropertyChanged("EndTime");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public string strReason {
+            get {
+                return this.strReasonField;
+            }
+            set {
+                this.strReasonField = value;
+                this.RaisePropertyChanged("strReason");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public string strModifiedBy {
+            get {
+                return this.strModifiedByField;
+            }
+            set {
+                this.strModifiedByField = value;
+                this.RaisePropertyChanged("strModifiedBy");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
+        public System.DateTime ModifiedAt {
+            get {
+                return this.modifiedAtField;
+            }
+            set {
+                this.modifiedAtField = value;
+                this.RaisePropertyChanged("ModifiedAt");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class EmpeSwipeDetails : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int idField;
+        
+        private string strEmpidField;
+        
+        private System.DateTime eSwipeDateField;
+        
+        private int eSwipeTypeIdField;
+        
+        private string strCategoryField;
+        
+        private System.DateTime startTimeField;
+        
+        private System.DateTime endTimeField;
+        
+        private string strReasonField;
+        
+        private string strModifiedByField;
+        
+        private System.DateTime modifiedAtField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int ID {
+            get {
+                return this.idField;
+            }
+            set {
+                this.idField = value;
+                this.RaisePropertyChanged("ID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string strEmpid {
+            get {
+                return this.strEmpidField;
+            }
+            set {
+                this.strEmpidField = value;
+                this.RaisePropertyChanged("strEmpid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public System.DateTime eSwipeDate {
+            get {
+                return this.eSwipeDateField;
+            }
+            set {
+                this.eSwipeDateField = value;
+                this.RaisePropertyChanged("eSwipeDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public int eSwipeTypeId {
+            get {
+                return this.eSwipeTypeIdField;
+            }
+            set {
+                this.eSwipeTypeIdField = value;
+                this.RaisePropertyChanged("eSwipeTypeId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string strCategory {
+            get {
+                return this.strCategoryField;
+            }
+            set {
+                this.strCategoryField = value;
+                this.RaisePropertyChanged("strCategory");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public System.DateTime StartTime {
+            get {
+                return this.startTimeField;
+            }
+            set {
+                this.startTimeField = value;
+                this.RaisePropertyChanged("StartTime");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public System.DateTime EndTime {
+            get {
+                return this.endTimeField;
+            }
+            set {
+                this.endTimeField = value;
+                this.RaisePropertyChanged("EndTime");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public string strReason {
+            get {
+                return this.strReasonField;
+            }
+            set {
+                this.strReasonField = value;
+                this.RaisePropertyChanged("strReason");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public string strModifiedBy {
+            get {
+                return this.strModifiedByField;
+            }
+            set {
+                this.strModifiedByField = value;
+                this.RaisePropertyChanged("strModifiedBy");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
+        public System.DateTime ModifiedAt {
+            get {
+                return this.modifiedAtField;
+            }
+            set {
+                this.modifiedAtField = value;
+                this.RaisePropertyChanged("ModifiedAt");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class EmpBusinessTripDetails : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int idField;
+        
+        private string strEmpidField;
+        
+        private System.DateTime fromDateField;
+        
+        private System.DateTime toDateField;
+        
+        private string strRemarksField;
+        
+        private string strModifiedByField;
+        
+        private System.DateTime modifiedAtField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int ID {
+            get {
+                return this.idField;
+            }
+            set {
+                this.idField = value;
+                this.RaisePropertyChanged("ID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string strEmpid {
+            get {
+                return this.strEmpidField;
+            }
+            set {
+                this.strEmpidField = value;
+                this.RaisePropertyChanged("strEmpid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public System.DateTime FromDate {
+            get {
+                return this.fromDateField;
+            }
+            set {
+                this.fromDateField = value;
+                this.RaisePropertyChanged("FromDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public System.DateTime ToDate {
+            get {
+                return this.toDateField;
+            }
+            set {
+                this.toDateField = value;
+                this.RaisePropertyChanged("ToDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string strRemarks {
+            get {
+                return this.strRemarksField;
+            }
+            set {
+                this.strRemarksField = value;
+                this.RaisePropertyChanged("strRemarks");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string strModifiedBy {
+            get {
+                return this.strModifiedByField;
+            }
+            set {
+                this.strModifiedByField = value;
+                this.RaisePropertyChanged("strModifiedBy");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public System.DateTime ModifiedAt {
+            get {
+                return this.modifiedAtField;
+            }
+            set {
+                this.modifiedAtField = value;
+                this.RaisePropertyChanged("ModifiedAt");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class EmpLeaveDetails : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int idField;
+        
+        private string strEmpidField;
+        
+        private System.DateTime leaveDateField;
+        
+        private string strLeaveTypeField;
+        
+        private string strFirstSessionField;
+        
+        private string strSecondSessionField;
+        
+        private string strReasonField;
+        
+        private string strModifiedByField;
+        
+        private System.DateTime modifiedAtField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int ID {
+            get {
+                return this.idField;
+            }
+            set {
+                this.idField = value;
+                this.RaisePropertyChanged("ID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string strEmpid {
+            get {
+                return this.strEmpidField;
+            }
+            set {
+                this.strEmpidField = value;
+                this.RaisePropertyChanged("strEmpid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public System.DateTime LeaveDate {
+            get {
+                return this.leaveDateField;
+            }
+            set {
+                this.leaveDateField = value;
+                this.RaisePropertyChanged("LeaveDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string strLeaveType {
+            get {
+                return this.strLeaveTypeField;
+            }
+            set {
+                this.strLeaveTypeField = value;
+                this.RaisePropertyChanged("strLeaveType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string strFirstSession {
+            get {
+                return this.strFirstSessionField;
+            }
+            set {
+                this.strFirstSessionField = value;
+                this.RaisePropertyChanged("strFirstSession");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string strSecondSession {
+            get {
+                return this.strSecondSessionField;
+            }
+            set {
+                this.strSecondSessionField = value;
+                this.RaisePropertyChanged("strSecondSession");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public string strReason {
+            get {
+                return this.strReasonField;
+            }
+            set {
+                this.strReasonField = value;
+                this.RaisePropertyChanged("strReason");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public string strModifiedBy {
+            get {
+                return this.strModifiedByField;
+            }
+            set {
+                this.strModifiedByField = value;
+                this.RaisePropertyChanged("strModifiedBy");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public System.DateTime ModifiedAt {
+            get {
+                return this.modifiedAtField;
+            }
+            set {
+                this.modifiedAtField = value;
+                this.RaisePropertyChanged("ModifiedAt");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1174,7 +1929,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1262,7 +2017,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1364,7 +2119,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1508,7 +2263,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1610,7 +2365,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1698,7 +2453,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1828,7 +2583,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2014,7 +2769,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2130,7 +2885,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2232,7 +2987,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2404,7 +3159,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2548,7 +3303,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2566,7 +3321,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2696,7 +3451,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2826,7 +3581,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2900,7 +3655,155 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class MemoDetails : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string memoNumberField;
+        
+        private string memoBalanceField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string MemoNumber {
+            get {
+                return this.memoNumberField;
+            }
+            set {
+                this.memoNumberField = value;
+                this.RaisePropertyChanged("MemoNumber");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string MemoBalance {
+            get {
+                return this.memoBalanceField;
+            }
+            set {
+                this.memoBalanceField = value;
+                this.RaisePropertyChanged("MemoBalance");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class HelpDocument : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int strRollIDField;
+        
+        private int docIDField;
+        
+        private string strFileNameField;
+        
+        private bool isActiveField;
+        
+        private string strModifiedByField;
+        
+        private string modifiedAtField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int strRollID {
+            get {
+                return this.strRollIDField;
+            }
+            set {
+                this.strRollIDField = value;
+                this.RaisePropertyChanged("strRollID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public int DocID {
+            get {
+                return this.docIDField;
+            }
+            set {
+                this.docIDField = value;
+                this.RaisePropertyChanged("DocID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string strFileName {
+            get {
+                return this.strFileNameField;
+            }
+            set {
+                this.strFileNameField = value;
+                this.RaisePropertyChanged("strFileName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public bool IsActive {
+            get {
+                return this.isActiveField;
+            }
+            set {
+                this.isActiveField = value;
+                this.RaisePropertyChanged("IsActive");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string strModifiedBy {
+            get {
+                return this.strModifiedByField;
+            }
+            set {
+                this.strModifiedByField = value;
+                this.RaisePropertyChanged("strModifiedBy");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string ModifiedAt {
+            get {
+                return this.modifiedAtField;
+            }
+            set {
+                this.modifiedAtField = value;
+                this.RaisePropertyChanged("ModifiedAt");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2974,7 +3877,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3090,7 +3993,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3178,7 +4081,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3308,7 +4211,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3452,7 +4355,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3610,7 +4513,53 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class ResultData : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private bool statusField;
+        
+        private long idOutField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public bool Status {
+            get {
+                return this.statusField;
+            }
+            set {
+                this.statusField = value;
+                this.RaisePropertyChanged("Status");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public long IdOut {
+            get {
+                return this.idOutField;
+            }
+            set {
+                this.idOutField = value;
+                this.RaisePropertyChanged("IdOut");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3754,713 +4703,7 @@ namespace TOMS.TOS_Services {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class ProductionBreak : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int idField;
-        
-        private string strEmpidField;
-        
-        private bool isPBField;
-        
-        private System.DateTime dateField;
-        
-        private System.DateTime fromdateField;
-        
-        private System.DateTime todateField;
-        
-        private string strReasonField;
-        
-        private string strModifiedByField;
-        
-        private System.DateTime modifiedAtField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int ID {
-            get {
-                return this.idField;
-            }
-            set {
-                this.idField = value;
-                this.RaisePropertyChanged("ID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string strEmpid {
-            get {
-                return this.strEmpidField;
-            }
-            set {
-                this.strEmpidField = value;
-                this.RaisePropertyChanged("strEmpid");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public bool IsPB {
-            get {
-                return this.isPBField;
-            }
-            set {
-                this.isPBField = value;
-                this.RaisePropertyChanged("IsPB");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public System.DateTime Date {
-            get {
-                return this.dateField;
-            }
-            set {
-                this.dateField = value;
-                this.RaisePropertyChanged("Date");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public System.DateTime Fromdate {
-            get {
-                return this.fromdateField;
-            }
-            set {
-                this.fromdateField = value;
-                this.RaisePropertyChanged("Fromdate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public System.DateTime Todate {
-            get {
-                return this.todateField;
-            }
-            set {
-                this.todateField = value;
-                this.RaisePropertyChanged("Todate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public string strReason {
-            get {
-                return this.strReasonField;
-            }
-            set {
-                this.strReasonField = value;
-                this.RaisePropertyChanged("strReason");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public string strModifiedBy {
-            get {
-                return this.strModifiedByField;
-            }
-            set {
-                this.strModifiedByField = value;
-                this.RaisePropertyChanged("strModifiedBy");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
-        public System.DateTime ModifiedAt {
-            get {
-                return this.modifiedAtField;
-            }
-            set {
-                this.modifiedAtField = value;
-                this.RaisePropertyChanged("ModifiedAt");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class EMPShiftExtend : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int idField;
-        
-        private string strEmpidField;
-        
-        private System.DateTime shiftExtendDateField;
-        
-        private bool shiftRotateField;
-        
-        private System.DateTime rotateDateField;
-        
-        private bool isActiveField;
-        
-        private System.DateTime modifiedAtField;
-        
-        private string strModifiedByField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int ID {
-            get {
-                return this.idField;
-            }
-            set {
-                this.idField = value;
-                this.RaisePropertyChanged("ID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string strEmpid {
-            get {
-                return this.strEmpidField;
-            }
-            set {
-                this.strEmpidField = value;
-                this.RaisePropertyChanged("strEmpid");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public System.DateTime ShiftExtendDate {
-            get {
-                return this.shiftExtendDateField;
-            }
-            set {
-                this.shiftExtendDateField = value;
-                this.RaisePropertyChanged("ShiftExtendDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public bool ShiftRotate {
-            get {
-                return this.shiftRotateField;
-            }
-            set {
-                this.shiftRotateField = value;
-                this.RaisePropertyChanged("ShiftRotate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public System.DateTime RotateDate {
-            get {
-                return this.rotateDateField;
-            }
-            set {
-                this.rotateDateField = value;
-                this.RaisePropertyChanged("RotateDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public bool IsActive {
-            get {
-                return this.isActiveField;
-            }
-            set {
-                this.isActiveField = value;
-                this.RaisePropertyChanged("IsActive");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public System.DateTime ModifiedAt {
-            get {
-                return this.modifiedAtField;
-            }
-            set {
-                this.modifiedAtField = value;
-                this.RaisePropertyChanged("ModifiedAt");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public string strModifiedBy {
-            get {
-                return this.strModifiedByField;
-            }
-            set {
-                this.strModifiedByField = value;
-                this.RaisePropertyChanged("strModifiedBy");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class EmpOvertimeDetails : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int idField;
-        
-        private string strEmpidField;
-        
-        private System.DateTime overtimeDateField;
-        
-        private int oTGroupIDField;
-        
-        private int oTTypeIDField;
-        
-        private System.DateTime startTimeField;
-        
-        private System.DateTime endTimeField;
-        
-        private string strReasonField;
-        
-        private string strModifiedByField;
-        
-        private System.DateTime modifiedAtField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int ID {
-            get {
-                return this.idField;
-            }
-            set {
-                this.idField = value;
-                this.RaisePropertyChanged("ID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string strEmpid {
-            get {
-                return this.strEmpidField;
-            }
-            set {
-                this.strEmpidField = value;
-                this.RaisePropertyChanged("strEmpid");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public System.DateTime OvertimeDate {
-            get {
-                return this.overtimeDateField;
-            }
-            set {
-                this.overtimeDateField = value;
-                this.RaisePropertyChanged("OvertimeDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public int OTGroupID {
-            get {
-                return this.oTGroupIDField;
-            }
-            set {
-                this.oTGroupIDField = value;
-                this.RaisePropertyChanged("OTGroupID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public int OTTypeID {
-            get {
-                return this.oTTypeIDField;
-            }
-            set {
-                this.oTTypeIDField = value;
-                this.RaisePropertyChanged("OTTypeID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public System.DateTime StartTime {
-            get {
-                return this.startTimeField;
-            }
-            set {
-                this.startTimeField = value;
-                this.RaisePropertyChanged("StartTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public System.DateTime EndTime {
-            get {
-                return this.endTimeField;
-            }
-            set {
-                this.endTimeField = value;
-                this.RaisePropertyChanged("EndTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public string strReason {
-            get {
-                return this.strReasonField;
-            }
-            set {
-                this.strReasonField = value;
-                this.RaisePropertyChanged("strReason");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
-        public string strModifiedBy {
-            get {
-                return this.strModifiedByField;
-            }
-            set {
-                this.strModifiedByField = value;
-                this.RaisePropertyChanged("strModifiedBy");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
-        public System.DateTime ModifiedAt {
-            get {
-                return this.modifiedAtField;
-            }
-            set {
-                this.modifiedAtField = value;
-                this.RaisePropertyChanged("ModifiedAt");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class EmpeSwipeDetails : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int idField;
-        
-        private string strEmpidField;
-        
-        private System.DateTime eSwipeDateField;
-        
-        private int eSwipeTypeIdField;
-        
-        private string strCategoryField;
-        
-        private System.DateTime startTimeField;
-        
-        private System.DateTime endTimeField;
-        
-        private string strReasonField;
-        
-        private string strModifiedByField;
-        
-        private System.DateTime modifiedAtField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int ID {
-            get {
-                return this.idField;
-            }
-            set {
-                this.idField = value;
-                this.RaisePropertyChanged("ID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string strEmpid {
-            get {
-                return this.strEmpidField;
-            }
-            set {
-                this.strEmpidField = value;
-                this.RaisePropertyChanged("strEmpid");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public System.DateTime eSwipeDate {
-            get {
-                return this.eSwipeDateField;
-            }
-            set {
-                this.eSwipeDateField = value;
-                this.RaisePropertyChanged("eSwipeDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public int eSwipeTypeId {
-            get {
-                return this.eSwipeTypeIdField;
-            }
-            set {
-                this.eSwipeTypeIdField = value;
-                this.RaisePropertyChanged("eSwipeTypeId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public string strCategory {
-            get {
-                return this.strCategoryField;
-            }
-            set {
-                this.strCategoryField = value;
-                this.RaisePropertyChanged("strCategory");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public System.DateTime StartTime {
-            get {
-                return this.startTimeField;
-            }
-            set {
-                this.startTimeField = value;
-                this.RaisePropertyChanged("StartTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public System.DateTime EndTime {
-            get {
-                return this.endTimeField;
-            }
-            set {
-                this.endTimeField = value;
-                this.RaisePropertyChanged("EndTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public string strReason {
-            get {
-                return this.strReasonField;
-            }
-            set {
-                this.strReasonField = value;
-                this.RaisePropertyChanged("strReason");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
-        public string strModifiedBy {
-            get {
-                return this.strModifiedByField;
-            }
-            set {
-                this.strModifiedByField = value;
-                this.RaisePropertyChanged("strModifiedBy");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
-        public System.DateTime ModifiedAt {
-            get {
-                return this.modifiedAtField;
-            }
-            set {
-                this.modifiedAtField = value;
-                this.RaisePropertyChanged("ModifiedAt");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class EmpBusinessTripDetails : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int idField;
-        
-        private string strEmpidField;
-        
-        private System.DateTime fromDateField;
-        
-        private System.DateTime toDateField;
-        
-        private string strRemarksField;
-        
-        private string strModifiedByField;
-        
-        private System.DateTime modifiedAtField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int ID {
-            get {
-                return this.idField;
-            }
-            set {
-                this.idField = value;
-                this.RaisePropertyChanged("ID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string strEmpid {
-            get {
-                return this.strEmpidField;
-            }
-            set {
-                this.strEmpidField = value;
-                this.RaisePropertyChanged("strEmpid");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public System.DateTime FromDate {
-            get {
-                return this.fromDateField;
-            }
-            set {
-                this.fromDateField = value;
-                this.RaisePropertyChanged("FromDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public System.DateTime ToDate {
-            get {
-                return this.toDateField;
-            }
-            set {
-                this.toDateField = value;
-                this.RaisePropertyChanged("ToDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public string strRemarks {
-            get {
-                return this.strRemarksField;
-            }
-            set {
-                this.strRemarksField = value;
-                this.RaisePropertyChanged("strRemarks");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public string strModifiedBy {
-            get {
-                return this.strModifiedByField;
-            }
-            set {
-                this.strModifiedByField = value;
-                this.RaisePropertyChanged("strModifiedBy");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public System.DateTime ModifiedAt {
-            get {
-                return this.modifiedAtField;
-            }
-            set {
-                this.modifiedAtField = value;
-                this.RaisePropertyChanged("ModifiedAt");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4547,242 +4790,6 @@ namespace TOMS.TOS_Services {
         }
     }
     
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class EmpLeaveDetails : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int idField;
-        
-        private string strEmpidField;
-        
-        private System.DateTime leaveDateField;
-        
-        private string strLeaveTypeField;
-        
-        private string strFirstSessionField;
-        
-        private string strSecondSessionField;
-        
-        private string strReasonField;
-        
-        private string strModifiedByField;
-        
-        private System.DateTime modifiedAtField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int ID {
-            get {
-                return this.idField;
-            }
-            set {
-                this.idField = value;
-                this.RaisePropertyChanged("ID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string strEmpid {
-            get {
-                return this.strEmpidField;
-            }
-            set {
-                this.strEmpidField = value;
-                this.RaisePropertyChanged("strEmpid");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public System.DateTime LeaveDate {
-            get {
-                return this.leaveDateField;
-            }
-            set {
-                this.leaveDateField = value;
-                this.RaisePropertyChanged("LeaveDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public string strLeaveType {
-            get {
-                return this.strLeaveTypeField;
-            }
-            set {
-                this.strLeaveTypeField = value;
-                this.RaisePropertyChanged("strLeaveType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public string strFirstSession {
-            get {
-                return this.strFirstSessionField;
-            }
-            set {
-                this.strFirstSessionField = value;
-                this.RaisePropertyChanged("strFirstSession");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public string strSecondSession {
-            get {
-                return this.strSecondSessionField;
-            }
-            set {
-                this.strSecondSessionField = value;
-                this.RaisePropertyChanged("strSecondSession");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public string strReason {
-            get {
-                return this.strReasonField;
-            }
-            set {
-                this.strReasonField = value;
-                this.RaisePropertyChanged("strReason");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public string strModifiedBy {
-            get {
-                return this.strModifiedByField;
-            }
-            set {
-                this.strModifiedByField = value;
-                this.RaisePropertyChanged("strModifiedBy");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
-        public System.DateTime ModifiedAt {
-            get {
-                return this.modifiedAtField;
-            }
-            set {
-                this.modifiedAtField = value;
-                this.RaisePropertyChanged("ModifiedAt");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class MemoDetails : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string memoNumberField;
-        
-        private string memoBalanceField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string MemoNumber {
-            get {
-                return this.memoNumberField;
-            }
-            set {
-                this.memoNumberField = value;
-                this.RaisePropertyChanged("MemoNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string MemoBalance {
-            get {
-                return this.memoBalanceField;
-            }
-            set {
-                this.memoBalanceField = value;
-                this.RaisePropertyChanged("MemoBalance");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class ResultData : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private bool statusField;
-        
-        private long idOutField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public bool Status {
-            get {
-                return this.statusField;
-            }
-            set {
-                this.statusField = value;
-                this.RaisePropertyChanged("Status");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public long IdOut {
-            get {
-                return this.idOutField;
-            }
-            set {
-                this.idOutField = value;
-                this.RaisePropertyChanged("IdOut");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface TOSServicesSoapChannel : TOMS.TOS_Services.TOSServicesSoap, System.ServiceModel.IClientChannel {
     }
@@ -4808,270 +4815,6 @@ namespace TOMS.TOS_Services {
         
         public TOSServicesSoapClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(binding, remoteAddress) {
-        }
-        
-        public string GetJsonHelpDocument(int Id) {
-            return base.Channel.GetJsonHelpDocument(Id);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonHelpDocumentAsync(int Id) {
-            return base.Channel.GetJsonHelpDocumentAsync(Id);
-        }
-        
-        public string GetJsonGetHelpDocumentlist(string Id) {
-            return base.Channel.GetJsonGetHelpDocumentlist(Id);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonGetHelpDocumentlistAsync(string Id) {
-            return base.Channel.GetJsonGetHelpDocumentlistAsync(Id);
-        }
-        
-        public TOMS.TOS_Services.ResultData SaveHelpDocument(TOMS.TOS_Services.HelpDocument objHelp) {
-            return base.Channel.SaveHelpDocument(objHelp);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveHelpDocumentAsync(TOMS.TOS_Services.HelpDocument objHelp) {
-            return base.Channel.SaveHelpDocumentAsync(objHelp);
-        }
-        
-        public string GetJsonMemoDetails(int Id, string UserID) {
-            return base.Channel.GetJsonMemoDetails(Id, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonMemoDetailsAsync(int Id, string UserID) {
-            return base.Channel.GetJsonMemoDetailsAsync(Id, UserID);
-        }
-        
-        public string GetJsonWBSId(string Id, string UserID) {
-            return base.Channel.GetJsonWBSId(Id, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonWBSIdAsync(string Id, string UserID) {
-            return base.Channel.GetJsonWBSIdAsync(Id, UserID);
-        }
-        
-        public string GetJsonMemoBalanceDetails(string MemoNumber) {
-            return base.Channel.GetJsonMemoBalanceDetails(MemoNumber);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonMemoBalanceDetailsAsync(string MemoNumber) {
-            return base.Channel.GetJsonMemoBalanceDetailsAsync(MemoNumber);
-        }
-        
-        public TOMS.TOS_Services.MemoDetails[] GetMemoDetailsList(int Id, string UserID) {
-            return base.Channel.GetMemoDetailsList(Id, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.MemoDetails[]> GetMemoDetailsListAsync(int Id, string UserID) {
-            return base.Channel.GetMemoDetailsListAsync(Id, UserID);
-        }
-        
-        public string GetJsonBalancMemoNumber(int Id, string UserID) {
-            return base.Channel.GetJsonBalancMemoNumber(Id, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonBalancMemoNumberAsync(int Id, string UserID) {
-            return base.Channel.GetJsonBalancMemoNumberAsync(Id, UserID);
-        }
-        
-        public TOMS.TOS_Services.MemoDetails[] GetJsonBalancMemoNumberList(int Id, string UserID) {
-            return base.Channel.GetJsonBalancMemoNumberList(Id, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.MemoDetails[]> GetJsonBalancMemoNumberListAsync(int Id, string UserID) {
-            return base.Channel.GetJsonBalancMemoNumberListAsync(Id, UserID);
-        }
-        
-        public System.Data.DataTable GetJsonMemoTransfer(string FromMemoNumber, string ToMemoNumber, string UserID) {
-            return base.Channel.GetJsonMemoTransfer(FromMemoNumber, ToMemoNumber, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<System.Data.DataTable> GetJsonMemoTransferAsync(string FromMemoNumber, string ToMemoNumber, string UserID) {
-            return base.Channel.GetJsonMemoTransferAsync(FromMemoNumber, ToMemoNumber, UserID);
-        }
-        
-        public System.Data.DataTable GetJsonNewMemoTransfer(string FromMemoNumber, string FromWBSid, string ToMemoNumber, string ToWBSId, string TransferAmount, string TransferNote, string UserID) {
-            return base.Channel.GetJsonNewMemoTransfer(FromMemoNumber, FromWBSid, ToMemoNumber, ToWBSId, TransferAmount, TransferNote, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<System.Data.DataTable> GetJsonNewMemoTransferAsync(string FromMemoNumber, string FromWBSid, string ToMemoNumber, string ToWBSId, string TransferAmount, string TransferNote, string UserID) {
-            return base.Channel.GetJsonNewMemoTransferAsync(FromMemoNumber, FromWBSid, ToMemoNumber, ToWBSId, TransferAmount, TransferNote, UserID);
-        }
-        
-        public System.Data.DataTable GetJsonPostingRetrigger(string Type, string Legalentity, string PID, string Userid, string UserID1) {
-            return base.Channel.GetJsonPostingRetrigger(Type, Legalentity, PID, Userid, UserID1);
-        }
-        
-        public System.Threading.Tasks.Task<System.Data.DataTable> GetJsonPostingRetriggerAsync(string Type, string Legalentity, string PID, string Userid, string UserID1) {
-            return base.Channel.GetJsonPostingRetriggerAsync(Type, Legalentity, PID, Userid, UserID1);
-        }
-        
-        public TOMS.TOS_Services.ResultData SaveEmpLeaveDetails(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails) {
-            return base.Channel.SaveEmpLeaveDetails(objEmpLeaveDetails);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpLeaveDetailsAsync(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails) {
-            return base.Channel.SaveEmpLeaveDetailsAsync(objEmpLeaveDetails);
-        }
-        
-        public bool DeleteEmpLeaveDetails(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails) {
-            return base.Channel.DeleteEmpLeaveDetails(objEmpLeaveDetails);
-        }
-        
-        public System.Threading.Tasks.Task<bool> DeleteEmpLeaveDetailsAsync(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails) {
-            return base.Channel.DeleteEmpLeaveDetailsAsync(objEmpLeaveDetails);
-        }
-        
-        public string GetJsonEmpBusinessTripDetails(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
-            return base.Channel.GetJsonEmpBusinessTripDetails(EmpId, omis, Fromdate, Todate, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonEmpBusinessTripDetailsAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
-            return base.Channel.GetJsonEmpBusinessTripDetailsAsync(EmpId, omis, Fromdate, Todate, UserID);
-        }
-        
-        public TOMS.TOS_Services.EmpBusinessTripDetails[] GetEmpBusinessTripDetailsList(int Id) {
-            return base.Channel.GetEmpBusinessTripDetailsList(Id);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.EmpBusinessTripDetails[]> GetEmpBusinessTripDetailsListAsync(int Id) {
-            return base.Channel.GetEmpBusinessTripDetailsListAsync(Id);
-        }
-        
-        public TOMS.TOS_Services.ResultData SaveEmpBusinessTripDetails(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails) {
-            return base.Channel.SaveEmpBusinessTripDetails(objEmpBusinessTripDetails);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpBusinessTripDetailsAsync(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails) {
-            return base.Channel.SaveEmpBusinessTripDetailsAsync(objEmpBusinessTripDetails);
-        }
-        
-        public bool DeleteEmpBusinessTripDetails(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails) {
-            return base.Channel.DeleteEmpBusinessTripDetails(objEmpBusinessTripDetails);
-        }
-        
-        public System.Threading.Tasks.Task<bool> DeleteEmpBusinessTripDetailsAsync(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails) {
-            return base.Channel.DeleteEmpBusinessTripDetailsAsync(objEmpBusinessTripDetails);
-        }
-        
-        public string GetJsonEmpeSwipeDetails(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
-            return base.Channel.GetJsonEmpeSwipeDetails(EmpId, omis, Fromdate, Todate, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonEmpeSwipeDetailsAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
-            return base.Channel.GetJsonEmpeSwipeDetailsAsync(EmpId, omis, Fromdate, Todate, UserID);
-        }
-        
-        public TOMS.TOS_Services.EmpeSwipeDetails[] GetEmpeSwipeDetailsList(int Id) {
-            return base.Channel.GetEmpeSwipeDetailsList(Id);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.EmpeSwipeDetails[]> GetEmpeSwipeDetailsListAsync(int Id) {
-            return base.Channel.GetEmpeSwipeDetailsListAsync(Id);
-        }
-        
-        public TOMS.TOS_Services.ResultData SaveEmpeSwipeDetails(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails) {
-            return base.Channel.SaveEmpeSwipeDetails(objEmpeSwipeDetails);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpeSwipeDetailsAsync(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails) {
-            return base.Channel.SaveEmpeSwipeDetailsAsync(objEmpeSwipeDetails);
-        }
-        
-        public bool DeleteEmpeSwipeDetails(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails) {
-            return base.Channel.DeleteEmpeSwipeDetails(objEmpeSwipeDetails);
-        }
-        
-        public System.Threading.Tasks.Task<bool> DeleteEmpeSwipeDetailsAsync(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails) {
-            return base.Channel.DeleteEmpeSwipeDetailsAsync(objEmpeSwipeDetails);
-        }
-        
-        public string GetJsonEmpOvertimeDetails(string Empid, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
-            return base.Channel.GetJsonEmpOvertimeDetails(Empid, omis, Fromdate, Todate, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonEmpOvertimeDetailsAsync(string Empid, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
-            return base.Channel.GetJsonEmpOvertimeDetailsAsync(Empid, omis, Fromdate, Todate, UserID);
-        }
-        
-        public TOMS.TOS_Services.EmpOvertimeDetails[] GetEmpOvertimeDetailsList(int Id) {
-            return base.Channel.GetEmpOvertimeDetailsList(Id);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.EmpOvertimeDetails[]> GetEmpOvertimeDetailsListAsync(int Id) {
-            return base.Channel.GetEmpOvertimeDetailsListAsync(Id);
-        }
-        
-        public TOMS.TOS_Services.ResultData SaveEmpOvertimeDetails(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails) {
-            return base.Channel.SaveEmpOvertimeDetails(objEmpOvertimeDetails);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpOvertimeDetailsAsync(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails) {
-            return base.Channel.SaveEmpOvertimeDetailsAsync(objEmpOvertimeDetails);
-        }
-        
-        public bool DeleteEmpOvertimeDetails(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails) {
-            return base.Channel.DeleteEmpOvertimeDetails(objEmpOvertimeDetails);
-        }
-        
-        public System.Threading.Tasks.Task<bool> DeleteEmpOvertimeDetailsAsync(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails) {
-            return base.Channel.DeleteEmpOvertimeDetailsAsync(objEmpOvertimeDetails);
-        }
-        
-        public string GetJsonEMPShiftExtend(string EmpId, TOMS.TOS_Services.OMIS omis, string UserID) {
-            return base.Channel.GetJsonEMPShiftExtend(EmpId, omis, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonEMPShiftExtendAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string UserID) {
-            return base.Channel.GetJsonEMPShiftExtendAsync(EmpId, omis, UserID);
-        }
-        
-        public TOMS.TOS_Services.EMPShiftExtend[] GetEMPShiftExtendList(int Id) {
-            return base.Channel.GetEMPShiftExtendList(Id);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.EMPShiftExtend[]> GetEMPShiftExtendListAsync(int Id) {
-            return base.Channel.GetEMPShiftExtendListAsync(Id);
-        }
-        
-        public TOMS.TOS_Services.ResultData SaveEMPShiftExtend(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend) {
-            return base.Channel.SaveEMPShiftExtend(objEMPShiftExtend);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEMPShiftExtendAsync(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend) {
-            return base.Channel.SaveEMPShiftExtendAsync(objEMPShiftExtend);
-        }
-        
-        public bool DeleteEMPShiftExtend(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend) {
-            return base.Channel.DeleteEMPShiftExtend(objEMPShiftExtend);
-        }
-        
-        public System.Threading.Tasks.Task<bool> DeleteEMPShiftExtendAsync(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend) {
-            return base.Channel.DeleteEMPShiftExtendAsync(objEMPShiftExtend);
-        }
-        
-        public string GetJsonProductionBreak(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
-            return base.Channel.GetJsonProductionBreak(EmpId, omis, Fromdate, Todate, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonProductionBreakAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
-            return base.Channel.GetJsonProductionBreakAsync(EmpId, omis, Fromdate, Todate, UserID);
-        }
-        
-        public TOMS.TOS_Services.ProductionBreak[] GetProductionBreakList(int Id) {
-            return base.Channel.GetProductionBreakList(Id);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.ProductionBreak[]> GetProductionBreakListAsync(int Id) {
-            return base.Channel.GetProductionBreakListAsync(Id);
-        }
-        
-        public TOMS.TOS_Services.ResultData SaveProductionBreak(TOMS.TOS_Services.ProductionBreak objProductionBreak) {
-            return base.Channel.SaveProductionBreak(objProductionBreak);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveProductionBreakAsync(TOMS.TOS_Services.ProductionBreak objProductionBreak) {
-            return base.Channel.SaveProductionBreakAsync(objProductionBreak);
         }
         
         public bool DeleteProductionBreak(TOMS.TOS_Services.ProductionBreak objProductionBreak) {
@@ -5416,6 +5159,110 @@ namespace TOMS.TOS_Services {
         
         public System.Threading.Tasks.Task<string> GetJsonGetRoleAsync(int Id) {
             return base.Channel.GetJsonGetRoleAsync(Id);
+        }
+        
+        public string GetJsonHelpDocument(int Id) {
+            return base.Channel.GetJsonHelpDocument(Id);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonHelpDocumentAsync(int Id) {
+            return base.Channel.GetJsonHelpDocumentAsync(Id);
+        }
+        
+        public string GetJsonGetHelpDocumentlist(string Id) {
+            return base.Channel.GetJsonGetHelpDocumentlist(Id);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonGetHelpDocumentlistAsync(string Id) {
+            return base.Channel.GetJsonGetHelpDocumentlistAsync(Id);
+        }
+        
+        public TOMS.TOS_Services.ResultData SaveHelpDocument(TOMS.TOS_Services.HelpDocument objHelp) {
+            return base.Channel.SaveHelpDocument(objHelp);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveHelpDocumentAsync(TOMS.TOS_Services.HelpDocument objHelp) {
+            return base.Channel.SaveHelpDocumentAsync(objHelp);
+        }
+        
+        public string GetJsonMemoDetails(int Id, string UserID) {
+            return base.Channel.GetJsonMemoDetails(Id, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonMemoDetailsAsync(int Id, string UserID) {
+            return base.Channel.GetJsonMemoDetailsAsync(Id, UserID);
+        }
+        
+        public string GetJsonWBSId(string Id, string UserID) {
+            return base.Channel.GetJsonWBSId(Id, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonWBSIdAsync(string Id, string UserID) {
+            return base.Channel.GetJsonWBSIdAsync(Id, UserID);
+        }
+        
+        public string GetJsonMemoBalanceDetails(string MemoNumber) {
+            return base.Channel.GetJsonMemoBalanceDetails(MemoNumber);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonMemoBalanceDetailsAsync(string MemoNumber) {
+            return base.Channel.GetJsonMemoBalanceDetailsAsync(MemoNumber);
+        }
+        
+        public TOMS.TOS_Services.MemoDetails[] GetMemoDetailsList(int Id, string UserID) {
+            return base.Channel.GetMemoDetailsList(Id, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.MemoDetails[]> GetMemoDetailsListAsync(int Id, string UserID) {
+            return base.Channel.GetMemoDetailsListAsync(Id, UserID);
+        }
+        
+        public string GetJsonBalancMemoNumber(int Id, string UserID) {
+            return base.Channel.GetJsonBalancMemoNumber(Id, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonBalancMemoNumberAsync(int Id, string UserID) {
+            return base.Channel.GetJsonBalancMemoNumberAsync(Id, UserID);
+        }
+        
+        public TOMS.TOS_Services.MemoDetails[] GetJsonBalancMemoNumberList(int Id, string UserID) {
+            return base.Channel.GetJsonBalancMemoNumberList(Id, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.MemoDetails[]> GetJsonBalancMemoNumberListAsync(int Id, string UserID) {
+            return base.Channel.GetJsonBalancMemoNumberListAsync(Id, UserID);
+        }
+        
+        public System.Data.DataTable GetJsonMemoTransfer(string FromMemoNumber, string ToMemoNumber, string UserID) {
+            return base.Channel.GetJsonMemoTransfer(FromMemoNumber, ToMemoNumber, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<System.Data.DataTable> GetJsonMemoTransferAsync(string FromMemoNumber, string ToMemoNumber, string UserID) {
+            return base.Channel.GetJsonMemoTransferAsync(FromMemoNumber, ToMemoNumber, UserID);
+        }
+        
+        public System.Data.DataTable GetJsonNewMemoTransfer(string FromMemoNumber, string FromWBSid, string ToMemoNumber, string ToWBSId, string TransferAmount, string TransferNote, string UserID) {
+            return base.Channel.GetJsonNewMemoTransfer(FromMemoNumber, FromWBSid, ToMemoNumber, ToWBSId, TransferAmount, TransferNote, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<System.Data.DataTable> GetJsonNewMemoTransferAsync(string FromMemoNumber, string FromWBSid, string ToMemoNumber, string ToWBSId, string TransferAmount, string TransferNote, string UserID) {
+            return base.Channel.GetJsonNewMemoTransferAsync(FromMemoNumber, FromWBSid, ToMemoNumber, ToWBSId, TransferAmount, TransferNote, UserID);
+        }
+        
+        public System.Data.DataTable GetJsonPostingRetrigger(string Type, string Legalentity, string PID, string Userid, string UserID1) {
+            return base.Channel.GetJsonPostingRetrigger(Type, Legalentity, PID, Userid, UserID1);
+        }
+        
+        public System.Threading.Tasks.Task<System.Data.DataTable> GetJsonPostingRetriggerAsync(string Type, string Legalentity, string PID, string Userid, string UserID1) {
+            return base.Channel.GetJsonPostingRetriggerAsync(Type, Legalentity, PID, Userid, UserID1);
+        }
+        
+        public string GetJsonPInfoReportData(string EmpId, string FromDate, string ToDate, string PID, string Info_Type, string Site, string Status) {
+            return base.Channel.GetJsonPInfoReportData(EmpId, FromDate, ToDate, PID, Info_Type, Site, Status);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonPInfoReportDataAsync(string EmpId, string FromDate, string ToDate, string PID, string Info_Type, string Site, string Status) {
+            return base.Channel.GetJsonPInfoReportDataAsync(EmpId, FromDate, ToDate, PID, Info_Type, Site, Status);
         }
         
         public bool SaveErrorLog(TOMS.TOS_Services.LogError ex) {
@@ -5912,6 +5759,174 @@ namespace TOMS.TOS_Services {
         
         public System.Threading.Tasks.Task<TOMS.TOS_Services.EmpLeaveDetails[]> GetEmpLeaveDetailsListAsync(int Id) {
             return base.Channel.GetEmpLeaveDetailsListAsync(Id);
+        }
+        
+        public TOMS.TOS_Services.ResultData SaveEmpLeaveDetails(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails) {
+            return base.Channel.SaveEmpLeaveDetails(objEmpLeaveDetails);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpLeaveDetailsAsync(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails) {
+            return base.Channel.SaveEmpLeaveDetailsAsync(objEmpLeaveDetails);
+        }
+        
+        public bool DeleteEmpLeaveDetails(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails) {
+            return base.Channel.DeleteEmpLeaveDetails(objEmpLeaveDetails);
+        }
+        
+        public System.Threading.Tasks.Task<bool> DeleteEmpLeaveDetailsAsync(TOMS.TOS_Services.EmpLeaveDetails objEmpLeaveDetails) {
+            return base.Channel.DeleteEmpLeaveDetailsAsync(objEmpLeaveDetails);
+        }
+        
+        public string GetJsonEmpBusinessTripDetails(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
+            return base.Channel.GetJsonEmpBusinessTripDetails(EmpId, omis, Fromdate, Todate, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonEmpBusinessTripDetailsAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
+            return base.Channel.GetJsonEmpBusinessTripDetailsAsync(EmpId, omis, Fromdate, Todate, UserID);
+        }
+        
+        public TOMS.TOS_Services.EmpBusinessTripDetails[] GetEmpBusinessTripDetailsList(int Id) {
+            return base.Channel.GetEmpBusinessTripDetailsList(Id);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.EmpBusinessTripDetails[]> GetEmpBusinessTripDetailsListAsync(int Id) {
+            return base.Channel.GetEmpBusinessTripDetailsListAsync(Id);
+        }
+        
+        public TOMS.TOS_Services.ResultData SaveEmpBusinessTripDetails(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails) {
+            return base.Channel.SaveEmpBusinessTripDetails(objEmpBusinessTripDetails);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpBusinessTripDetailsAsync(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails) {
+            return base.Channel.SaveEmpBusinessTripDetailsAsync(objEmpBusinessTripDetails);
+        }
+        
+        public bool DeleteEmpBusinessTripDetails(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails) {
+            return base.Channel.DeleteEmpBusinessTripDetails(objEmpBusinessTripDetails);
+        }
+        
+        public System.Threading.Tasks.Task<bool> DeleteEmpBusinessTripDetailsAsync(TOMS.TOS_Services.EmpBusinessTripDetails objEmpBusinessTripDetails) {
+            return base.Channel.DeleteEmpBusinessTripDetailsAsync(objEmpBusinessTripDetails);
+        }
+        
+        public string GetJsonEmpeSwipeDetails(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
+            return base.Channel.GetJsonEmpeSwipeDetails(EmpId, omis, Fromdate, Todate, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonEmpeSwipeDetailsAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
+            return base.Channel.GetJsonEmpeSwipeDetailsAsync(EmpId, omis, Fromdate, Todate, UserID);
+        }
+        
+        public TOMS.TOS_Services.EmpeSwipeDetails[] GetEmpeSwipeDetailsList(int Id) {
+            return base.Channel.GetEmpeSwipeDetailsList(Id);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.EmpeSwipeDetails[]> GetEmpeSwipeDetailsListAsync(int Id) {
+            return base.Channel.GetEmpeSwipeDetailsListAsync(Id);
+        }
+        
+        public TOMS.TOS_Services.ResultData SaveEmpeSwipeDetails(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails) {
+            return base.Channel.SaveEmpeSwipeDetails(objEmpeSwipeDetails);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpeSwipeDetailsAsync(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails) {
+            return base.Channel.SaveEmpeSwipeDetailsAsync(objEmpeSwipeDetails);
+        }
+        
+        public bool DeleteEmpeSwipeDetails(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails) {
+            return base.Channel.DeleteEmpeSwipeDetails(objEmpeSwipeDetails);
+        }
+        
+        public System.Threading.Tasks.Task<bool> DeleteEmpeSwipeDetailsAsync(TOMS.TOS_Services.EmpeSwipeDetails objEmpeSwipeDetails) {
+            return base.Channel.DeleteEmpeSwipeDetailsAsync(objEmpeSwipeDetails);
+        }
+        
+        public string GetJsonEmpOvertimeDetails(string Empid, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
+            return base.Channel.GetJsonEmpOvertimeDetails(Empid, omis, Fromdate, Todate, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonEmpOvertimeDetailsAsync(string Empid, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
+            return base.Channel.GetJsonEmpOvertimeDetailsAsync(Empid, omis, Fromdate, Todate, UserID);
+        }
+        
+        public TOMS.TOS_Services.EmpOvertimeDetails[] GetEmpOvertimeDetailsList(int Id) {
+            return base.Channel.GetEmpOvertimeDetailsList(Id);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.EmpOvertimeDetails[]> GetEmpOvertimeDetailsListAsync(int Id) {
+            return base.Channel.GetEmpOvertimeDetailsListAsync(Id);
+        }
+        
+        public TOMS.TOS_Services.ResultData SaveEmpOvertimeDetails(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails) {
+            return base.Channel.SaveEmpOvertimeDetails(objEmpOvertimeDetails);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEmpOvertimeDetailsAsync(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails) {
+            return base.Channel.SaveEmpOvertimeDetailsAsync(objEmpOvertimeDetails);
+        }
+        
+        public bool DeleteEmpOvertimeDetails(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails) {
+            return base.Channel.DeleteEmpOvertimeDetails(objEmpOvertimeDetails);
+        }
+        
+        public System.Threading.Tasks.Task<bool> DeleteEmpOvertimeDetailsAsync(TOMS.TOS_Services.EmpOvertimeDetails objEmpOvertimeDetails) {
+            return base.Channel.DeleteEmpOvertimeDetailsAsync(objEmpOvertimeDetails);
+        }
+        
+        public string GetJsonEMPShiftExtend(string EmpId, TOMS.TOS_Services.OMIS omis, string UserID) {
+            return base.Channel.GetJsonEMPShiftExtend(EmpId, omis, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonEMPShiftExtendAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string UserID) {
+            return base.Channel.GetJsonEMPShiftExtendAsync(EmpId, omis, UserID);
+        }
+        
+        public TOMS.TOS_Services.EMPShiftExtend[] GetEMPShiftExtendList(int Id) {
+            return base.Channel.GetEMPShiftExtendList(Id);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.EMPShiftExtend[]> GetEMPShiftExtendListAsync(int Id) {
+            return base.Channel.GetEMPShiftExtendListAsync(Id);
+        }
+        
+        public TOMS.TOS_Services.ResultData SaveEMPShiftExtend(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend) {
+            return base.Channel.SaveEMPShiftExtend(objEMPShiftExtend);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveEMPShiftExtendAsync(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend) {
+            return base.Channel.SaveEMPShiftExtendAsync(objEMPShiftExtend);
+        }
+        
+        public bool DeleteEMPShiftExtend(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend) {
+            return base.Channel.DeleteEMPShiftExtend(objEMPShiftExtend);
+        }
+        
+        public System.Threading.Tasks.Task<bool> DeleteEMPShiftExtendAsync(TOMS.TOS_Services.EMPShiftExtend objEMPShiftExtend) {
+            return base.Channel.DeleteEMPShiftExtendAsync(objEMPShiftExtend);
+        }
+        
+        public string GetJsonProductionBreak(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
+            return base.Channel.GetJsonProductionBreak(EmpId, omis, Fromdate, Todate, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonProductionBreakAsync(string EmpId, TOMS.TOS_Services.OMIS omis, string Fromdate, string Todate, string UserID) {
+            return base.Channel.GetJsonProductionBreakAsync(EmpId, omis, Fromdate, Todate, UserID);
+        }
+        
+        public TOMS.TOS_Services.ProductionBreak[] GetProductionBreakList(int Id) {
+            return base.Channel.GetProductionBreakList(Id);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.ProductionBreak[]> GetProductionBreakListAsync(int Id) {
+            return base.Channel.GetProductionBreakListAsync(Id);
+        }
+        
+        public TOMS.TOS_Services.ResultData SaveProductionBreak(TOMS.TOS_Services.ProductionBreak objProductionBreak) {
+            return base.Channel.SaveProductionBreak(objProductionBreak);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.TOS_Services.ResultData> SaveProductionBreakAsync(TOMS.TOS_Services.ProductionBreak objProductionBreak) {
+            return base.Channel.SaveProductionBreakAsync(objProductionBreak);
         }
     }
 }

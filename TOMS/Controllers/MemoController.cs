@@ -236,7 +236,7 @@ namespace TOMS.Controllers
                 //string strJsonNew = Masmodel.GetJsonMemoTransfer(0);
                 //return base.BuildJsonLarge(true, 200, "success", strJson);
 
-                DataTable dt = Masmodel.GetJsonNewMemoTransfer("CheckImport_" + MenuId, FromMemoNumber, FromWBSid, ToMemoNumber, ToWBSId, TransferAmount, TransferNote, userId);
+                DataTable dt = null;//Masmodel.GetJsonNewMemoTransfer("CheckImport_" + MenuId, FromMemoNumber, FromWBSid, ToMemoNumber, ToWBSId, TransferAmount, TransferNote, userId);
                 //changed
                 //     DataTable dt = mas.GetData("SP_PendingPaydaysDetails_Select", "UserID@" + Session["UserID"].ToString() + "" + "Empid@" + empid + "" + "siteId@" + Convert.ToString(dataOMIS.siteId) + "~LabourCatId@" + Convert.ToString(dataOMIS.siteId) + "~ToDate@" + Todate);
 

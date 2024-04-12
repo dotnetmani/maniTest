@@ -92,7 +92,7 @@
                             <div class="row inputrow">
                                 <div class="form-group col-xs-3 left_right_2padding Category">
                                     <label>Category<label style="color: red">*</label></label>
-                                    <select id="ddlReportlabourcategory" class="form-control sltCategory Reqrd">                                       
+                                    <select id="ddlReportlabourcategory" class="form-control sltCategory Reqrd">
                                     </select>
                                 </div>
                                 <div class="form-group col-xs-3 left_right_2padding">
@@ -121,9 +121,9 @@
                                 </div>
 
                                 @*<div class="form-group col-xs-3 left_right_2padding SectionManager">
-                                    <label>Section Manager<label style="color:red">*</label></label>
-                                    <select id="ddlSectionManager" class="form-control sltFSectionManager Reqrd"></select>
-                                </div>*@
+                                        <label>Section Manager<label style="color:red">*</label></label>
+                                        <select id="ddlSectionManager" class="form-control sltFSectionManager Reqrd"></select>
+                                    </div>*@
                                 <div class="form-group col-xs-3   left_right_2padding TransferDate ">
                                     <label>TransferDate<label style="color: red">*</label></label>
                                     <div class="input-group">
@@ -255,9 +255,9 @@
 @Scripts.Render("~/admin-lte/js/custom.js")
 
 <script type="text/javascript">
-    
+
     var value = $app.Luser;
-    
+
 
     var EType = "";
 
@@ -309,13 +309,13 @@
                     $('.EmpInfo').show();
                 },
                 complete: function () {
-                    
+
                     $($app.fileName + ' .dvTable').html('');
                     $(".overlay").hide();
 
                     setTimeout(function () {
                         debugger;
-                      
+
                         $('.EmpInfo').show();
 
                     }, 200);
@@ -327,7 +327,7 @@
         $('#btnInternalTransferValidate').click(function () {
             $(".overlay").show();
             $("#DivApporver").hide();
-            
+
             var Selectedmenu = $app.fileName.replace("#P_", "");
             var data = [];
             var row = '';
@@ -426,8 +426,8 @@
 
             //"$Category~" + $('#ddlReportlabourcategory').val() +
             row = "$Site~" + $("#ddlSiteName").val() + "$Group~" + $('#ddlBUName').val()
-              + "$Division~" + $('#ddlDivision').val() + "$Department~" + $('#ddlDeptName').val()
-              + "$Section~" + $('#ddlSection').val() + "$TransferDate~" + $('#txtTransferDate').val()
+                + "$Division~" + $('#ddlDivision').val() + "$Department~" + $('#ddlDeptName').val()
+                + "$Section~" + $('#ddlSection').val() + "$TransferDate~" + $('#txtTransferDate').val()
             data.push(row);
 
 
@@ -439,14 +439,12 @@
             debugger;
             var TransAppID = $app.AppId;
 
-            if($("#lblSiteName").html()=='TNSITE2' || $("#ddlSiteName").val() =='8' )
-            {
+            if ($("#lblSiteName").html() == 'TNSITE2' || $("#ddlSiteName").val() == '8') {
 
-                
-                TransAppID  = 6658;
-            } 
-            else
-            {
+
+                TransAppID = 6658;
+            }
+            else {
                 TransAppID = $app.AppId;
             }
 
@@ -463,11 +461,11 @@
                     switch (jsonResult.Status) {
 
                         case true:
-                            
+
 
                             if (jsonResult.result.length > 0) {
 
-                                
+
                                 $masterGrid.gridObject = jsonResult.result[0];
                                 $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
                                 var modelContent = $masterGrid.createTable($masterGrid.gridObject, Selectedmenu);
@@ -543,7 +541,7 @@
                 },
                 error: function (xhr, status, p3, p4) {
 
-                    
+
                     var err = "Error " + " " + status + " " + p3 + " " + p4;
                     if (xhr.responseText && xhr.responseText[0] == "{")
                         err = JSON.parse(xhr.responseText).Message;
@@ -609,7 +607,7 @@
             }
         });
 
-        $('#btnITransferSubmit').click(function () { 
+        $('#btnITransferSubmit').click(function () {
 
             var InternalTransferRowsDateCheck = $("#tblMasterGirdInternalTransfer_WF").dataTable().fnGetNodes();
 
@@ -643,7 +641,7 @@
             $masterGrid.SPID = '';
 
             setTimeout(function () {
-                
+
 
                 $("#ddloutboxApplication").val($app.WFAppId);
                 $("#txtoutboxfromdate").val($app.Fromdt);
@@ -671,7 +669,7 @@
             $('#Inbox').click();
             $masterGrid.SPID = '';
             setTimeout(function () {
-                
+
 
                 $("#ddlInboxApplication").val($app.WFAppId);
                 $("#txtInboxfromdate").val($app.Fromdt);
@@ -729,7 +727,7 @@
 
 
         function CheckApprove() {
-            
+
             $APPmasterGrid.TotalCount = 0;
             $APPmasterGrid.BusLateCount = 0;
 
@@ -777,7 +775,7 @@
         });
         //OMIS LOAD
         if ($('.sltFSite').hasClass('sltFSite')) {
-            $common.loadDropdown({ id: 'sltFSite', Field: 'UC_FSite', DispKey: 'SiteID', DispCol: 'SiteName' ,drpType:'.' });
+            $common.loadDropdown({ id: 'sltFSite', Field: 'UC_FSite', DispKey: 'SiteID', DispCol: 'SiteName', drpType: '.' });
 
             $('.sltFSite').on('change', function (e) {
                 if ($($app.fileName + ' .sltFSite').val() != '') {
@@ -805,12 +803,11 @@
         }
     }
 
-    function RL_loadSubmit() 
-    {
+    function RL_loadSubmit() {
 
         $(".overlay").show();
         setTimeout(function () {
-             var DocTable = $('#tblMasterGirdtblDocTable').dataTable().fnGetNodes();
+            var DocTable = $('#tblMasterGirdtblDocTable').dataTable().fnGetNodes();
             var Selectedmenu = $app.fileName;
             var Selectedmenu = "Excel_" + $app.fileName.replace("#P_", "");
             var data = [];
@@ -915,7 +912,7 @@
             }
 
             for (i = 0; i < InternalTransferRowsDateCheck.length; i++) { //Loop Start
-                
+
                 $("#Empid").val($(InternalTransferRowsDateCheck[i]).find("td:nth-child(3)").html());
 
 
@@ -989,7 +986,7 @@
                 var data1 = [];
 
                 $($app.fileName + " .DivApporver *").filter('select').each(function () {
-                    
+
 
                     if (this.id != '') {
 
@@ -1010,7 +1007,7 @@
                     $(".overlay").hide();
                     return false;
                 }
-                
+
                 var TransAppID = $app.getAppID();
 
                 if ($("#lblSiteName").html() == 'TNSITE2' || $("#ddlSiteName").val() == '8') {
@@ -1029,14 +1026,14 @@
                     async: false,
                     type: "POST",
                     success: function (jsonResult) {
-                        
+
                         switch (jsonResult.Status) {
                             case true:
-                                
+
 
                                 if (jsonResult.result.length > 0) {
 
-                                    
+
                                     $masterGrid.gridObject = jsonResult.result[0];
                                     $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
                                     var modelContent = $masterGrid.createTable($masterGrid.gridObject);
@@ -1105,12 +1102,11 @@
     }
 
 
-    function CL_loadSubmit() 
-    {
+    function CL_loadSubmit() {
 
         $(".overlay").show();
         setTimeout(function () {
-            
+
             var DocTable = $('#tblMasterGirdtblDocTable').dataTable().fnGetNodes();
             var Selectedmenu = $app.fileName;
             var Selectedmenu = "Excel_" + $app.fileName.replace("#P_", "");
@@ -1283,7 +1279,7 @@
             var data1 = [];
 
             $($app.fileName + " .DivApporver *").filter('select').each(function () {
-                
+
 
                 if (this.id != '') {
 
@@ -1311,14 +1307,14 @@
                 async: false,
                 type: "POST",
                 success: function (jsonResult) {
-                    
+
                     switch (jsonResult.Status) {
                         case true:
-                            
+
 
                             if (jsonResult.result.length > 0) {
 
-                                
+
                                 $masterGrid.gridObject = jsonResult.result[0];
                                 $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
                                 var modelContent = $masterGrid.createTable($masterGrid.gridObject);

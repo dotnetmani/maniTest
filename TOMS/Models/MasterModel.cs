@@ -1760,8 +1760,8 @@ namespace TOMS.Models
             string res = string.Empty;
             try
             {
-
-                TOS.TOSServices tf = new TOS.TOSServices();
+                TOS_Services.TOSServicesSoapClient tf = new TOS_Services.TOSServicesSoapClient();
+                //TOS.TOSServices tf = new TOS.TOSServices();
 
                 //TOS_Services.TOSServicesSoapClient tf = new TOS_Services.TOSServicesSoapClient();
                 res = tf.GetJsonRoleRights(id, this.UserID);
@@ -1915,6 +1915,21 @@ namespace TOMS.Models
 
 
         #region "ePaymentSystem"
+
+        public string GetJsonPInfoReportData(string EmpId, string FromDate, string ToDate, string PID, string Info_Type, string Site, string Status)
+        {
+            string res = string.Empty;
+            try
+            {
+                TOS_Services.TOSServicesSoapClient tf = new TOS_Services.TOSServicesSoapClient();
+                res = tf.GetJsonPInfoReportData(EmpId, FromDate, ToDate, PID, Info_Type, Site, Status);
+            }
+            catch (Exception ex)
+            {
+                errLog.LogError(ex);
+            }
+            return res;
+        }
 
         public string GetePayJsonData(string Master)
         {
@@ -2561,6 +2576,20 @@ namespace TOMS.Models
                     case "HouseKeeping":
                         strValues = strVal.Split('~');
                         dtAppID = GetData("SP_GetHouseKeepingApproverList", "RequestCategory_Type@" + strValues[1] + "~" + "Request_Type@" + strValues[2] + "~" + "Site_Name@" + strValues[3] + "~" + "UserID@" + strValues[0]);
+                        res = dtAppID.Rows[0]["AppId"].ToString().Trim();
+
+                        if (res != "")
+                        {
+                            res = dtAppID.Rows[0]["AppId"].ToString().Trim();
+                        }
+                        else
+                        {
+                            res = "0";
+                        }
+                        break;
+                    case "PurchaseInfo":
+                        strValues = strVal.Split('~');
+                        dtAppID = GetData("SP_GetPurchaseInfoApproverList", "Info_Type@" + strValues[3] + "~" + "Site_Name@" + strValues[5] + "~" + "UserID@" + strValues[3]);
                         res = dtAppID.Rows[0]["AppId"].ToString().Trim();
 
                         if (res != "")

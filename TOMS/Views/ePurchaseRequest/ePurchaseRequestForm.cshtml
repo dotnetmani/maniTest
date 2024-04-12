@@ -40,12 +40,12 @@
                     <div class="panel box box-primary card-title">
                         <div class="box-header with-border box-info bg17a2b8color">
                             <h4 class="box-title">
-                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ePurchaseRequestTemplateEPRS_Test_WF">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ePurchaseRequestTemplateEPRS_WF">
                                     Request Information
                                 </a>
                             </h4>
                         </div>
-                        <div id="P_ePurchaseRequestTemplateEPRS_Test_WF" class="panel-collapse collapse ">
+                        <div id="P_ePurchaseRequestTemplateEPRS_WF" class="panel-collapse collapse ">
 
                             <div class="col-sm-12 col-md-12 ">
 
@@ -205,7 +205,7 @@
                                         </div>
 
                                         <div class="form-group col-md-3 col-md-offset-3" style="display: none" id="memocurrency">
-                                            <label>Currency<label style="color:red">*</label></label>
+                                            <label>Memo Currency<label style="color:red">*</label></label>
                                             @*<select id="tdlMemoCurrency" class="form-control S2Opt Reqrd"></select>*@
                                             <input id="txtMemoCurrency" class="form-control" type="text" readonly>
                                         </div>
@@ -224,133 +224,149 @@
                                         <input id="txtINRTotal" style="background: YELLOW;" class="form-control DISPONLY" type="text">
                                     </div>
 
+                                    <!-- <div class="row inputrow"> -->
+                                    <!-- <div class="form-group col-md-4 col-md-offset-3" style="display: none" id="memoname"> -->
+                                    <!-- <label>MemoName<label style="color:red">*</label></label> -->
+                                    <!-- <input id="txtMemoName" class="form-control" type="text" readonly> -->
+                                    <!-- </div> -->
+                                    <!-- <div class="form-group col-md-3 col-md-offset-3 DISPONLY"> -->
+                                    <!-- <label>Purchase Request No<label style="color:red">*</label></label> -->
+                                    <!-- <input id="txtPurchaseRequestNo" class="form-control DISPONLY" type="text"> -->
+                                    <!-- </div> -->
+                                    <!-- </div> -->
+                                    <!-- <div class="form-group col-md-3 col-md-offset-3 DISPONLY"> -->
+                                    <!-- <label>INR Total<label style="color:red">*</label></label> -->
+                                    <!-- <input id="txtINRTotal" style="background: YELLOW;" class="form-control DISPONLY" type="text"> -->
+                                    <!-- </div> -->
                                     @*<div class="form-group col-md-3 col-md-offset-3">
-            <label>Purchase Request No.<label style="color:red">*</label></label>
-            <input id="txtPurchaseRequestNo"  disabled="disabled" class="form-control" type="text" placeholder="">
-        </div>*@
+                                            <label>Purchase Request No.<label style="color:red">*</label></label>
+                                            <input id="txtPurchaseRequestNo"  disabled="disabled" class="form-control" type="text" placeholder="">
+                                        </div>*@
 
                                     @*<div class="form-group col-md-3 col-md-offset-3">
-            <label>Total Amount in INR.<label style="color:red">*</label></label>
-            <input id="txtINRTotal" disabled="disabled" style="background-color: yellow" class="form-control" type="text" placeholder="">
-        </div>*@
+                                            <label>Total Amount in INR.<label style="color:red">*</label></label>
+                                            <input id="txtINRTotal" disabled="disabled" style="background-color: yellow" class="form-control" type="text" placeholder="">
+                                        </div>*@
 
                                 </div>
 
 
-
-                                </div>
-
-
-                                <div class="row">
-
-
-                                </div>
-
-                                <div id="divdoc">
-                                    <br />
-                                    <div class="box-header DocUpload prheadercss">
-                                        @Html.Partial("~/Views/Master/Documentupload.cshtml")
-                                    </div>
-                                </div>
-
-                                <div id="RequestPage">
-
-                                    <br />
-                                    <div class="box-header prheadercss">
-                                        @Html.Partial("~/Views/Master/Excelimport-FIH.cshtml")
-
-                                        <div class="row inputrow">
-                                            <div class="col-md-6 ">
-                                            </div>
-                                            <div class="form-group col-md-6 col-md-offset-3">
-                                                <button id="btnPurchaseSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Send</button>
-                                                <button class="btn btn-primary" id="btnClear" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Clear</button>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div id="ApprovePage" class="nodisp">
-                                    <h5 class="box-title text-center">Approve Details</h5>
-                                    <div id="DataShow">
-                                        <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
-                                        </div>
-                                    </div>
-                                    <div id="AssetData">
-                                        <h5 class="box-title text-center">Assest Details</h5>
-                                        <div class="col-sm-12 col-md-12 HeaderAssetData">
-                                            <div class="row inputrow">
-
-                                                <div class="form-group col-md-2 col-md-offset-3">
-                                                    <label>Idle Asset<label style="color:red">*</label></label>
-                                                    <select id="ddlIdleAsset" class="form-control S2Opt AReqrd"></select>
-                                                </div>
-                                                <div class="form-group col-md-2 col-md-offset-3">
-                                                    <label>Second Hand M/C<label style="color:red">*</label></label>
-                                                    <select id="ddlSecondHandMC" class="form-control S2Opt AReqrd"></select>
-                                                </div>
-                                                <div class="form-group col-md-2 col-md-offset-3">
-                                                    <label>Asset Type<label style="color:red">*</label></label>
-                                                    <select id="ddlAssetType" class="form-control S2Opt AReqrd"></select>
-                                                </div>
-
-
-                                                <div class="form-group col-md-3 col-md-offset-3">
-                                                    <label>&nbsp;<label style="color:white">*</label></label><br />
-                                                    <input type="file" id="excelfile" class="btn btn-success" />
-                                                </div>
-                                                <div class="form-group col-md-1 col-md-offset-3">
-                                                    <label>&nbsp;<label style="color:white">*</label></label>
-                                                    <input type="button" id="viewfile" value="Upload Data" onclick="ExportToTable()" class="btn btn-success" />
-                                                </div>
-
-
-                                            </div>
-
-                                            <div id="Assetitems" class="table-responsive">
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                    <h5 class="box-title text-center">Attached Documents</h5>
-                                    <div id="AttachedDocument">
-
-                                    </div>
-
-                                    <h5 class="box-title text-center">Approve History</h5>
-                                    <div id="HistoryData">
-                                        @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
-                                    </div>
-                                    <div class="ApproverUC">
-                                        @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
-                                    </div>
-                                    <br />
-                                    <br />
-                                    <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
-
-                                    <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
-                                </div>
 
                             </div>
 
-                        </div>
-                    </div>
 
+                            <div class="row">
+
+
+                            </div>
+
+                            <div id="divdoc">
+                                <br />
+                                <div class="box-header DocUpload prheadercss">
+                                    @Html.Partial("~/Views/Master/Documentupload.cshtml")
+                                </div>
+                            </div>
+
+                            <div id="RequestPage">
+
+                                <br />
+                                <div class="box-header prheadercss">
+                                    @Html.Partial("~/Views/Master/Excelimport-FIH.cshtml")
+
+                                    <div class="row inputrow">
+                                        <div class="col-md-6 ">
+                                        </div>
+                                        <div class="form-group col-md-6 col-md-offset-3">
+                                            <button id="btnPurchaseSubmit" class="btn btn-primary btnSend btnFIHSubmit" type="button"><i class="fa fa-check"></i>&nbsp;Send</button>
+                                            <button class="btn btn-primary" id="btnClear" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Clear</button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="ApprovePage" class="nodisp">
+                                <h5 class="box-title text-center">Approve Details</h5>
+                                <div id="DataShow">
+                                    <div id="tblGetUserHistoryListData" class="box-body table-responsive left25padding">
+                                    </div>
+                                </div>
+                                <div id="AssetData">
+                                    <h5 class="box-title text-center">Assest Details</h5>
+                                    <div class="col-sm-12 col-md-12 HeaderAssetData">
+                                        <div class="row inputrow">
+
+                                            <div class="form-group col-md-2 col-md-offset-3">
+                                                <label>Idle Asset<label style="color:red">*</label></label>
+                                                <select id="ddlIdleAsset" class="form-control S2Opt AReqrd"></select>
+                                            </div>
+                                            <div class="form-group col-md-2 col-md-offset-3">
+                                                <label>Second Hand M/C<label style="color:red">*</label></label>
+                                                <select id="ddlSecondHandMC" class="form-control S2Opt AReqrd"></select>
+                                            </div>
+                                            <div class="form-group col-md-2 col-md-offset-3">
+                                                <label>Asset Type<label style="color:red">*</label></label>
+                                                <select id="ddlAssetType" class="form-control S2Opt AReqrd"></select>
+                                            </div>
+
+
+                                            <div class="form-group col-md-3 col-md-offset-3">
+                                                <label>&nbsp;<label style="color:white">*</label></label><br />
+                                                <input type="file" id="excelfile" class="btn btn-success" />
+                                            </div>
+                                            <div class="form-group col-md-1 col-md-offset-3">
+                                                <label>&nbsp;<label style="color:white">*</label></label>
+                                                <input type="button" id="viewfile" value="Upload Data" onclick="ExportToTable()" class="btn btn-success" />
+                                            </div>
+
+
+                                        </div>
+
+                                        <div id="Assetitems" class="table-responsive">
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <h5 class="box-title text-center">Attached Documents</h5>
+                                <div id="AttachedDocument">
+
+                                </div>
+
+                                <h5 class="box-title text-center">Approve History</h5>
+                                <div id="HistoryData">
+                                    @Html.Partial("~/Views/Workflow/GetUserHistoryList.cshtml")
+                                </div>
+                                <div class="ApproverUC">
+                                    @Html.Partial("~/Views/Workflow/SingleProcess.cshtml")
+                                </div>
+                                <br />
+                                <br />
+                                <button class="btn btn-primary" id="btnBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+
+                                <button class="btn btn-primary" id="btnInboxBack" type="button"><i class="fa fa-chevron-circle-left"></i>&nbsp;Back</button>
+                            </div>
+
+                        </div>
+
+                    </div>
                 </div>
+
             </div>
-            <!-- /.box-body -->
         </div>
-        <!-- /.box -->
+        <!-- /.box-body -->
     </div>
-    <!-- /.col -->
-    <input type="hidden" id="htnAppID" value="ePR" />
+    <!-- /.box -->
+</div>
+<!-- /.col -->
+<input type="hidden" id="htnAppID" value="ePR" />
 </div>
 @Scripts.Render("~/admin-lte/js/custom.js")
 <script type="text/javascript">
 
 
     $(document).ready(function () {
+
+		//$('.HeaderData').hide();
         debugger;
         $("#rbtnNon-BOM-Material").click(function () {
             $("#demo").hide();
@@ -379,7 +395,12 @@
 
     });
     //------------------------Memo------------------------------
-    $common.loadMemo({ id: 'tdlMemoNumber' });
+
+	 //if ($("#rbtnNon-BOM-Asset").prop("checked")) {
+            $common.loadMemo({ id: 'tdlMemoNumber' });
+
+       // }
+    //$common.loadMemo({ id: 'tdlMemoNumber' });
 
     $("#tdlMemoNumber").change(function () {
         $common.loadWBSId({ id: 'tdlWBSId' });
@@ -399,6 +420,7 @@
 
     $('.lod').hide();
     function GetEmpInfo() {
+
         var value = $app.Luser;
 
         var LeaveName = [];
@@ -427,6 +449,7 @@
     }
 
     $(function () {
+
         $('#divdoc').hide();
         $('.btnFIHSubmit').hide();
 
@@ -470,11 +493,11 @@
         //$common.loadePRUserDeptList({ id: 'ddlUserdeptname' });
         //$common.loadePRPurchaseDeptList({ id: 'ddlPurchaseDeptname' });
         //$common.loadePRCurrency({ id: 'ddlCurrency' });
-
+ // if ($app.WFSingle != "Yes") {
         $common.loadPRDropdown({ id: 'ddlIdleAsset', Field: 'GetePRIdleAssetList', DispKey: 'IdleAssetType', DispCol: 'IdleAssetType' });
         $common.loadPRDropdown({ id: 'ddlSecondHandMC', Field: 'GetePRSecondHandMCList', DispKey: 'SecondHandMC', DispCol: 'SecondHandMC' });
         $common.loadPRDropdown({ id: 'ddlAssetType', Field: 'GetePRAssetTypeDetails', DispKey: 'AssetType', DispCol: 'AssetType' });
-
+//}
 
         $("#dvRadioOption").change(function () {
 
@@ -506,7 +529,7 @@
 
         $('#btnPurchaseSubmit').click(function () {
 
-            var PurchaseRequestTemplate = $('#tblMasterGirdePurchaseRequestTemplateEPRS_Test_WF').dataTable().fnGetNodes();
+            var PurchaseRequestTemplate = $('#tblMasterGirdePurchaseRequestTemplateEPRS_WF').dataTable().fnGetNodes();
 
             var INRTotal = $(PurchaseRequestTemplate).find('td').eq(11).text();
 
@@ -714,7 +737,7 @@
 
                 $.ajax({
                     url: window.location.origin + '/Master/ePurchaseEntryUpload',
-                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_ePurchaseRequestTemplateEPRS_Test_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID(), xlImport: $importscreen.fileResponseData }),
+                    data: JSON.stringify({ Empid: $("#Empid").val(), MenuId: "Excel_ePurchaseRequestTemplateEPRS_WF", Lst: data, aprvLst: data1, AppID: $app.getAppID(), xlImport: $importscreen.fileResponseData }),
                     dataType: "json",
                     contentType: "application/json",
                     async: false,
@@ -1038,8 +1061,39 @@
         }
     }
 
-    if ($app.WFSingle == "Yes") {
-        $masterGrid.HideProcess();
+   if ($app.WFSingle == "Yes") {
+
+   $masterGrid.HideProcess();
+
+        setTimeout(function () {
+
+
+        $("#tdlWBSId").hide();
+        $("#dxttWBSId").removeClass("hide");
+
+        $("#txtMemoNumber").removeClass("hide");
+       $('#select2-tdlMemoNumber-container').parent().hide();
+            $("#txtMemoNumber").css('margin-top', '-10%');
+
+
+            if ($('#rbtnNon-BOM-Asset').prop('checked') == true) {
+                $("#demo").show();
+                $("#memo").show();
+                $("#memow").show();
+                $("#memocurrency").show();
+                $("#memoname").show();
+            }
+            else {
+                $("#demo").hide();
+                $("#memo").hide();
+                $("#memow").hide();
+                $("#memocurrency").hide();
+                $("#memoname").hide();
+            }
+
+
+        }, 4000);
+
     }
 
 </script>

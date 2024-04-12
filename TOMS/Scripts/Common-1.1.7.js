@@ -1237,7 +1237,7 @@
             data: JSON.stringify({ "Dropdown": dropControl.Field }),
             dataType: "json",
             async: false,
-            success: function (msg) {
+            success: function (msg) { 
                 $app.CheckSessionExpired(msg);
                 var out1 = JSON.parse(msg.result);
                 var out = out1.filter(function (obj) {

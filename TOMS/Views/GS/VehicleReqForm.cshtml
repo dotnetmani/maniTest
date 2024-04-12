@@ -76,16 +76,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="form-group col-md-3 col-md-offset-3">
-                                            <label>  Station Type  <label style="color:red">*</label></label>
-                                            <select id="ddlType" class="form-control S2Opt Reqrd">
-                                                <option value="0">--Select--</option>
-                                                <option value="1">Local Station</option>
-                                                <option value="2">OutStation</option>
-                                            </select>
-                                            <input id="txtType" class="form-control hide" type="text" readonly>
 
-                                        </div>
 
 
                                         <div class="form-group col-md-3 col-md-offset-3">
@@ -99,7 +90,16 @@
                                             <input id="txtDropLocation" class="form-control Reqrd" type="text" placeholder="Drop Place">
                                         </div>
 
+                                        <div class="form-group col-md-3 col-md-offset-3">
+                                            <label>  Station Type  <label style="color:red">*</label></label>
+                                            <select id="ddlType" class="form-control S2Opt Reqrd">
+                                                <option value="0">--Select--</option>
+                                                <option value="1" style="font-weight:bold">Local Station (Less than 50km) </p> </option>
+                                                <option value="2" style="font-weight:bold">OutStation (More than 50km) </option>
+                                            </select>
+                                            <input id="txtType" class="form-control hide" type="text" readonly>
 
+                                        </div>
 
 
                                     </div>

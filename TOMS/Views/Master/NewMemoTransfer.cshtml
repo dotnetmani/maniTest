@@ -42,7 +42,7 @@
                     <div class="panel box box-primary card-title">
                         <div class="box-header with-border box-info bg17a2b8color">
                             <h4 class="box-title">
-                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_ePurchaseRequestTemplateEPRS_Test_WF">
+                                <a data-toggle="collapse" class="Cpanel ReqSingle" data-parent="#accordion" href="#P_Memo_Transfer_WF">
                                     Memo Transfer
                                 </a>
                             </h4>
@@ -64,7 +64,7 @@
 
 
 
-                        <div id="P_ePurchaseRequestTemplateEPRS_Test_WF" class="panel-collapse collapse ">
+                        <div id="P_Memo_Transfer_WF" class="panel-collapse collapse ">
 
 
 
@@ -104,7 +104,7 @@
 
                                 <div class="form-group col-md-3 col-md-offset-3" id="Transamt">
                                     <label>Transfer Amount<label style="color:red">*</label></label>
-                                    <input id="txttransMemoBalance" class="form-control" type="text">
+                                    <input  id="txttransMemoBalance" class="form-control" type="text">
                                 </div>
                                 
 
@@ -404,8 +404,22 @@
 
 
 
+    $('#txttransMemoBalance').keypress(function (event) {
+        return isNumber(event, this)
+    });
 
+    function isNumber(evt, element) {
 
+        var charCode = (evt.which) ? evt.which : event.keyCode
+
+        if (
+            (charCode != 45 || $(element).val().indexOf('-') != -1) &&      // Check minus and only once.
+            (charCode != 46 || $(element).val().indexOf('.') != -1) &&      // Check dot and only once.
+            (charCode < 48 || charCode > 57))
+            return false;
+
+        return true;
+    }
 
 
 
@@ -484,6 +498,8 @@
                 }
             });
         }
+
+       
     });
 
 

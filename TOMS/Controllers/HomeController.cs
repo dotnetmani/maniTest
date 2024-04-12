@@ -147,8 +147,6 @@ namespace TOMS.Controllers
                 return View("~/Views/Home/HRPPCount.cshtml");
             }
 
-
-
         }
 
         public ActionResult WFUserInfo(string Url)
@@ -305,7 +303,8 @@ namespace TOMS.Controllers
                 || actionVal.ToString().Equals("MRFReport") || actionVal.ToString().Equals("CustomsDuty") || actionVal.ToString().Equals("ePOReqForm")
                 || actionVal.ToString().Equals("ePOReport") || actionVal.ToString().Equals("KaizenReport") || actionVal.ToString().Equals("ePayRequestReport")
                 || actionVal.ToString().Equals("NONBOMPRReport") || actionVal.ToString().Equals("VMFReport") || actionVal.ToString().Equals("ExpenseReport")
-                || actionVal.ToString().Equals("ITFormsReport") || actionVal.ToString().Equals("P2PForm") || actionVal.ToString().Equals("P2PReport")) 
+                || actionVal.ToString().Equals("ITFormsReport") || actionVal.ToString().Equals("P2PForm") || actionVal.ToString().Equals("P2PReport")
+                || actionVal.ToString().Equals("PurchaseInfo"))
             {
                 Session["DOCGUID"] = "";
                 Session["FORM"] = actionVal.ToString();
@@ -324,6 +323,12 @@ namespace TOMS.Controllers
             {
                 Session["DowloadType"] = "";
             }
+            else if (actionVal.ToString().Equals("PurchaseInfo"))
+            {
+                Session["DowloadType"] = "PurchaseInfo";
+            }
+
+            //if()
 
             //string strUrl= Request.QueryString["AuthCode"];
             //if (strUrl != null)
@@ -334,20 +339,20 @@ namespace TOMS.Controllers
             //GetUserInfo_Auth(GetAuthCode());
             //GetUserInfo();
 
-            //if (Session.Count == 0)
-            //{
-            //    return PartialView("~/Views/Login/Sessionexpired.cshtml");
-            //}
-            //if (String.IsNullOrEmpty(Session["RoleMenuRights"].ToString()))
-            //{
-            //    return PartialView("~/Views/Login/Sessionexpired.cshtml");
-            //}
+                //if (Session.Count == 0)
+                //{
+                //    return PartialView("~/Views/Login/Sessionexpired.cshtml");
+                //}
+                //if (String.IsNullOrEmpty(Session["RoleMenuRights"].ToString()))
+                //{
+                //    return PartialView("~/Views/Login/Sessionexpired.cshtml");
+                //}
 
-            //List<string> res = (List<string>)Session["RoleMenuRights"];
-            //res = res.Where(d => d.Contains(actionVal)).ToList();
+                //List<string> res = (List<string>)Session["RoleMenuRights"];
+                //res = res.Where(d => d.Contains(actionVal)).ToList();
 
-            //if (res.Count > 0 || Session["UserID"].ToString() == "Admin")
-            //{
+                //if (res.Count > 0 || Session["UserID"].ToString() == "Admin")
+                //{
                 switch (actionVal)
                 {
                     case "Attendance":
@@ -456,7 +461,9 @@ namespace TOMS.Controllers
                     case "ExpenseReport":
                         return PartialView("~/Views/Report/ExpenseReport.cshtml");
                     case "HouseKeepingReport":
-                        return PartialView("~/Views/Report/HouseKeepingReport.cshtml"); 
+                        return PartialView("~/Views/Report/HouseKeepingReport.cshtml");
+                    case "PurchaseInfoReport":
+                    return PartialView("~/Views/Report/PurchaseInfoReport.cshtml");
                     case "SuperNotesReq":
                         return PartialView("~/Views/IT/SuperNotesReq.cshtml");
                     case "InternetAccessReq":
@@ -562,10 +569,12 @@ namespace TOMS.Controllers
                     case "Epayment_Approver_Add":
                         return PartialView("~/Views/Workflow/EPay_Approver_Master.cshtml"); 
                     case "HouseKeeping":
-                        return PartialView("~/Views/HouseKeeping/House_Keeping.cshtml"); 
+                        return PartialView("~/Views/HouseKeeping/House_Keeping.cshtml");
+                    case "PurchaseInfo":
+                    return PartialView("~/Views/PurchaseInfo/PurchaseInfo.cshtml");
 
 
-                    default:
+                default:
                         if (actionVal.Contains("Report_"))
                             return PartialView("~/Views/Report/Report.cshtml");
                         else if (actionVal.Contains("R_"))

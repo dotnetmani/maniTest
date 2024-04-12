@@ -25,6 +25,13 @@ $importscreen = {
             return false;
         });
 
+
+        $($app.fileName + ' .btnInfoCheckData').on('click', function (event) {
+
+            $importscreen.importInfoProcess();
+            return false;
+        });
+
         $($app.fileName + ' .btnExpenseCheckData').on('click', function (event) {
 
             $importscreen.importExpenseProcess();
@@ -53,6 +60,21 @@ $importscreen = {
             success: function (data) {
                 $app.CheckSessionExpired(data);
                 window.location = window.location.origin + '/Master/GetExceltemplate'
+            },
+            complete: function () {
+
+            }
+        });
+    },
+    importPInfoExcel: function () {
+
+        $.ajax({
+            type: 'GET',
+            url: window.location.origin + '/Master/GetPInfoExceltemplate',
+            data: { "ExcelFile": $app.fileName, "PType": $app.PType },
+            success: function (data) {
+                $app.CheckSessionExpired(data);
+                window.location = window.location.origin + '/Master/GetPInfoExceltemplate'
             },
             complete: function () {
 
@@ -700,6 +722,261 @@ $importscreen = {
                                         $APPmasterGrid.GetSalaryGrade('Get_Emp_SalaryGrade', Param, 'Tos');
 
                                         }
+
+                                    $('#DivApporver').show()
+                                    $('.HeaderData *').filter(':input').each(function () {
+                                        $('#' + this.id).prop("disabled", true);
+                                    });
+                                }
+                                else if (jsonResult.result[4] != "") {
+                                    $app.showAlert('There is no approval matrix for this category.', 4);
+                                }
+                                else {
+                                    $($app.fileName + ' .btnFIHSubmit').hide();
+                                    $('#DivApporver').hide()
+                                }
+                            }
+                            else {
+                                $app.showAlert('There is some error while importing the Excel File', 3);
+                            }
+
+                            break;
+                        case false:
+                            $app.showAlert(jsonResult.Message, 4);
+                            break;
+                    }
+                },
+                error: function (xhr, status, p3, p4) {
+
+
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                    $(".overlay").hide();
+                },
+
+                complete: function () {
+                    // $('#Progress').modal('toggle');  //Hide Progress
+                    $('#tblMasterGird' + Selectedmenu).DataTable().page.len(-1).draw();
+                    $('#tblMasterGird' + Selectedmenu + '_length').hide();
+                    $('.dataTables_filter>label').remove();
+                    var Err = 0;
+                    $('#tblMasterGird' + Selectedmenu + ' lable.error').each(function () {
+                        if ($(this).text() == "Error") { Err = Err + 1; }
+                    });
+                    $('#lblerror').text(Err);
+                    var Corrt = 0;
+                    $('#tblMasterGird' + Selectedmenu + ' label.impok').each(function () {
+                        if ($(this).text() == "Ready to Import") { Corrt = Corrt + 1; }
+                    });
+                    $('#lblcorrect').text(Corrt);
+                    $('#lbltot').text(Err + Corrt);
+                    $('#tblMasterGird' + Selectedmenu + '_filter').html($('.dvRecord').html() + $('#tblMasterGird' + Selectedmenu + '_filter').html());
+
+                    //Update Table Header
+                    $('#tblMasterGird' + Selectedmenu + ' th').each(function () {
+                        if ($(this).text() == "Field_to be Updated") {
+                            $(this).text($('input[name=field]:checked').val());
+                        }
+                    });
+                    $('#tblMasterGird' + Selectedmenu + '_wrapper').css('overflow', 'auto');
+                    //Hide Pagenation
+                    $('.dataTables_paginate').hide();
+                    $(".overlay").hide();
+                }
+            });
+        } else {
+            $app.showAlert("Please Choose the Excel file to be upload", 4);
+            $(".overlay").hide();
+            // $('#Progress').modal('toggle');  //Show Progress
+        }
+    },
+    importInfoProcess: function () {
+        $(".overlay").show();
+        var data = [];
+        $($app.fileName + " .DivApporver *").filter('select').each(function () {
+
+            if (this.id != '') {
+
+                if (this.name.indexOf("_Appsel") >= 0) {
+                    data.push(this.name.replace("_Appsel", "") + ':' + $(this).val())
+                }
+            }
+
+        });
+
+        var data1 = [];
+        var Col = '';
+        var ColVal = '';
+        var row = '(select ';
+        var err = 0;
+
+        $($app.fileName + " .Reqrd").each(function () {
+
+            if (this.id.indexOf("shiftchangemaster_") >= 0) {
+
+            }
+            else {
+
+
+
+                if (this.id.indexOf("ddl") >= 0) {
+
+                    if ($('#' + this.id).val() == 0) {
+                        $app.showAlert("Please Select  " + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                        $(this).focus();
+                        err = 1;
+                        $(".overlay").hide();
+                        return false;
+                    }
+
+                }
+                else if ($('#rbtnNon-BOM-Material').prop('checked') == false && $('#rbtnNon-BOM-Asset').prop('checked') == false) {
+                    $app.showAlert("Please select any one Purchase Items", 4);
+                    err = 1;
+                    $(".overlay").hide();
+                    return false;
+                }
+                else if (this.id.indexOf("txt") >= 0) {
+                    if ($('#' + this.id).val().trim() == "") {
+                        $app.showAlert('Please Enter ' + $('#' + this.id).parent().find('label').text().replace('**', '').trim(), 4);
+                        $(this).focus();
+                        err = 1;
+                        $(".overlay").hide();
+                        return false;
+
+                    }
+                }
+
+
+            }
+
+        });
+
+
+        if (err == 1) {
+            $(".overlay").hide();
+            return false;
+        }
+
+        $($app.fileName + ' *').filter(':input').each(function () {
+
+            if (this.id.indexOf("shiftchangemaster_") >= 0 || $(this).hasClass('DISPONLY')) {
+
+            }
+            else {
+
+                if (this.id != '') {
+                    if (this.id.indexOf("rbtn") >= 0) {
+
+                        if ($("#" + this.id).prop("checked")) {
+
+                            Col = $("#" + this.id).attr("class");
+                            ColVal = "~" + $(this).val() + "~";
+
+                            if (row == "(select ") {
+                                row = row + ColVal + " as " + Col
+                            }
+                            else {
+                                row = row + "," + ColVal + " as " + Col
+                            }
+
+
+
+                        }
+
+                    }
+
+                    if (this.id.indexOf("txt") >= 0) {
+
+                        Col = this.id.replace('txt', '').trim();
+                        ColVal = "~" + $(this).val() + "~";
+
+                        if (row == "(select ") {
+                            row = row + ColVal + " as " + Col
+                        }
+                        else {
+                            row = row + "," + ColVal + " as " + Col
+                        }
+
+
+                    }
+                    if (this.id.indexOf("ddl") >= 0) {
+
+                        Col = this.id.replace('ddl', '').trim();
+                        ColVal = "~" + $(this).val() + "~";
+
+                        if (row == "(select ") {
+                            row = row + ColVal + " as " + Col
+                        }
+                        else {
+                            row = row + "," + ColVal + " as " + Col
+                        }
+
+
+
+                    }
+
+
+                }
+            }
+
+
+        });
+        row = row + ")t";
+
+        data1.push(row);
+        if ($($app.fileName + ' .fileinput-filename').text() != '') {
+            var Selected = $app.fileName;
+            var Selectedmenu = $app.fileName.replace("#P_", "");
+            $.ajax({
+                type: "POST",
+                cache: false,
+                async: false,
+                url: window.location.origin + '/Master/PurchaseInfoUpload',
+                data: JSON.stringify({ "MenuId": Selected, xlImport: $importscreen.fileResponseData, aprvLst: data, AppID: $app.AppId, xlImport: $importscreen.fileResponseData, FormData: data1 }),
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (jsonResult) {
+
+                    debugger;
+                    $app.CheckSessionExpired(jsonResult);
+                    switch (jsonResult.Status) {
+
+                        case true:
+
+
+                            if (jsonResult.result.length > 0) {
+
+
+                                $masterGrid.gridObject = jsonResult.result[0];
+                                $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
+                                var modelContent = $masterGrid.createTable($masterGrid.gridObject, Selectedmenu);
+                                $($app.fileName + ' .dvTable').html('');
+                                $($app.fileName + ' .dvTable').html(modelContent);
+                                $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                                if (jsonResult.result[2] == "Yes" && jsonResult.result[4] != "") {
+                                    $('.btnFIHSubmit').show();
+                                    $('#dvInfo').show();
+                                    $("#htnAppID").val(jsonResult.result[4]);
+
+                                    if ($("#htnAppID").val() == "0") {
+                                        $app.showAlert('There is no approval matrix for this category.', 4);
+                                        $("#btnPurchaseSubmit").hide();
+
+                                    }
+                                    else {
+                                        $("#btnPurchaseSubmit").show();
+                                    }
+
+
+
+                                    //$APPmasterGrid.CheckApporvelIncharge(jsonResult.result[3]);
+                                    //$APPmasterGrid.loadApporvelLevel(jsonResult.result[3]);
+                                    // $common.loadIncharge();
+
 
                                     $('#DivApporver').show()
                                     $('.HeaderData *').filter(':input').each(function () {

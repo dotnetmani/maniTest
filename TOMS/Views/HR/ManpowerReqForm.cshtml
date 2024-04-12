@@ -78,7 +78,7 @@
                                 <label>Emp ID</label>
                                 <input class="form-control" id="Empid" type="text" placeholder="Emp ID">
                             </div>
-                           
+
                             <div class="form-group col-md-3 col-md-offset-3">
                                 <label class="control-label">Type<label style="color:red">*</label></label>
                                 <div class="text-left" id="dvRadioOption">
@@ -94,13 +94,13 @@
                                 <input id="txtSiteName" class="form-control hide" type="text" readonly>
                             </div>
                             <div class="form-group col-md-6 col-md-offset-6">
-                                <label class="control-label Reqrd">Supporting Document<label style="color:red">*</label></label>
+                                <label class="control-label">Supporting Document<label style="color:red">*</label></label>
                                 <div class="text-left" id="dvRadioOption1">
-                                    <input id="rbtnOrgChart" type="checkbox" class="Doc1 chkbox" name="field1" value="OrgChart">
+                                    <input id="rbtnOrgChart" type="checkbox" class="Doc1" name="field1" value="OrgChart">
                                     <label for="OrgChart">Org Chart</label>
-                                    <input id="rbtnJobDescription" type="checkbox" class="Doc2 chkbox" name="field2" value="JobDescription">
+                                    <input id="rbtnJobDescription" type="checkbox" class="Doc2" name="field2" value="JobDescription">
                                     <label for="JobDescription">Job Description</label>
-                                    <input id="rbtnProjectForm" type="checkbox" class="Doc3 chkbox" name="field3" value="ProjectForm">
+                                    <input id="rbtnProjectForm" type="checkbox" class="Doc3" name="field3" value="ProjectForm">
                                     <label for="ProjectForm">Project Form</label>
                                 </div>
                             </div>
@@ -130,20 +130,20 @@
                         <div class="row inputrow">
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Position&Job Category<label style="color:red">*</label></label>
-                                <input id="txtPosition_JobCategory" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Req" type="text">
+                                <input id="textPosition_JobCategory" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Major/Profession<label style="color:red">*</label></label>
-                                <input id="txtMajor_Profession" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Req" type="text">
+                                <input id="textMajor_Profession" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Degree<label style="color:red">*</label></label>
-                                <input id="txtDegree" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Req" type="text">
+                                <input id="textDegree" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
                             </div>
                             <br />
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Date of Join<label style="color:red">*</label></label>
-                                <select id="dropDateofJoin" class="form-control Req">
+                                <select id="dropDateofJoin" class="form-control RReqrd">
                                     <option value="0">Select</option>
                                     <option value="1 week">1 week</option>
                                     <option value="2 weeks">2 weeks</option>
@@ -155,20 +155,20 @@
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>SalaryGrade<label style="color:red">*</label></label>
-                                <select id="dropSalaryGrade" class="form-control Req"></select>
+                                <select id="dropSalaryGrade" class="form-control Reqrd"></select>
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Mgmt Title<label style="color:red">*</label></label>
-                                <input id="txtMgmtTitle" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Req" type="text">
+                                <input id="textMgmtTitle" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
                             </div>
 
                             <div class="form-group col-xs-3 left_right_2padding">
                                 <label>No.Needed <label class="mandatory">*</label></label>
-                                <input class="form-control Req"  id="txtNo_Needed" type="text" onkeypress="return $validator.IsNumeric(event,this.id);" maxlength="3" placeholder="Enter the No">
+                                <input class="form-control Reqrd" id="textNo_Needed" type="text" onkeypress="return $validator.IsNumeric(event,this.id);" maxlength="3" placeholder="Enter the No">
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Gender<label style="color:red">*</label></label>
-                                <select id="dropGender" class="form-control Req">
+                                <select id="dropGender" class="form-control RReqrd">
                                     <option value="0">Select</option>
                                     <option value="Male">Male</option>
                                     <option value="Female">Female</option>
@@ -176,11 +176,11 @@
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding">
                                 <label>Experience <label class="mandatory">*</label></label>
-                                <input class="form-control Req" id="txtExp" type="text" onkeypress="return $validator.IsNumeric(event,this.id);" maxlength="3" placeholder="Enter the No">
+                                <input class="form-control Reqrd" id="textExp" type="text" onkeypress="return $validator.IsNumeric(event,this.id);" maxlength="3" placeholder="Enter the No">
                             </div>
                             <div class="form-group col-xs-3 left_right_2padding ">
                                 <label>Remark<label style="color:red">*</label></label>
-                                <input id="txtRemark" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control RReq" type="text">
+                                <input id="textRemark" onkeypress="return $validator.alphanumericonly(event, this.id);" class="form-control Reqrd" type="text">
                             </div>
 
 
@@ -292,10 +292,10 @@
 @Scripts.Render("~/admin-lte/js/custom.js")
 
 <script type="text/javascript">
-    
+
     function GetEmpInfo() {
         var value = $app.Luser;
-        
+
         var LeaveName = [];
         $.ajax({
             type: 'GET',
@@ -322,7 +322,7 @@
         });
     }
     var value = $app.Luser;
-    
+
 
     $('#Empid').val(value);
     $('#btnMRFSubmit').hide();
@@ -354,7 +354,7 @@
             $('#txtSiteName,#txtLegalEntity').removeClass('hide');
         }
 
-      
+
         $("#dvRadioOption").change(function () {
 
             $("#ddlSiteName").val('0');
@@ -372,59 +372,24 @@
 
         });
         $('#btnAddCandidate').click(function () {
-            
+
 
             var data = [];
+
+            row = "Position_JobCategory~" + $('#textPosition_JobCategory').val() + "$Major_Profession~" + $('#textMajor_Profession').val()
+                + "$Degree~" + $('#textDegree').val() + "$DOJ~" + $('#dropDateofJoin').val()
+                + "$SalaryGrade~" + $("#dropSalaryGrade option:selected").text() + "$MgmtTitle~" + $('#textMgmtTitle').val()
+                + "$No_Needed~" + $('#textNo_Needed').val() + "$Gender~" + $('#dropGender').val() + "$Exp~" + $('#textExp').val() + "$Remark~" + $('#textRemark').val()
+            data.push(row);
+
             var err = 0;
 
-            row = "Position_JobCategory~" + $('#txtPosition_JobCategory').val() + "$Major_Profession~" + $('#txtMajor_Profession').val()
-         + "$Degree~" + $('#txtDegree').val() + "$DOJ~" + $('#dropDateofJoin').val()
-         + "$SalaryGrade~" + $("#dropSalaryGrade option:selected").text() + "$MgmtTitle~" + $('#txtMgmtTitle').val()
-         + "$No_Needed~" + $('#txtNo_Needed').val() + "$Gender~" + $('#dropGender').val() + "$Exp~" + $('#txtExp').val() + "$Remark~" + $('#txtRemark').val()
-            data.push(row);
-            //debugger;
-            $($app.fileName + " .Req").each(function () {
-
-                if (this.id.indexOf("txt") >= 0) {
-                    if ($('#' + this.id).val().trim() == "") {
-                        $app.showAlert("Please Enter " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim(), 4);
-                        $(this).focus();
-                        err = 1;
-                        $(".overlay").hide();
-                        return false;
-
-                    }
-                }
-                if (this.id.indexOf("drop") >= 0) {
-                    if ($('#' + this.id).val() == "0") {
-                        $app.showAlert("Please Select " + $('#' + this.id).parent().find('label').text().replace('**', '').trim() ,4);
-                        $(this).focus();
-                        err = 1;
-                        $(".overlay").hide();
-                        return false;
-
-                    }
-                }
-
-                if (this.id.indexOf("_Appsel") >= 0) {
-                    if ($('#' + this.id).val() == 0) {
-                        $app.showAlert("Please Select atleast one " + $('#' + this.id).parent().find('label').text().replace('**', '').replace($('#' + this.id).parent().find('.step').text(), '').trim() ,'danger');
-                        $(this).focus();
-                        err = 1;
-                        $(".overlay").hide();
-                        return false;
-                    }
-                }
-
-
-
-            });
             if (err == 1) {
                 return false;
             }
-            else {
-                $(".overlay").show();
-            }
+
+
+            $(".overlay").show();
 
             $.ajax({
                 url: window.location.origin + "/Application/Dynamicaccess_WithoutDB",
@@ -433,7 +398,7 @@
                 contentType: "application/json",
                 type: "POST",
                 success: function (jsonResult) {
-                    
+
                     $app.CheckSessionExpired(jsonResult);
                     switch (jsonResult.Status) {
                         case true:
@@ -485,7 +450,7 @@
                     }
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
-                    
+
                     console.log(errorThrown);
                     $(".overlay").hide();
                 },
@@ -506,7 +471,7 @@
         });
 
         $('#btnAddReplacement').click(function () {
-            
+
 
             var data = [];
 
@@ -529,7 +494,7 @@
                 contentType: "application/json",
                 type: "POST",
                 success: function (jsonResult) {
-                    
+
                     $app.CheckSessionExpired(jsonResult);
                     switch (jsonResult.Status) {
                         case true:
@@ -576,7 +541,7 @@
                     }
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
-                    
+
                     console.log(errorThrown);
                     $(".overlay").hide();
                 },
@@ -657,13 +622,13 @@
                 dataType: "json",
                 contentType: "application/json; charset=utf-8",
                 success: function (jsonResult) {
-                    
+
                     switch (jsonResult.Status) {
                         case true:
-                            
+
                             if (jsonResult.result.length > 0) {
 
-                                
+
                                 $("#htnAppID").val(jsonResult.result[0]);
                                 if ($("#htnAppID").val() == "0") {
 
@@ -689,7 +654,7 @@
                 },
                 error: function (xhr, status, p3, p4) {
 
-                    
+
                     var err = "Error " + " " + status + " " + p3 + " " + p4;
                     if (xhr.responseText && xhr.responseText[0] == "{")
                         err = JSON.parse(xhr.responseText).Message;
@@ -704,10 +669,10 @@
 
         $('#btnMRFSubmit').click(function () {
 
-            //debugger;
+
             $(".overlay").show();
             setTimeout(function () {
-                
+
                 var DocTable = $('#tblMasterGirdtblDocTable').dataTable().fnGetNodes();
                 var Selectedmenu = $app.fileName;
                 var Selectedmenu = $app.fileName.replace("#P_", "");
@@ -729,29 +694,7 @@
                 if (err == 1) {
                     return false;
                 }
-                //debugger;
-                if ($('.chkbox').is(":checked")==false) {
-                    $app.showAlert("Please select atleast one Supporting Document" ,4)
-                    $(".overlay").hide();
-                    $(this.id).focus();
-                    return false;
-                }
-                if ($('#tblMasterGirdCandidate').length == 0) {
-                    $app.showAlert("Please Enter Candidate Details", 4);
-                    $(".overlay").hide();
-                    $(this.id).focus();
-                    return false;
-                }
-                //debugger;
-                if ($('#rbtnReplacement').prop('checked') == true) {
-                    if ($('#tblMasterGirdReplacement').length == 0) {
-                        err = 1;
-                        $app.showAlert("Please Select Replacement Employee Details", 4);
-                        $(".overlay").hide();
-                        $(this.id).focus();
-                        return false;
-                    }
-                }
+
                 if (DocTable.length == 0) {
                     err = 1;
                     $app.showAlert("Please upload the required document ", 4);
@@ -760,14 +703,15 @@
                 }
 
 
-                //debugger;
+
                 $($app.fileName + " .Reqrd").each(function () {
+
                     if (this.id.indexOf("shiftchangemaster_") >= 0) {
 
                     }
                     else {
 
-                        //debugger;
+
                         if (this.id.indexOf("ddl") >= 0) {
 
                             if ($(this.id).val() == 0) {
@@ -780,8 +724,8 @@
                             }
 
                         }
-                        if (this.id.indexOf("txt") >= 0) {
-                            if ($(this.id).val() == "") {
+                        else if (this.id.indexOf("txt") >= 0) {
+                            if ($('#' + this.id).val().trim() == "") {
                                 $app.showAlert('Please Enter ' + $('#' + this.id).parent().parent().find('label').text().replace('**', '').trim(), 4);
                                 $(this).focus();
                                 err = 1;
@@ -792,10 +736,10 @@
                             }
                         }
 
-                        if (this.id.indexOf("_Appsel") >= 0) {
+                        else if (this.name.indexOf("_Appsel") >= 0) {
 
                             if ($(this).val() == 0) {
-                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 'danger');
+                                $app.showAlert("Please Select atleast one " + $(this).parent().find('label').text().replace('**', '').trim().replace($(this).parent().find('.step').text(), '').trim(), 4);
                                 $(this).focus();
                                 err = 1;
                                 $(".overlay").hide();
@@ -879,11 +823,11 @@
                 });
                 data.push(row);
 
-                
+
                 var data1 = [];
 
                 $($app.fileName + " .DivApporver *").filter('select').each(function () {
-                    
+
                     if (this.id != '') {
                         if (this.name.indexOf("_Appsel") >= 0) {
                             if ($(this).val() != "SystemUser") {
@@ -902,14 +846,14 @@
 
                 for (i = 0; i < RowsDateCheck.length; i++) {
                     rowt = "Position_JobCategory~" + $(RowsDateCheck[i]).find("td:nth-child(1)").html() + "$Major_Profession~" + $(RowsDateCheck[i]).find("td:nth-child(2)").html() +
-                                       "$Degree~" + $(RowsDateCheck[i]).find("td:nth-child(3)").html() +
-                                        "$DateofJoin~" + $(RowsDateCheck[i]).find("td:nth-child(4)").html() +
-                                        "$SalaryGrade~" + $(RowsDateCheck[i]).find("td:nth-child(5)").html() +
-                                        "$MgmtTitle~" + $(RowsDateCheck[i]).find("td:nth-child(6)").html() +
-                                        "$No_Needed~" + $(RowsDateCheck[i]).find("td:nth-child(7)").html() +
-                                        "$Gender~" + $(RowsDateCheck[i]).find("td:nth-child(8)").html() +
-                                        "$Exp~" + $(RowsDateCheck[i]).find("td:nth-child(9)").html() +
-                                         "$Remark~" + $(RowsDateCheck[i]).find("td:nth-child(10)").html()
+                        "$Degree~" + $(RowsDateCheck[i]).find("td:nth-child(3)").html() +
+                        "$DateofJoin~" + $(RowsDateCheck[i]).find("td:nth-child(4)").html() +
+                        "$SalaryGrade~" + $(RowsDateCheck[i]).find("td:nth-child(5)").html() +
+                        "$MgmtTitle~" + $(RowsDateCheck[i]).find("td:nth-child(6)").html() +
+                        "$No_Needed~" + $(RowsDateCheck[i]).find("td:nth-child(7)").html() +
+                        "$Gender~" + $(RowsDateCheck[i]).find("td:nth-child(8)").html() +
+                        "$Exp~" + $(RowsDateCheck[i]).find("td:nth-child(9)").html() +
+                        "$Remark~" + $(RowsDateCheck[i]).find("td:nth-child(10)").html()
                     datat.push(rowt);
                 }
 
@@ -929,11 +873,11 @@
                         $app.CheckSessionExpired(jsonResult);
                         switch (jsonResult.Status) {
                             case true:
-                                
+
 
                                 if (jsonResult.result.length > 0) {
 
-                                    
+
                                     $masterGrid.gridObject = jsonResult.result[0];
                                     $masterGrid.gridData = JSON.parse(jsonResult.result[1]);
                                     var modelContent = $masterGrid.createTable($masterGrid.gridObject);
@@ -1002,7 +946,7 @@
             $masterGrid.SPID = '';
 
             setTimeout(function () {
-                
+
 
                 $("#ddloutboxApplication").val($app.WFAppId);
                 $("#txtoutboxfromdate").val($app.Fromdt);
@@ -1021,7 +965,7 @@
             $('#Inbox').click();
             $masterGrid.SPID = '';
             setTimeout(function () {
-                
+
 
                 $("#ddlInboxApplication").val($app.WFAppId);
                 $("#txtInboxfromdate").val($app.Fromdt);
@@ -1055,7 +999,7 @@
         $('#dataCollection2').hide();
         $('#dataCollection').hide();
         $('#dataCollection').hide();
-        
+
     }
 
 

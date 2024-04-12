@@ -2833,6 +2833,14 @@ namespace TOMS.Controllers
 
         #endregion
 
+
+        public ActionResult GetPInfoReport(string EmpId, string FromDate, string ToDate, string PID, string Info_Type, string Site, string Status)
+        {
+            MasterModel Masmodel = new MasterModel(Session["UserID"].ToString());
+            string strJson = Masmodel.GetJsonPInfoReportData(EmpId, FromDate, ToDate, PID, Info_Type, Site, Status);
+            return base.BuildJsonLarge(true, 200, "success", strJson);
+        }
+
         #region "P2P"
 
 

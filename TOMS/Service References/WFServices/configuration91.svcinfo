@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="tDKFWhhFOjoBb6BV1GOohP07vrtMhuPiZoxoqllDZQ4=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="hy1e1Y+HATmBYC3tlSd+IMcZxrAWviuqOW3FtJWJ71g=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="basicHttpBinding" name="WFServicesSoap">
       <properties>
@@ -112,10 +112,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="WFServicesSoap" contract="WFServices.WFServicesSoap" bindingType="basicHttpBinding" address="http://localhost:3359/WFServices.asmx" bindingConfiguration="WFServicesSoap">
+    <endpoint name="WFServicesSoap" contract="WFServices.WFServicesSoap" bindingType="basicHttpBinding" address="http://10.208.38.157:8023/WFServices.asmx" bindingConfiguration="WFServicesSoap">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://localhost:3359/WFServices.asmx</serializedValue>
+          <serializedValue>http://10.208.38.157:8023/WFServices.asmx</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

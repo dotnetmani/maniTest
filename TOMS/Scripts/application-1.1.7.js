@@ -18,13 +18,14 @@ var $app = {
     WFTask_Name: '',
     ChinaWF: '',
     WFTitle: '',
-    hisClr: '20220720',
+    hisClr: '20240402',
     DynamicAppId: '',
     DynamicValue: '',
     WFSingle: 'No',
     CommonWF: 'No',
     Luser: '',
     Lrole: '',
+    PType: '',
 
     //  formRoleId:$("#hdnId").val(),
 

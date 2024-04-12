@@ -260,7 +260,15 @@ namespace TOMS.Controllers
                 {
                     retObj.Add(d);
                 });
+
+                if (AppID == "9385" || AppID == "9387" || AppID == "9388" || AppID == "9413")
+                {
+                    Session["DowloadType"] = "PurchaseInfo";
+                }
             }
+
+           
+
             catch (Exception exception)
             {
 
@@ -575,6 +583,11 @@ namespace TOMS.Controllers
                         if (Session["FORM"].ToString().Equals("ResignationFormReqForm"))
                         {
                             DocPath = ConfigurationManager.AppSettings["RegDocumentUpload"].ToString();
+                        }
+                        else if (PID == "PurchaseInfo" || Session["DowloadType"].ToString() == "PurchaseInfo")
+                        {
+
+                            DocPath = ConfigurationManager.AppSettings["PurchaseInfoDocumentUpload"].ToString();
                         }
                         else
                         {

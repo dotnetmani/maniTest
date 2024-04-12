@@ -27,7 +27,7 @@ namespace TOMS.Controllers
         //
         // GET: /Master/
 
-
+        private const int maxValue = int.MaxValue;
         protected override void OnActionExecuting(ActionExecutingContext filterContext)
         {
             if (Session["UserID"] != null)
@@ -111,6 +111,32 @@ namespace TOMS.Controllers
             return File(fullPath, "application/vnd.ms-excel", ExcelFile + ".xlsx");
 
         }
+        public ActionResult GetPInfoExceltemplate(string ExcelFile, string PType)
+        {
+
+            string fullPath = string.Empty;
+            if (PType == "Create")
+            {
+                ExcelFile = ExcelFile.Replace("#P_", "Excel_");
+            }
+            else if (PType == "Change" || PType == "Extn")
+            {
+                ExcelFile = "Excel_PurchaseInfoChange_WF";
+            }
+            if (!String.IsNullOrEmpty(ExcelFile))
+            {
+                Session["DowloadParameter"] = ExcelFile;
+                fullPath = Path.Combine(Server.MapPath("~/Content/ExcelTemplate"), ExcelFile + ".xlsx");
+            }
+            else
+            {
+                ExcelFile = Session["DowloadParameter"].ToString();
+                fullPath = Path.Combine(Server.MapPath("~/Content/ExcelTemplate"), ExcelFile + ".xlsx");
+            }
+            return File(fullPath, "application/vnd.ms-excel", ExcelFile + ".xlsx");
+
+        }
+
 
         [HttpGet]
         public ActionResult DownloadDOC(string file, string PID)
@@ -120,6 +146,11 @@ namespace TOMS.Controllers
             {
 
                 DocPath = ConfigurationManager.AppSettings["HelpDocumentUpload"].ToString();
+            }
+            else if (PID == "PurchaseInfo" || Session["DowloadType"].ToString() == "PurchaseInfo")
+            {
+
+                DocPath = ConfigurationManager.AppSettings["PurchaseInfoDocumentUpload"].ToString();
             }
             else
             {
@@ -304,6 +335,30 @@ namespace TOMS.Controllers
         }
 
         public JsonResult PGetApprovalMatrix(string AppID, List<string> FormData)
+        {
+            try
+            {
+
+                List<object> retObj = new List<object>();
+                List<string> retError = new List<string>();
+                string userId = Session["UserID"].ToString(); //TempData.Peek("UserID") as string;
+
+                if (FormData.Count > 0)
+                {
+                    string[] strValues = FormData[0].Split('~');
+                    MasterModel mas = new MasterModel(Session["UserID"].ToString());
+                    string strAppID = mas.Get_AppID(AppID, FormData[0].ToString());
+                    retObj.Add(strAppID);
+                }
+                return base.BuildJsonLarge(true, 200, "success", retObj);
+
+            }
+            catch (Exception ex)
+            {
+                return base.BuildJson(false, 200, "Error", ex.Message.ToString());
+            }
+        }
+        public JsonResult PurchaseGetApprovalMatrix(string AppID, List<string> FormData)
         {
             try
             {
@@ -2098,8 +2153,295 @@ namespace TOMS.Controllers
                 return base.BuildJson(false, 200, "Error", ex.Message.ToString());
             }
         }
+        #region "PurchaseInfo"
+        public JsonResult PInfoUpload(string Empid, string MenuId, List<string> Lst, List<string> aprvLst, string AppID, jsonXlImport xlImport)
+        {
+            try
+            {
+                string CType = null;
+                if (Lst[0].ToString().IndexOf("Create") > 0)
+                {
+                    CType = "Create";
+                }
+                else if (Lst[0].ToString().IndexOf("Change") > 0)
+                {
+                    CType = "Change";
+                }
+                else if (Lst[0].ToString().IndexOf("Extn") > 0)
+                {
+                    CType = "Extn";
+                }
 
 
+                List<object> retObj = new List<object>();
+                List<string> retError = new List<string>();
+                List<string> FormData = new List<string>();
+                string userId = Session["UserID"].ToString(); //TempData.Peek("UserID") as string;
+
+                string Cols = "";
+                var path = Path.Combine(Server.MapPath("~/ExcelImportData/" + userId + "/" + Convert.ToString(xlImport.fileId)), xlImport.fileName);
+
+                //DataSet datas1 = readXL(path);
+
+                Import imp = new Import();
+                string ExcelTemplatePath = string.Empty;
+
+                if (CType == "Create")
+                {
+
+                    ExcelTemplatePath = Path.Combine(Server.MapPath("~/Content/ExcelTemplate"), MenuId + ".xlsx");
+                }
+                else if (CType == "Change" || CType == "Extn")
+                {
+                    ExcelTemplatePath = Path.Combine(Server.MapPath("~/Content/ExcelTemplate"), "Excel_PurchaseInfoChange_WF" + ".xlsx");
+                }
+
+                DataSet ETdatas = readXL(ExcelTemplatePath);
+                DataTable datas = new DataTable();
+                datas.TableName = "ExcelUpload";
+                datas = ETdatas.Tables[0];
+
+
+                DataTable table = new DataTable();
+                foreach (DataColumn dc in ETdatas.Tables[0].Columns)
+                {
+                    table.Columns.Add(dc.ColumnName, typeof(string));
+                }
+                DataSet datas1 = readXL(path, table);
+
+                DataColumn Col = datas1.Tables[0].Columns.Add("ImportStatus", System.Type.GetType("System.String"));
+                Col.SetOrdinal(0);
+                DataTable dt = null;
+                if (CType == "Create")
+                {
+                    dt = imp.GetDTImport_FIH(datas1.Tables[0], "CheckImport_" + MenuId, "CD", userId, aprvLst, AppID, Cols);
+                }
+                else if (CType == "Change" || CType == "Extn")
+                {
+                    dt = imp.GetDTImport_FIH(datas1.Tables[0], "CheckImport_" + "Excel_PurchaseInfoChange_WF", "CD", userId, aprvLst, AppID, Cols);
+
+                }
+                try
+                {
+                    Lst.ForEach(d =>
+                    {
+                        Cols = d;
+                    });
+                }
+                catch (Exception ex)
+                {
+                    return base.BuildJson(false, 200, "Doesn't Match Excel Import Columns : Dev Issue", ex.Message.ToString());
+                }
+
+                if (dt.Rows.Count > 0)
+                {
+                    List<GridProperty> GridPropertyList = new List<GridProperty>();
+                    foreach (DataColumn drcol in dt.Columns)
+                    {
+                        GridProperty GridProperty = new GridProperty();
+                        GridProperty.GridColHeader = drcol.ColumnName;
+                        GridProperty.GridcssClass = "";
+                        GridPropertyList.Add(GridProperty);
+                    }
+                    System.Web.Script.Serialization.JavaScriptSerializer serializer = new System.Web.Script.Serialization.JavaScriptSerializer();
+                    serializer.MaxJsonLength = int.MaxValue;
+                    string strJson = null;
+                    if (CType == "Create")
+                    {
+                        strJson = imp.GetJsonImport_FIH(datas1.Tables[0], "CheckImport_" + MenuId, "ID", userId, aprvLst, AppID, Cols, FormData);
+                    }
+                    else if (CType == "Change" || CType == "Extn")
+                    {
+                        strJson = imp.GetJsonImport_FIH(datas1.Tables[0], "CheckImport_" + "Excel_PurchaseInfoChange_WF", "ID", userId, aprvLst, AppID, Cols, FormData);
+                    }
+                    retObj.Add(GridPropertyList);
+                    retObj.Add(strJson);
+                    retObj.Add("No");
+                    retObj.Add(Session["NewPID"]);
+                    return base.BuildJsonLarge(true, 200, "success", retObj);
+                }
+                else
+                {
+                    return base.BuildJson(false, 200, "Failed", "Error While CheckImport " + MenuId);
+                }
+            }
+            catch (Exception ex)
+            {
+                return base.BuildJson(false, 200, "Error", ex.Message.ToString());
+            }
+        }
+
+        public JsonResult PurchaseInfoUpload(string MenuId, jsonXlImport xlImport, List<string> aprvLst, string AppID, string TableQuery, List<string> FormData)
+        {
+            try
+            {
+
+                string CType = string.Empty;
+                if (FormData[0].ToString().IndexOf("Create") > 0)
+                {
+                    CType = "Create";
+                }
+                else if (FormData[0].ToString().IndexOf("Change") > 0)
+                {
+                    CType = "Change";
+                }
+                else if (FormData[0].ToString().IndexOf("Extn") > 0)
+                {
+                    CType = "Extn";
+                }
+
+
+
+                MenuId = MenuId.Replace("#P_", "Excel_");
+                string Action = string.Empty;
+                if (MenuId.Contains("Excel_Modify"))
+                {
+                    string[] Data = MenuId.Split('&');
+                    MenuId = Data[0].ToString();
+                    Action = "&" + Data[1].ToString();
+                }
+                else
+                {
+                    Action = "";
+                }
+                List<object> retObj = new List<object>();
+                List<string> retError = new List<string>();
+                string userId = Session["UserID"].ToString(); //TempData.Peek("UserID") as string;
+                var path = Path.Combine(Server.MapPath("~/ExcelImportData/" + userId + "/" + Convert.ToString(xlImport.fileId)), xlImport.fileName);
+                string ExcelTemplatePath = string.Empty;
+                if (CType == "Create")
+                {
+                    ExcelTemplatePath = Path.Combine(Server.MapPath("~/Content/ExcelTemplate"), MenuId + ".xlsx");
+                }
+                else if (CType == "Change" || CType == "Extn")
+                {
+                    ExcelTemplatePath = Path.Combine(Server.MapPath("~/Content/ExcelTemplate"), "Excel_PurchaseInfoChange_WF" + ".xlsx");
+                }
+
+                DataSet ETdatas = readXL(ExcelTemplatePath);
+
+                DataTable table = new DataTable();
+                foreach (DataColumn dc in ETdatas.Tables[0].Columns)
+                {
+                    table.Columns.Add(dc.ColumnName, typeof(string));
+                }
+                DataSet datas = readXL(path, table);
+
+
+                if (datas.Tables.Count > 0 && ETdatas.Tables.Count > 0)
+                {
+                    if (datas.Tables[0].Columns.Count == ETdatas.Tables[0].Columns.Count)
+                    {
+                        for (int col = 0; col < ETdatas.Tables[0].Columns.Count; col++)
+                        {
+                            if (ETdatas.Tables[0].Columns[col].ColumnName != datas.Tables[0].Columns[col].ColumnName)
+                            {
+                                return base.BuildJson(false, 200, "Excel Columns :" + Convert.ToString(col + 1) + "(" + datas.Tables[0].Columns[col].ColumnName + ") doesn't match. Please verify!!", "");
+                            }
+                        }
+                    }
+                    else
+                    {
+                        return base.BuildJson(false, 200, "Invalid Excel Template doesn't Match Columns count. Please verify!!", "");
+                    }
+                }
+
+                Import imp = new Import();
+
+                DataColumn Col = datas.Tables[0].Columns.Add("ImportStatus", System.Type.GetType("System.String"));
+                Col.SetOrdinal(0);
+
+                try
+                {
+                    FormData.ForEach(d =>
+                    {
+                        TableQuery = d;
+                    });
+                }
+                catch (Exception ex)
+                {
+                    return base.BuildJson(false, 200, "Doesn't Match Excel Import Columns : Dev Issue", ex.Message.ToString());
+                }
+                DataTable dt = null;
+                if (CType == "Create")
+                {
+
+                    dt = imp.GetDTImport_PInfo(datas.Tables[0], "CheckImport_" + MenuId, "CD" + Action, userId, aprvLst, AppID, TableQuery);
+                }
+                else if (CType == "Change" || CType == "Extn")
+                {
+                    dt = imp.GetDTImport_PInfo(datas.Tables[0], "CheckImport_" + "Excel_PurchaseInfoChange_WF", "CD" + Action, userId, aprvLst, AppID, TableQuery);
+                }
+
+                if (dt.Rows.Count > 0)
+                {
+                    List<GridProperty> GridPropertyList = new List<GridProperty>();
+                    foreach (DataColumn drcol in dt.Columns)
+                    {
+                        GridProperty GridProperty = new GridProperty();
+                        GridProperty.GridColHeader = drcol.ColumnName;
+                        GridProperty.GridcssClass = "";
+                        GridPropertyList.Add(GridProperty);
+                    }
+                    System.Web.Script.Serialization.JavaScriptSerializer serializer = new System.Web.Script.Serialization.JavaScriptSerializer();
+                    serializer.MaxJsonLength = maxValue;
+                    string strJson = null;
+                    if (CType == "Create")
+                    {
+                        strJson = imp.GetJsonImport_PInfo(datas.Tables[0], "CheckImport_" + MenuId, "CD" + Action, userId, aprvLst, AppID, TableQuery, FormData);
+                    }
+                    else if (CType == "Change" || CType == "Extn")
+                    {
+                        strJson = imp.GetJsonImport_PInfo(datas.Tables[0], "CheckImport_" + "Excel_PurchaseInfoChange_WF", "CD" + Action, userId, aprvLst, AppID, TableQuery, FormData);
+                    }
+                    retObj.Add(GridPropertyList);
+                    //object tt = new object();
+                    //tt = strJson;  retObj.Add(dt);  //
+                    retObj.Add(strJson);
+
+                    if (dt.Rows.Count > 0)
+                    {
+                        DataRow[] foundRows = dt.Select("ImportStatus like  '%error%'");
+                        if (foundRows.Length > 0)
+                            retObj.Add("No"); //Submit Visable
+                        else
+                            retObj.Add("Yes"); //Submit Visable
+                    }
+                    else
+                        retObj.Add("No"); //Submit Visable
+
+                    if (MenuId == "Excel_CreateRFC")
+                    {
+                        retObj.Add("0");
+                        MasterModel mas = new MasterModel(FormData[1].ToString());
+                        string strAppID = mas.Get_AppID(AppID, FormData[1].ToString());
+                        retObj.Add(strAppID);
+
+                    }
+                    else
+                    {
+                        //retObj.Add(dt.Rows[0]["INRTotal"].ToString());
+                        if (FormData.Count > 0)
+                        {
+                            string[] strValues = FormData[0].Split('~');
+                            MasterModel mas = new MasterModel(Session["UserID"].ToString());
+                            string strAppID = mas.Get_AppID(AppID, FormData[0].ToString());
+                            retObj.Add(strAppID);
+                        }
+                    }
+                    return base.BuildJsonLarge(true, 200, "success", retObj);
+                }
+                else
+                {
+                    return base.BuildJson(false, 200, "Failed", "Error While CheckImport " + MenuId);
+                }
+            }
+            catch (Exception ex)
+            {
+                return base.BuildJson(false, 200, "Error", ex.Message.ToString());
+            }
+        }
+        #endregion
         public JsonResult ePurchaseEntryUpload(string Empid, string MenuId, List<string> Lst, List<string> aprvLst, string AppID, jsonXlImport xlImport)
         {
             try
@@ -2699,6 +3041,62 @@ namespace TOMS.Controllers
             return SAPBDT;
         }
 
+        public DataTable ClearApiCache_PInfo(DataTable dt, string TYPE)
+        {
+            DataTable SAPBDT = new DataTable();
+            try
+            {
+                //var apiPath = "api//PurchaseInfo//SAPPurchaseInfoCreate";
+
+                MasterModel MasM = new MasterModel("");
+                var webApiBase = (string)ConfigurationManager.AppSettings["WEBSocialAPIURL"];
+                string apiPath = null;
+
+                using (var client = new WebClient())
+                {
+                    var values = new NameValueCollection();
+                    //var sapValues = new NameValueCollection[dt.Rows.Count];
+                    //List<object> rtn = new List<object>();
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+
+
+                        if (TYPE == "Create")
+                        {
+                            apiPath = "api//PurchaseInfo//SAPPurchaseInfoCreate";
+                            values = SetCreateValue(dt.Rows[i]);
+
+                        }
+                        else if (TYPE == "Change" || TYPE == "Extn")
+                        {
+                            apiPath = "api//PurchaseInfo//SAPPurchaseInfoChange";
+                            values = SetChangeValue(dt.Rows[i]);
+                        }
+                        // sapValues[i] = values;
+                        var response = client.UploadValues(webApiBase + apiPath, values);
+                        var responseString = Encoding.Default.GetString(response);
+                        if (responseString != "")
+                        {
+                            SAPBDT = (DataTable)JsonConvert.DeserializeObject(responseString, (typeof(DataTable)));
+
+                            DataColumn newColumn = new System.Data.DataColumn("PID", typeof(System.String));
+                            newColumn.DefaultValue = dt.Rows[0]["PID"].ToString();
+                            SAPBDT.Columns.Add(newColumn);
+                            SAPBDT.TableName = "SAPData";
+
+                            SAPBDT = MasM.GetSaveListWithPara("CheckImport_Save_SAP_ChangeInfo", SAPBDT, TYPE, "");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+            return SAPBDT;
+        }
+
+
 
         #endregion
 
@@ -2723,6 +3121,17 @@ namespace TOMS.Controllers
             dt = Masmodel.GetData("SP_CheckExpenseUnitPrice", "PID@" + PID);
             DataTable SAPDT = ClearApiCache_EUnitPrice(dt, compcode);
             retObj = Masmodel.GetJsonDataList("SP_GetPostingExpUnitPrice", "PID@" + PID);
+            return base.BuidJsonResult(true, retObj);
+        }
+
+        public ActionResult GetPurchaseInfo(string PID, string TYPE)
+        {
+            DataTable dt = new DataTable();
+            List<string> retObj = new List<string>();
+            MasterModel Masmodel = new MasterModel(Session["UserID"].ToString());
+            dt = Masmodel.GetData("SP_CheckPurchaseInfo", "PID@" + PID + "~" + "TYPE@" + TYPE);
+            DataTable SAPDT = ClearApiCache_PInfo(dt, TYPE);
+            // retObj = Masmodel.GetJsonDataList("SP_GetPostingExpUnitPrice", "PID@" + PID);
             return base.BuidJsonResult(true, retObj);
         }
 
@@ -2969,12 +3378,14 @@ namespace TOMS.Controllers
             {
 
                 DocPath = ConfigurationManager.AppSettings["HelpDocumentUpload"].ToString();
-            }
+            }           
             else
             {
 
                 DocPath = ConfigurationManager.AppSettings["RegDocumentUpload"].ToString();
             }
+            
+            
 
 
             //if (Session["FORM"].ToString().Equals("ResignationFormReqForm"))
@@ -3390,7 +3801,113 @@ namespace TOMS.Controllers
 
         #endregion
 
+        public NameValueCollection SetChangeValue(DataRow dt)
+        {
+            var values = new NameValueCollection();
+            values["SNO"] = dt["ID"].ToString();
+            values["VENDOR"] = dt["VENDOR"].ToString();
+            values["MATERIAL"] = dt["MATERIAL"].ToString();
+            values["PUR_ORG"] = dt["PUR_ORG"].ToString();
+            values["PLANT"] = dt["PLANT"].ToString();
+            if (dt["PO_INFO_CAT"] == null || dt["PO_INFO_CAT"].ToString() == string.Empty)
+            {
+                values["PO_INFO_CAT"] = "0";
+            }
+            else
+            {
+                values["PO_INFO_CAT"] = dt["PO_INFO_CAT"].ToString(); ;
+            }
+
+            values["PLN_DEL_TIM"] = dt["PLN_DEL_TIM"].ToString();
+            values["VAL_FRM"] = dt["VAL_FRM"].ToString();
+            values["NETPRICE"] = dt["NETPRICE"].ToString();
+            values["PRICE_UNIT"] = dt["PRICE_UNIT"].ToString();
+            values["SHIP_INSTR"] = dt["SHIP_INSTR"].ToString();
+            values["CERT_CAT"] = dt["CERT_CAT"].ToString();
+            values["CONF_CTRL_KEY"] = dt["CONF_CTRL_KEY"].ToString();
+            values["MIN_PO_QTY"] = dt["MIN_PO_QTY"].ToString();
+            values["NO_OF_DAY_FIR_REM"] = dt["NO_OF_DAY_FIR_REM"].ToString();
+            values["NO_OF_DAY_SEC_REM"] = dt["NO_OF_DAY_SEC_REM"].ToString();
+            values["NO_OF_DAY_THIR_REM"] = dt["NO_OF_DAY_THIR_REM"].ToString();
+            values["ROUND_PRF"] = dt["ROUND_PRF"].ToString();
+            values["MATNO_SUPP"] = dt["MATNO_SUPP"].ToString();
+            values["MFR_NO"] = dt["MFR_NO"].ToString();
+            values["PROCEDURE"] = dt["PROCEDURE"].ToString();
+            values["VAL_TO"] = dt["VAL_TO"].ToString();
+            values["PUR_GRP"] = dt["PUR_GRP"].ToString();
+            values["LONG_TEXT"] = dt["LONG_TEXT"].ToString();
+            values["INCO1"] = dt["INCO1"].ToString();
+            values["INCO2_1"] = dt["INCO2_1"].ToString();
+            values["PO_UOM"] = dt["PO_UOM"].ToString();
+            values["NUMER_UOM"] = dt["NUMER_UOM"].ToString();
+            values["DENO_UOM"] = dt["DENO_UOM"].ToString();
+            values["AUTO_SOURCE"] = dt["AUTO_SOURCE"].ToString();
+            values["CURR"] = dt["CURR"].ToString();
+            values["TAX_CODE"] = dt["TAX_CODE"].ToString();
+            values["UOM"] = dt["UOM"].ToString();
+            values["GPMA_SUPP"] = dt["GPMA_SUPP"].ToString();
+            values["GPMA_MANU"] = dt["GPMA_MANU"].ToString();
+            return values;
+        }
+        public NameValueCollection SetCreateValue(DataRow dt)
+        {
+            var values = new NameValueCollection();
+            values["SNO"] = dt["ID"].ToString();
+            values["VENDOR"] = dt["VENDOR"].ToString();
+            values["MATERIAL"] = dt["MATERIAL"].ToString();
+            values["PUR_ORG"] = dt["PUR_ORG"].ToString();
+            values["PLANT"] = dt["PLANT"].ToString();
+            if (dt["PO_INFO_CAT"] == null || dt["PO_INFO_CAT"].ToString() == string.Empty)
+            {
+                values["PO_INFO_CAT"] = "0";
+            }
+            else
+            {
+                values["PO_INFO_CAT"] = dt["PO_INFO_CAT"].ToString();
+            }
+            values["MATNO_SUPP"] = dt["MATNO_SUPP"].ToString();
+            values["SALEPERSON"] = dt["SALEPERSON"].ToString();
+            values["TELNO"] = dt["TELNO"].ToString();
+            values["PLN_DEL_TIM"] = dt["PLN_DEL_TIM"].ToString();
+            values["PUR_GRP"] = dt["PUR_GRP"].ToString();
+            values["MIN_PO_QTY"] = dt["MIN_PO_QTY"].ToString();
+            values["GR_INV_VERF_INDI"] = dt["GR_INV_VERF_INDI"].ToString();
+            values["ORD_ACK_REQ"] = dt["ORD_ACK_REQ"].ToString();
+            values["CONF_CTRL_KEY"] = dt["CONF_CTRL_KEY"].ToString();
+            values["VAL_FRM"] = dt["VAL_FRM"].ToString();
+            values["VAL_TO"] = dt["VAL_TO"].ToString();
+            values["NETPRICE"] = dt["NETPRICE"].ToString();
+            values["CURR_KEY"] = dt["CURR_KEY"].ToString();
+            values["PRICE_UNIT"] = dt["PRICE_UNIT"].ToString();
+            values["ORD_PRICE_UNIT"] = dt["ORD_PRICE_UNIT"].ToString();
+            values["DENO_QTY_CONV"] = dt["DENO_QTY_CONV"].ToString();
+            values["NUMER_QTY_CONV"] = dt["NUMER_QTY_CONV"].ToString();
+            values["INCO1"] = dt["INCO1"].ToString();
+            values["INCO2"] = dt["INCO2"].ToString();
+            values["UOM"] = dt["UOM"].ToString();
+            values["DENO_UOM"] = dt["DENO_UOM"].ToString();
+            values["NUMER_UOM"] = dt["NUMER_UOM"].ToString();
+            values["MFR_NO"] = dt["MFR_NO"].ToString();
+            values["TAX_CODE"] = dt["TAX_CODE"].ToString();
+            values["SHIP_INSTR"] = dt["SHIP_INSTR"].ToString();
+            values["CERT_CAT"] = dt["CERT_CAT"].ToString();
+            values["PRICE_DETER"] = dt["PRICE_DETER"].ToString();
+            values["NO_OF_DAY_FIR_REM"] = dt["NO_OF_DAY_FIR_REM"].ToString();
+            values["NO_OF_DAY_SEC_REM"] = dt["PRICE_DETER"].ToString();
+            values["NO_OF_DAY_THIR_REM"] = dt["NO_OF_DAY_THIR_REM"].ToString();
+            values["ROUND_PRF"] = dt["ROUND_PRF"].ToString();
+            values["SHRT_TXT"] = dt["SHRT_TXT"].ToString();
+            values["MAT_GRP"] = dt["MAT_GRP"].ToString();
+            values["AUT_SOURCE"] = dt["AUT_SOURCE"].ToString();
+            values["GPMA_SUPP"] = dt["GPMA_SUPP"].ToString();
+            values["GPMA_MANU"] = dt["GPMA_MANU"].ToString();
+
+            return values;
+        }
     }
+
+   
+
     #region "Helper Class"
 
     public class GridProperty

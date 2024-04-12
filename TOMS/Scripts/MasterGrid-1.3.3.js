@@ -491,7 +491,7 @@ $masterGrid = {
                                 if ($app.WFSingle != "No") {
                                     var Maxlen = 'onkeyup = "this.value = minmax(this.value, 0, ' + oData.StdMarks + ')"';
                                     if ($app.WFTask_Name == "Posting" || $app.WFTask_Name == "Material Handler") {
-                                        Maxlen = 'onkeyup = "this.value = minmax(this.value, 0, ' + oData.AvailableQty + ')"';
+                                        Maxlen = 'onkeyup = "this.value = minmax(this.value, 0, ' + oData.ActualQty + ')"'; //AvailableQty
                                     }
                                 }
                                 else {
@@ -1577,250 +1577,499 @@ $masterGrid = {
                 columnDef.push({ "aTargets": [cnt], "sClass": "word-wrap", "bSearchable": true });
             }
         }
-        var dtClientList = $('#tblMasterGird' + $masterGrid.tbl).DataTable({
-            "autoWidth": false,
-            "bJQueryUI": true,
-            'bLengthChange': true,
-            'pagingType': "full_numbers",
-            'bFilter': true,
-            'bPaginate': true,
-            'sPaginationType': 'full',
-            'sDom': 'lBfrtip',
-            'bAutoWidth': false,
-            columns: columnsValue,
-            "aoColumnDefs": columnDef,
-            "aLengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
-            "iDisplayLength": 10,
-            "aaData": $masterGrid.gridData,
-            "processing": true,
-            "buttons": [{
-                text: ' Excel',
-                extend: "excel",
-                className: 'btn btn-primary pull-right icon fa fa-download',
-                filename: $app.MenuName.trim(),
-                //action: function (e, dt, node, config) {
-                //    alert('Button activated');
+
+        /* Divya (to show all entries in approver history table*/
+        if ($masterGrid.tbl == "GetUserHistoryList") {
+            var dtClientList = $('#tblMasterGird' + $masterGrid.tbl).DataTable({
+                "autoWidth": false,
+                "bJQueryUI": true,
+                'bLengthChange': true,
+                'pagingType': "full_numbers",
+                'bFilter': true,
+                'bPaginate': true,
+                'sPaginationType': 'full',
+                'sDom': 'lBfrtip',
+                'bAutoWidth': false,
+                columns: columnsValue,
+                "aoColumnDefs": columnDef,
+                "aLengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
+                "iDisplayLength": -1,
+                "aaData": $masterGrid.gridData,
+                "processing": true,
+                "buttons": [{
+                    text: ' Excel',
+                    extend: "excel",
+                    className: 'btn btn-primary pull-right icon fa fa-download',
+                    filename: $app.MenuName.trim(),
+                    //action: function (e, dt, node, config) {
+                    //    alert('Button activated');
+                    //},
+                    action: function (e, dt, node, config) {
+                        // Do custom processing
+                        // ...
+
+                        // Call the default excelHtml5 action method to create the Excel file
+                        var $this = this
+                        var Te = e;
+                        var Tdt = dt;
+                        var Tnode = node;
+                        var Tconfig = config;
+                        $(".overlay").show();
+                        setTimeout(function () {
+                            $.fn.dataTable.ext.buttons.excelHtml5.action.call($this, Te, Tdt, Tnode, Tconfig);
+                        }, 10);
+                    }
+
+                }],
+                //"scrollX": true,
+                //"scrollY": "200px",
+                //"scrollCollapse": true,
+
+                //"paging": false,
+                //"fixedHeader": {
+                //    header: true,
+                //    footer:true
                 //},
-                action: function (e, dt, node, config) {
-                    // Do custom processing
-                    // ...
+                //ajax: function (data, callback, settings) {
+                //    $.ajax({
+                //        type: 'POST',                   
+                //        data: $masterGrid.gridData,
+                //        dataType: "json",
+                //        success: function (jsonResult) {
+                //            $app.CheckSessionExpired(jsonResult);
 
-                    // Call the default excelHtml5 action method to create the Excel file
-                    var $this = this
-                    var Te = e;
-                    var Tdt = dt;
-                    var Tnode = node;
-                    var Tconfig = config;
-                    $(".overlay").show();
-                    setTimeout(function () {
-                        $.fn.dataTable.ext.buttons.excelHtml5.action.call($this, Te, Tdt, Tnode, Tconfig);
-                    }, 10);
-                }
+                //            switch (jsonResult.Status) {
+                //                case true:
+                //                    var out = jsonResult.result;
+                //                    setTimeout(function () {
+                //                        callback({
+                //                            draw: data.draw,
+                //                            data: out,
+                //                            recordsTotal: out.length,
+                //                            recordsFiltered: out.length
+                //                        });
 
-            }],
-            //"scrollX": true,
-            //"scrollY": "200px",
-            //"scrollCollapse": true,
+                //                    }, 50);
+                //                    break;
+                //                case false:
+                //                    $app.showAlert(jsonResult.Message, 4);
 
-            //"paging": false,
-            //"fixedHeader": {
-            //    header: true,
-            //    footer:true
-            //},
-            //ajax: function (data, callback, settings) {
-            //    $.ajax({
-            //        type: 'POST',                   
-            //        data: $masterGrid.gridData,
-            //        dataType: "json",
-            //        success: function (jsonResult) {
-            //            $app.CheckSessionExpired(jsonResult);
+                //            }
 
-            //            switch (jsonResult.Status) {
-            //                case true:
-            //                    var out = jsonResult.result;
-            //                    setTimeout(function () {
-            //                        callback({
-            //                            draw: data.draw,
-            //                            data: out,
-            //                            recordsTotal: out.length,
-            //                            recordsFiltered: out.length
-            //                        });
-
-            //                    }, 50);
-            //                    break;
-            //                case false:
-            //                    $app.showAlert(jsonResult.Message, 4);
-
-            //            }
-
-            //        },
-            //        error: function (msg) {
-            //        }
-            //    });
-            //},
-            fnInitComplete: function (oSettings, json) {
-                var col = 0;
-                $('#tblMasterGird' + $masterGrid.tbl + ' tfoot th').each(function () {
-                    var title = $(this).text();
-                    if (title != "Action") {
-                        if (title == "Select All") {
-                            $(this).html('<input type="checkbox" class="CheckAll" style="width: 100%;font-size: x-small"/>');
-                        }
-                        else if (title.indexOf("Date") > -1) {
-                            $(this).html('<input type="text" class="From Date daterangepicker_Single" style="width: 40%!Important;font-size: x-small!Important;" /><input type="text" class="To Date daterangepicker_Single" style="width: 40%!Important;font-size: x-small!Important;" /><button class="btnSearch ' + col + '"><i class="icon fa fa-filter" aria-hidden="true"></i></button>');
-                        } else {
-                            $(this).html('<input type="text" style="width: 100%;font-size: x-small" placeholder="Search ' + title + '" />');
-                        }
-                    } else {
-                        $(this).html('');
-                    }
-
-                    col++;
-                });
-
-
-
-                // DataTable
-                var table = $('#tblMasterGird' + $masterGrid.tbl).DataTable();
-                // Apply the search
-                table.columns().every(function () {
-                    var that = this;
-                    var Col = $(this.footer()).find('input').attr('class');
-                    if (typeof Col == "undefined") {
-                        Col = "";
-                    }
-                    if (Col.indexOf("Date") < 0 && Col.indexOf("CheckAll") < 0) {
-                        $('input', this.footer()).on('keyup change', function () {
-
-                            if (that.search() !== this.value) {
-                                that
-                                    .search(this.value, true, false)
-                                    .draw();
+                //        },
+                //        error: function (msg) {
+                //        }
+                //    });
+                //},
+                fnInitComplete: function (oSettings, json) {
+                    var col = 0;
+                    $('#tblMasterGird' + $masterGrid.tbl + ' tfoot th').each(function () {
+                        var title = $(this).text();
+                        if (title != "Action") {
+                            if (title == "Select All") {
+                                $(this).html('<input type="checkbox" class="CheckAll" style="width: 100%;font-size: x-small"/>');
                             }
-                        });
-                    }
-                });
-
-                //If you want to have the search boxes on top without replacing the columns titles, you can use:
-                var r = $('#tblMasterGird' + $masterGrid.tbl + ' tfoot tr');
-                r.find('th').each(function () {
-                    $(this).css('padding', 8);
-                });
-                $('#tblMasterGird' + $masterGrid.tbl + ' thead').append(r);
-                $('#search_0').css('text-align', 'center');
-                $('.actionColumn').removeClass('sorting');
-
-                //$('#tblMasterGird').parent().css("overflow-x", "auto!Important");
-                //$('#tblMasterGird').parent().css("overflow-y", "auto!Important");
-                //$('#tblMasterGird').parent().css("height","400px");
-                //var table1 = $('#tblMasterGird').DataTable({
-                //    fixedHeader: {
-                //        header: true,
-                //        footer: true
-                //    }
-                //});
-                //new $.fn.dataTable.FixedHeader(table, {
-                //    "offsetTop": 140
-                //});
-
-                $(".btnSearch").on('click', function (event) {
-
-                    var table = $('#tblMasterGird' + $masterGrid.tbl).DataTable();
-                    if ($(this).find('i').hasClass("fa-close")) {
-                        $(this).html($(this).html().replace('close', 'filter'));
-                        $(this).parent().find('.From').val('');
-                        $(this).parent().find('.To').val('');
-                        $.fn.dataTable.ext.search.pop();
-                        table.draw();
-                    }
-                    else {
-                        var StDt = $(this).parent().find('.From').val();
-                        var EndDt = $(this).parent().find('.To').val();
-                        var colindex = $(this).attr('class').replace('btnSearch', '').trim();
-                        if (StDt != "" && EndDt != "") {
-                            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
-                                var startDate = Date.parse(StDt, 10);
-                                var endDate = Date.parse(EndDt, 10);
-                                var columnDate = Date.parse(data[colindex]) || 0; // use data for the age column
-                                if ((isNaN(startDate) && isNaN(endDate)) ||
-                                    (isNaN(startDate) && columnDate <= endDate) ||
-                                    (startDate <= columnDate && isNaN(endDate)) ||
-                                    (startDate <= columnDate && columnDate <= endDate)) {
-                                    return true;
-                                }
-                                return false;
-                            });
-                            table.draw();
-                            $.fn.dataTable.ext.search.pop();
-                            $(this).html($(this).html().replace('filter', 'close'));
+                            else if (title.indexOf("Date") > -1) {
+                                $(this).html('<input type="text" class="From Date daterangepicker_Single" style="width: 40%!Important;font-size: x-small!Important;" /><input type="text" class="To Date daterangepicker_Single" style="width: 40%!Important;font-size: x-small!Important;" /><button class="btnSearch ' + col + '"><i class="icon fa fa-filter" aria-hidden="true"></i></button>');
+                            } else {
+                                $(this).html('<input type="text" style="width: 100%;font-size: x-small" placeholder="Search ' + title + '" />');
+                            }
                         } else {
+                            $(this).html('');
+                        }
+
+                        col++;
+                    });
+
+
+
+                    // DataTable
+                    var table = $('#tblMasterGird' + $masterGrid.tbl).DataTable();
+                    // Apply the search
+                    table.columns().every(function () {
+                        var that = this;
+                        var Col = $(this.footer()).find('input').attr('class');
+                        if (typeof Col == "undefined") {
+                            Col = "";
+                        }
+                        if (Col.indexOf("Date") < 0 && Col.indexOf("CheckAll") < 0) {
+                            $('input', this.footer()).on('keyup change', function () {
+
+                                if (that.search() !== this.value) {
+                                    that
+                                        .search(this.value, true, false)
+                                        .draw();
+                                }
+                            });
+                        }
+                    });
+
+                    //If you want to have the search boxes on top without replacing the columns titles, you can use:
+                    var r = $('#tblMasterGird' + $masterGrid.tbl + ' tfoot tr');
+                    r.find('th').each(function () {
+                        $(this).css('padding', 8);
+                    });
+                    $('#tblMasterGird' + $masterGrid.tbl + ' thead').append(r);
+                    $('#search_0').css('text-align', 'center');
+                    $('.actionColumn').removeClass('sorting');
+
+                    //$('#tblMasterGird').parent().css("overflow-x", "auto!Important");
+                    //$('#tblMasterGird').parent().css("overflow-y", "auto!Important");
+                    //$('#tblMasterGird').parent().css("height","400px");
+                    //var table1 = $('#tblMasterGird').DataTable({
+                    //    fixedHeader: {
+                    //        header: true,
+                    //        footer: true
+                    //    }
+                    //});
+                    //new $.fn.dataTable.FixedHeader(table, {
+                    //    "offsetTop": 140
+                    //});
+
+                    $(".btnSearch").on('click', function (event) {
+
+                        var table = $('#tblMasterGird' + $masterGrid.tbl).DataTable();
+                        if ($(this).find('i').hasClass("fa-close")) {
+                            $(this).html($(this).html().replace('close', 'filter'));
+                            $(this).parent().find('.From').val('');
+                            $(this).parent().find('.To').val('');
                             $.fn.dataTable.ext.search.pop();
                             table.draw();
-                            $app.showAlert('Should Not be empty From and To Search', 'danger');
                         }
+                        else {
+                            var StDt = $(this).parent().find('.From').val();
+                            var EndDt = $(this).parent().find('.To').val();
+                            var colindex = $(this).attr('class').replace('btnSearch', '').trim();
+                            if (StDt != "" && EndDt != "") {
+                                $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                                    var startDate = Date.parse(StDt, 10);
+                                    var endDate = Date.parse(EndDt, 10);
+                                    var columnDate = Date.parse(data[colindex]) || 0; // use data for the age column
+                                    if ((isNaN(startDate) && isNaN(endDate)) ||
+                                        (isNaN(startDate) && columnDate <= endDate) ||
+                                        (startDate <= columnDate && isNaN(endDate)) ||
+                                        (startDate <= columnDate && columnDate <= endDate)) {
+                                        return true;
+                                    }
+                                    return false;
+                                });
+                                table.draw();
+                                $.fn.dataTable.ext.search.pop();
+                                $(this).html($(this).html().replace('filter', 'close'));
+                            } else {
+                                $.fn.dataTable.ext.search.pop();
+                                table.draw();
+                                $app.showAlert('Should Not be empty From and To Search', 'danger');
+                            }
+                        }
+
+                    });
+                    //Align Grid
+                    //$('#tblMasterGird' + $masterGrid.tbl + 'th').css("width","0.1%");​
+                    $('#tblMasterGird' + $masterGrid.tbl + ' th').css("width", "0.1%");
+
+
+                    if ($masterGrid.tbl == "BInbox") {
+                        $('#tblMasterGirdBInbox').DataTable().page.len(-1).draw();
+                        $('#tblMasterGirdBInbox_length').hide();
                     }
 
-                });
-                //Align Grid
-                //$('#tblMasterGird' + $masterGrid.tbl + 'th').css("width","0.1%");​
-                $('#tblMasterGird' + $masterGrid.tbl + ' th').css("width", "0.1%");
+
+                    $('.daterangepicker_Single').daterangepicker({
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        autoUpdateInput: true,
+                        todayHighlight: true,
+                        autoApply: true,
+                        minYear: 1901,
+                        maxYear: parseInt(moment().format('YYYY'), 5),
+                        format: 'DD-MMM-YYYY'
+                    });
+                    $('.daterangepicker_Single_MMYY').daterangepicker({
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        autoUpdateInput: true,
+                        todayHighlight: true,
+                        autoApply: true,
+                        minYear: 1901,
+                        maxYear: parseInt(moment().format('YYYY'), 5),
+                        format: 'MMM-YYYY'
+                    });
+
+                    $('.GLCode').on('paste', function (e) {
+
+                        var $this = $(this);
+                        setTimeout(function (e) {
+
+                            var regex = new RegExp("^[a-zA-Z0-9 +-]+$");
+                            if (!regex.test($this.val())) {
+                                $app.showAlert("Invalid Character paste", 4)
+                                $this.val('');
+                            }
+                        }, 5);
+                    });
+
+                    $('.buttons-excel').click(function () {
+                        $(".overlay").show();
+                    });
+
+                },
+                dom: "Bfrtip",
+                "bDestroy": true,
+                scroller: {
+                    loadingIndicator: true
+                },
 
 
-                if ($masterGrid.tbl == "BInbox") {
-                    $('#tblMasterGirdBInbox').DataTable().page.len(-1).draw();
-                    $('#tblMasterGirdBInbox_length').hide();
-                }
 
+            });
+        }
+        else {
 
-                $('.daterangepicker_Single').daterangepicker({
-                    singleDatePicker: true,
-                    showDropdowns: true,
-                    autoUpdateInput: true,
-                    todayHighlight: true,
-                    autoApply: true,
-                    minYear: 1901,
-                    maxYear: parseInt(moment().format('YYYY'), 5),
-                    format: 'DD-MMM-YYYY'
-                });
-                $('.daterangepicker_Single_MMYY').daterangepicker({
-                    singleDatePicker: true,
-                    showDropdowns: true,
-                    autoUpdateInput: true,
-                    todayHighlight: true,
-                    autoApply: true,
-                    minYear: 1901,
-                    maxYear: parseInt(moment().format('YYYY'), 5),
-                    format: 'MMM-YYYY'
-                });
+            var dtClientList = $('#tblMasterGird' + $masterGrid.tbl).DataTable({
+                "autoWidth": false,
+                "bJQueryUI": true,
+                'bLengthChange': true,
+                'pagingType': "full_numbers",
+                'bFilter': true,
+                'bPaginate': true,
+                'sPaginationType': 'full',
+                'sDom': 'lBfrtip',
+                'bAutoWidth': false,
+                columns: columnsValue,
+                "aoColumnDefs": columnDef,
+                "aLengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
+                "iDisplayLength": 10,
+                "aaData": $masterGrid.gridData,
+                "processing": true,
+                "buttons": [{
+                    text: ' Excel',
+                    extend: "excel",
+                    className: 'btn btn-primary pull-right icon fa fa-download',
+                    filename: $app.MenuName.trim(),
+                    //action: function (e, dt, node, config) {
+                    //    alert('Button activated');
+                    //},
+                    action: function (e, dt, node, config) {
+                        // Do custom processing
+                        // ...
 
-                $('.GLCode').on('paste', function (e) {
+                        // Call the default excelHtml5 action method to create the Excel file
+                        var $this = this
+                        var Te = e;
+                        var Tdt = dt;
+                        var Tnode = node;
+                        var Tconfig = config;
+                        $(".overlay").show();
+                        setTimeout(function () {
+                            $.fn.dataTable.ext.buttons.excelHtml5.action.call($this, Te, Tdt, Tnode, Tconfig);
+                        }, 10);
+                    }
 
-                    var $this = $(this);
-                    setTimeout(function (e) {
+                }],
+                //"scrollX": true,
+                //"scrollY": "200px",
+                //"scrollCollapse": true,
 
-                        var regex = new RegExp("^[a-zA-Z0-9 +-]+$");
-                        if (!regex.test($this.val())) {
-                            $app.showAlert("Invalid Character paste", 4)
-                            $this.val('');
+                //"paging": false,
+                //"fixedHeader": {
+                //    header: true,
+                //    footer:true
+                //},
+                //ajax: function (data, callback, settings) {
+                //    $.ajax({
+                //        type: 'POST',                   
+                //        data: $masterGrid.gridData,
+                //        dataType: "json",
+                //        success: function (jsonResult) {
+                //            $app.CheckSessionExpired(jsonResult);
+
+                //            switch (jsonResult.Status) {
+                //                case true:
+                //                    var out = jsonResult.result;
+                //                    setTimeout(function () {
+                //                        callback({
+                //                            draw: data.draw,
+                //                            data: out,
+                //                            recordsTotal: out.length,
+                //                            recordsFiltered: out.length
+                //                        });
+
+                //                    }, 50);
+                //                    break;
+                //                case false:
+                //                    $app.showAlert(jsonResult.Message, 4);
+
+                //            }
+
+                //        },
+                //        error: function (msg) {
+                //        }
+                //    });
+                //},
+                fnInitComplete: function (oSettings, json) {
+                    var col = 0;
+                    $('#tblMasterGird' + $masterGrid.tbl + ' tfoot th').each(function () {
+                        var title = $(this).text();
+                        if (title != "Action") {
+                            if (title == "Select All") {
+                                $(this).html('<input type="checkbox" class="CheckAll" style="width: 100%;font-size: x-small"/>');
+                            }
+                            else if (title.indexOf("Date") > -1) {
+                                $(this).html('<input type="text" class="From Date daterangepicker_Single" style="width: 40%!Important;font-size: x-small!Important;" /><input type="text" class="To Date daterangepicker_Single" style="width: 40%!Important;font-size: x-small!Important;" /><button class="btnSearch ' + col + '"><i class="icon fa fa-filter" aria-hidden="true"></i></button>');
+                            } else {
+                                $(this).html('<input type="text" style="width: 100%;font-size: x-small" placeholder="Search ' + title + '" />');
+                            }
+                        } else {
+                            $(this).html('');
                         }
-                    }, 5);
-                });
 
-                $('.buttons-excel').click(function () {
-                    $(".overlay").show();
-                });
-
-            },
-            dom: "Bfrtip",
-            "bDestroy": true,
-            scroller: {
-                loadingIndicator: true
-            },
+                        col++;
+                    });
 
 
 
-        });
+                    // DataTable
+                    var table = $('#tblMasterGird' + $masterGrid.tbl).DataTable();
+                    // Apply the search
+                    table.columns().every(function () {
+                        var that = this;
+                        var Col = $(this.footer()).find('input').attr('class');
+                        if (typeof Col == "undefined") {
+                            Col = "";
+                        }
+                        if (Col.indexOf("Date") < 0 && Col.indexOf("CheckAll") < 0) {
+                            $('input', this.footer()).on('keyup change', function () {
 
+                                if (that.search() !== this.value) {
+                                    that
+                                        .search(this.value, true, false)
+                                        .draw();
+                                }
+                            });
+                        }
+                    });
+
+                    //If you want to have the search boxes on top without replacing the columns titles, you can use:
+                    var r = $('#tblMasterGird' + $masterGrid.tbl + ' tfoot tr');
+                    r.find('th').each(function () {
+                        $(this).css('padding', 8);
+                    });
+                    $('#tblMasterGird' + $masterGrid.tbl + ' thead').append(r);
+                    $('#search_0').css('text-align', 'center');
+                    $('.actionColumn').removeClass('sorting');
+
+                    //$('#tblMasterGird').parent().css("overflow-x", "auto!Important");
+                    //$('#tblMasterGird').parent().css("overflow-y", "auto!Important");
+                    //$('#tblMasterGird').parent().css("height","400px");
+                    //var table1 = $('#tblMasterGird').DataTable({
+                    //    fixedHeader: {
+                    //        header: true,
+                    //        footer: true
+                    //    }
+                    //});
+                    //new $.fn.dataTable.FixedHeader(table, {
+                    //    "offsetTop": 140
+                    //});
+
+                    $(".btnSearch").on('click', function (event) {
+
+                        var table = $('#tblMasterGird' + $masterGrid.tbl).DataTable();
+                        if ($(this).find('i').hasClass("fa-close")) {
+                            $(this).html($(this).html().replace('close', 'filter'));
+                            $(this).parent().find('.From').val('');
+                            $(this).parent().find('.To').val('');
+                            $.fn.dataTable.ext.search.pop();
+                            table.draw();
+                        }
+                        else {
+                            var StDt = $(this).parent().find('.From').val();
+                            var EndDt = $(this).parent().find('.To').val();
+                            var colindex = $(this).attr('class').replace('btnSearch', '').trim();
+                            if (StDt != "" && EndDt != "") {
+                                $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                                    var startDate = Date.parse(StDt, 10);
+                                    var endDate = Date.parse(EndDt, 10);
+                                    var columnDate = Date.parse(data[colindex]) || 0; // use data for the age column
+                                    if ((isNaN(startDate) && isNaN(endDate)) ||
+                                        (isNaN(startDate) && columnDate <= endDate) ||
+                                        (startDate <= columnDate && isNaN(endDate)) ||
+                                        (startDate <= columnDate && columnDate <= endDate)) {
+                                        return true;
+                                    }
+                                    return false;
+                                });
+                                table.draw();
+                                $.fn.dataTable.ext.search.pop();
+                                $(this).html($(this).html().replace('filter', 'close'));
+                            } else {
+                                $.fn.dataTable.ext.search.pop();
+                                table.draw();
+                                $app.showAlert('Should Not be empty From and To Search', 'danger');
+                            }
+                        }
+
+                    });
+                    //Align Grid
+                    //$('#tblMasterGird' + $masterGrid.tbl + 'th').css("width","0.1%");​
+                    $('#tblMasterGird' + $masterGrid.tbl + ' th').css("width", "0.1%");
+
+
+                    if ($masterGrid.tbl == "BInbox") {
+                        $('#tblMasterGirdBInbox').DataTable().page.len(-1).draw();
+                        $('#tblMasterGirdBInbox_length').hide();
+                    }
+
+
+                    $('.daterangepicker_Single').daterangepicker({
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        autoUpdateInput: true,
+                        todayHighlight: true,
+                        autoApply: true,
+                        minYear: 1901,
+                        maxYear: parseInt(moment().format('YYYY'), 5),
+                        format: 'DD-MMM-YYYY'
+                    });
+                    $('.daterangepicker_Single_MMYY').daterangepicker({
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        autoUpdateInput: true,
+                        todayHighlight: true,
+                        autoApply: true,
+                        minYear: 1901,
+                        maxYear: parseInt(moment().format('YYYY'), 5),
+                        format: 'MMM-YYYY'
+                    });
+
+                    $('.GLCode').on('paste', function (e) {
+
+                        var $this = $(this);
+                        setTimeout(function (e) {
+
+                            var regex = new RegExp("^[a-zA-Z0-9 +-]+$");
+                            if (!regex.test($this.val())) {
+                                $app.showAlert("Invalid Character paste", 4)
+                                $this.val('');
+                            }
+                        }, 5);
+                    });
+
+                    $('.buttons-excel').click(function () {
+                        $(".overlay").show();
+                    });
+
+                },
+                dom: "Bfrtip",
+                "bDestroy": true,
+                scroller: {
+                    loadingIndicator: true
+                },
+
+
+
+            });
+        }
 
     },
     AddInitialize: function () {
@@ -2416,7 +2665,7 @@ $masterGrid = {
 
         var list = [];
         list.push(context.PID);
-        $masterGrid.GetApproverDetails(list);
+        //$masterGrid.GetApproverDetails(list); //M.manikandan
 
         $app.CallControler(WFMenu);
 
@@ -2457,7 +2706,7 @@ $masterGrid = {
 
     },
     WFGetHistory: function () {
-
+        //$(".overlay").show();
         var fileName = $app.fileName.replace("#P_", "").toLowerCase();
         var id = "GetUserHistoryList";
 
@@ -2465,7 +2714,7 @@ $masterGrid = {
             || $app.AppId == "VMF" || $app.AppId == "eEIssue" || $app.AppId == "eEReturn" || $app.AppId == "MMPI"
             || $app.AppId == "eITSN" || $app.AppId == "eITAD" || $app.AppId == "eITSIM" || $app.AppId == "eTNSPAY"
             || $app.AppId == "Resignation" || $app.AppId == "ExitInterview" || $app.AppId == "ResignationHandOver" || $app.AppId == "ManpowerReqForm"
-            || $app.AppId == "AOD" || $app.AppId == "InternalSales" || $app.AppId == "EDCS" || $app.AppId == "ePay" || typeof $app.AppId === "undefined"
+            || $app.AppId == "AOD" || $app.AppId == "InternalSales" || $app.AppId == "EDCS" || $app.AppId == "ePay" || typeof $app.AppId === "undefined" || $app.AppId == "PurchaseInfo" 
             ) {
             $app.AppId = $app.WFAppId;
         }
@@ -2477,8 +2726,10 @@ $masterGrid = {
             contentType: "application/json",
             type: "POST",
             success: function (jsonResult) {
-                $app.CheckSessionExpired(jsonResult);
+                $('.HeaderData').hide();
+                $app.CheckSessionExpired(jsonResult);               
                 switch (jsonResult.Status) {
+
                     case true:
                         var gridObject = [];
                         var gridObjectData = [];
@@ -2564,6 +2815,17 @@ $masterGrid = {
                             }, 50);
                         }
 
+                        if ($app.WFApp_Name == "PInfoCreate" || $app.WFApp_Name == "PInfoChange" || $app.WFApp_Name == "PInfoExtn") {
+
+                            $masterGrid.ImportDoc("CD", "0", $masterGrid.SPID, $app.AppId, null, "AttachedDocument");
+                            var RowsDateCheck = $("#tblMasterGirdGetUserHistoryListData").dataTable().fnGetNodes();
+
+                            setTimeout(function () {
+                                //  $masterGrid.getEmpInfo($(RowsDateCheck[0]).find("td:nth-child(6)").html(), "Emp_Info", "REGDetails");
+
+                            }, 50);
+
+                        }
 
 
                         if ($app.AppId == "39" || $app.AppId == "28" || $app.WFApp_Name == "Purchase Request" || $app.WFApp_Name == "Purchase Order" || $app.AppId == "1413" || $app.AppId == "2648"
@@ -2574,7 +2836,7 @@ $masterGrid = {
                             $masterGrid.ImportDoc("CD", "0", $masterGrid.SPID, $app.AppId, null, "AttachedDocument");
 
                             var results_Data1 = JSON.parse(jsonResult.result[2]);
-                            $masterGrid.LoadHeaderData(results_Data1[0]);
+                           $masterGrid.LoadHeaderData(results_Data1[0]);
 
                             if ($app.WFApp_Name != "Vehicle Request" || $app.WFApp_Name != "Food Request") {
 
@@ -2968,11 +3230,102 @@ $masterGrid = {
 
                         }
 
+                        if ($app.WFApp_Name == "PInfoExtn" || $app.WFApp_Name == "PInfoCreate" || $app.WFApp_Name == "PInfoChange") {
+
+                            var results_Data1 = JSON.parse(jsonResult.result[2]);
+                            $masterGrid.LoadHeaderData(results_Data1[0]);
+
+                            var Replace_Data = JSON.parse(jsonResult.result[2]);
+                            if (Replace_Data.length > 0) {
+
+                                gridObjectData = [];
+                                var columnsIn = Replace_Data[0];
+                                for (var key in columnsIn) {
+                                    gridObjectData.push({
+                                        'GridColHeader': key,
+                                        'GridcssClass': key.indexOf('_TB') > 0 && ($app.PreTabName == "inbox" || $app.PreTabName == "binbox") ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : (key == 'ID' || key == 'RowID') ? 'nodisp' : key == 'PID' ? 'selectColumn' : ''
+                                    });
+                                }
+                                $masterGrid.gridObject = gridObjectData;
+                                $masterGrid.gridData = Replace_Data;
+                                var modelContent = $masterGrid.createTable($masterGrid.gridObject, 'Assetitems');
+                                $('#tblGetAttachedData').html('');
+                                $('#tblGetAttachedData').html(modelContent);
+                                $masterGrid.LoadMastergrid($masterGrid.gridObject);
+
+                            }
+                            else {
+                                $('#tblGetAttachedData').html('');
+                                $('#tblGetAttachedData').html('<i>No Records</i>');
+                                $('#tblGetAttachedData').remove()
+                            }
+                            $masterGrid.ImportDoc("CD", "0", $masterGrid.SPID, $app.AppId, null, "AttachedDocument");
+
+                            //if ($app.WFTask_Name == "BM Executive") {
+                            //    $(".overlay").show();
+
+                            //    $.ajax({
+                            //        url: window.location.origin + '/Master/GetPurchaseInfo',
+                            //        data: JSON.stringify({ PID: $('#txtPID').val() }),
+                            //        dataType: "json",
+                            //        contentType: "application/json",
+                            //        async: false,
+                            //        type: "POST",
+                            //        success: function (jsonResult) {
+
+                            //            switch (jsonResult.success) {
+                            //                case true:
+
+                            //                    if (jsonResult.result.length > 0) {
+
+                            //                        var resultsDetail = JSON.parse(jsonResult.result[0]);
+                            //                        var columnsIn = resultsDetail[0];
+                            //                        var gridObject = [];
+                            //                        for (var key in columnsIn) {
+                            //                            gridObject.push({
+                            //                                'GridColHeader': key,
+                            //                                'GridcssClass': key.indexOf('_TB') > 0 ? 'txtBoxColumn' : key == 'Action' ? 'actionColumn' : (key == 'ID' || key == 'RowID') ? 'nodisp' : key == 'PID' ? 'selectColumn' : ''
+                            //                            });
+                            //                        }
+
+                            //                        $masterGrid.gridObject = gridObject;
+                            //                        $masterGrid.gridData = resultsDetail;
+                            //                        var modelContent = $masterGrid.createTable($masterGrid.gridObject, "GetPInfoData");
+                            //                        $('#GetPInfoData').html('');
+                            //                        $('#GetPInfoData').html(modelContent);
+                            //                        $masterGrid.LoadMastergrid($masterGrid.gridObject);
+                            //                        $('#CheckSAPPinfoData').show();
+                            //                        var RowsDateCheck1 = $("#tblMasterGirdGetPInfoData").dataTable().fnGetNodes();
+                            //                        for (i = 0; i < RowsDateCheck1.length; i++) {
+                            //                            $(RowsDateCheck1[i]).find("td:nth-child(1)").addClass("RowID" + $(RowsDateCheck1[i]).find("td:nth-child(1)").html());
+                            //                        }
+                            //                        //$app.showAlert('Download and uploadted the Posting line items', 1);
+                            //                    }
+                            //                    else {
+                            //                        $('#GetPInfoData').html('');
+                            //                        $('#GetPInfoData').html('<i>No Records !..Contact IT</i>');
+                            //                    }
+
+                            //                    break;
+                            //                case false:
+                            //                    $app.showAlert(jsonResult.Message, 4);
+                            //                    break;
+                            //            }
+                            //        },
+                            //    });
+                            //} else {
+
+                            //    $('#CheckSAPPinfoData').remove();
+                            //}
+
+                        }
+
                         break;
                     case false:
                         $app.showAlert("Error in Saving", 4);
                         break;
                 }
+              //  $(".overlay").hide();
             },
             error: function (jqXHR, textStatus, errorThrown) {
 
@@ -2980,7 +3333,7 @@ $masterGrid = {
                 $(".overlay").hide();
             },
             complete: function () {
-
+                $('.HeaderData').show();
                 $('.dataTables_filter').hide();
                 $(".overlay").hide();
                 $masterGrid.CheckReply_WF($masterGrid.SPID);
@@ -4169,6 +4522,45 @@ $masterGrid = {
 
         }
     },
+
+    InfoRecodeAutopost: function (context) {
+        try {
+            $(".overlay").show();
+            $.ajax({
+                type: 'POST',
+                url: window.location.origin + '/Master/GetPurchaseInfo',
+                data: JSON.stringify({ "PID": context.PID, "TYPE": context.TYPE }),
+                dataType: "json",
+                contentType: "application/json",
+                type: "POST",
+                success: function (jsonResult) {
+                    $app.CheckSessionExpired(jsonResult);
+                    switch (jsonResult.success) {
+                        case true:
+                            $('#btnPRSearch').click();
+                            $app.showAlert("Posted successfully", 2);
+                            break;
+                        case false:
+                            $app.showAlert("Error in Posting", 4);
+                            break;
+                    }
+
+                },
+                complete: function () {
+                    $(".overlay").hide();
+                },
+                error: function (xhr, errorType, exception) {
+                    $(".overlay").hide();
+                }
+            });
+
+        } catch (e) {
+            console.log(e.message);
+            $(".overlay").hide();
+
+        }
+    },
+
     PriceInfoCancelData: function (context) {
         try {
             $(".overlay").show();
@@ -4929,10 +5321,38 @@ $masterGrid = {
                             }
                         }
 
+                    } else if (this.id.indexOf("tdl") >= 0) {
+                        for (var key in context) {
+                            if (this.id.replace("txt", "") == key.replace(" ", "")) {
+                                $("#" + this.id).val(context[key]);
+                                //$("#" + this.id + " option:contains(" + context[key] + ")").attr('selected', 'selected');
+                                if ($("#" + this.id).hasClass('S2Opt')) {
+                                    // $("#" + this.id).select2();
+                                    $("#" + this.id).change();
+                                }
+                                //console.log(context[key]);
+                                break;
+                            }
+                        }
                     }
-                    else {
+
+                    else if (this.id.indexOf("ddl") >= 0) {
                         for (var key in context) {
                             if (this.id.replace("ddl", "") == key.replace(" ", "")) {
+                                $("#" + this.id).val(context[key]);
+                                //$("#" + this.id + " option:contains(" + context[key] + ")").attr('selected', 'selected');
+                                if ($("#" + this.id).hasClass('S2Opt')) {
+                                    // $("#" + this.id).select2();
+                                    $("#" + this.id).change();
+                                }
+                                //console.log(context[key]);
+                                break;
+                            }
+                        }
+                    }
+                    else if (this.id.indexOf("dxt") >= 0) {
+                        for (var key in context) {
+                            if (this.id == key.replace(" ", "")) {
                                 $("#" + this.id).val(context[key]);
                                 //$("#" + this.id + " option:contains(" + context[key] + ")").attr('selected', 'selected');
                                 if ($("#" + this.id).hasClass('S2Opt')) {
@@ -5087,6 +5507,7 @@ $masterGrid = {
                 timePickerIncrement: 05,
                 showMeridian: false,
             });
+            //$('.HeaderData').show();
         } catch (e) {
             console.log(e.message);
 
@@ -5250,6 +5671,18 @@ $masterGrid = {
                 }
 
             }
+            if ($app.WFApp_Name == "PInfoCreate" || $app.WFApp_Name == "PInfoChange" || $app.WFApp_Name == "PInfoExtn") {
+
+                $masterGrid.ImportDoc("CD", "0", $masterGrid.SPID, $app.AppId, null, "AttachedDocument");
+                var RowsDateCheck = $("#tblMasterGirdGetUserHistoryListData").dataTable().fnGetNodes();
+
+                setTimeout(function () {
+                    //  $masterGrid.getEmpInfo($(RowsDateCheck[0]).find("td:nth-child(6)").html(), "Emp_Info", "REGDetails");
+
+                }, 50);
+
+            }
+
 
             if ($app.WFApp_Name == "Resignation") {
                 var Result = $masterGrid.ResignationValidation();
@@ -5478,6 +5911,39 @@ $masterGrid = {
                         if (confirm('Are you sure, do you want to Posting?')) {
                             $masterGrid.ExpenseIssueAutopost({ PID: $masterGrid.SPID + '|' + GLQuery });
                         }
+                    }
+
+                }
+            }
+
+            if ($app.WFApp_Name == "PInfoExtn" || $app.WFApp_Name == "PInfoCreate" || $app.WFApp_Name == "PInfoChange" || $app.WFApp_Name == "PInfoExtn-AP" ) {
+
+                if ($app.WFApp_Name == "PInfoExtn-AP" && $masterGrid.ApoverDetails[0].CTID == "1" && $masterGrid.ApoverDetails[0].CTaskName.toUpperCase().trim() == "BM EXECUTIVE") {
+
+                    if (confirm('Are you sure, do you want to Posting?')) {
+                        $masterGrid.InfoRecodeAutopost({ PID: $masterGrid.SPID, TYPE: "Extn" });
+                    }
+
+                }
+                if ($app.WFApp_Name == "PInfoExtn" && $masterGrid.ApoverDetails[0].CTID == "2" && $masterGrid.ApoverDetails[0].CTaskName.toUpperCase().trim() == "BM EXECUTIVE") {
+
+                    if (confirm('Are you sure, do you want to Posting?')) {
+                        $masterGrid.InfoRecodeAutopost({ PID: $masterGrid.SPID, TYPE: "Extn" });
+                    }
+
+                }
+                else if ($app.WFApp_Name == "PInfoChange" && $masterGrid.ApoverDetails[0].CTID == "7" && $masterGrid.ApoverDetails[0].CTaskName.toUpperCase().trim() == "BM EXECUTIVE") {
+
+                    if (confirm('Are you sure, do you want to Posting?')) {
+                        $masterGrid.InfoRecodeAutopost({ PID: $masterGrid.SPID, TYPE: "Change" });
+                    }
+
+
+                }
+                else if ($app.WFApp_Name == "PInfoCreate" && $masterGrid.ApoverDetails[0].CTID == "7" && $masterGrid.ApoverDetails[0].CTaskName.toUpperCase().trim() == "BM EXECUTIVE") {
+
+                    if (confirm('Are you sure, do you want to Posting?')) {
+                        $masterGrid.InfoRecodeAutopost({ PID: $masterGrid.SPID, TYPE: "Create" });
                     }
 
                 }

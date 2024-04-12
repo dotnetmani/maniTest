@@ -182,7 +182,7 @@
             dataType: "json",
             contentType: "application/json",
             type: "POST",
-            success: function (jsonResult) {              
+            success: function (jsonResult) {
                 $app.CheckSessionExpired(jsonResult);
                 switch (jsonResult.Status) {
                     case true:
@@ -208,7 +208,7 @@
                                         contentType: "application/json",
                                         type: "POST",
                                         success: function (jsonResult) {
-                                            
+
                                             $app.CheckSessionExpired(jsonResult);
                                             switch (jsonResult.Status) {
                                                 case true:
@@ -224,7 +224,7 @@
                                             }
                                         },
                                         error: function (jqXHR, textStatus, errorThrown) {
-                                            
+
                                             console.log(errorThrown);
                                             $(".overlay").hide();
                                         },
@@ -233,7 +233,7 @@
                                         }
 
                                     });
-                                    
+
                                 }
 
 
@@ -257,7 +257,7 @@
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                
+
                 console.log(errorThrown);
                 $(".overlay").hide();
             },
@@ -274,19 +274,20 @@
     });
 
     $('#sltApprovePaydaysDetailslabourcategory').on('change', function (e) {
+        debugger;
+        $('#txtApprovePaydaysDetailsEmpid').val('RS');
         if ($('#sltApprovePaydaysDetailslabourcategory').val() == 2) {
-            $('.Contract').hide();           
-            $('#txtApprovePaydaysDetailsEmpid').val('RS');
+            $('.Contract').hide();
         } else {
             $('.Contract').show();
         }
-        
+
     });
 
     // $common.loadDropdown({ id: 'sltApprovePaydaysDetailslabourContract', Field: 'UC_CName', DispKey: 'CardNumber', DispCol: 'ContractorName' });
 
     var value = $app.Lrole;
-    
+
     if (value == "USER" || value.substr(0, 3) == 'WIN') {
         $('.BulkProcess').html('');
     }

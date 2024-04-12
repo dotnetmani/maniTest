@@ -55,6 +55,11 @@
                 $importscreen.importFIHProcess();
                 return false;
             });
+            $($app.fileName + ' .btnInfoCheckData').unbind('click').click(function (event) {
+
+                $importscreen.importInfoProcess();
+                return false;
+            });
 
             $($app.fileName + ' .btnExpenseCheckData').unbind('click').click(function (event) {
                 

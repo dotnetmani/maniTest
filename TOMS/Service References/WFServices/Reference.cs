@@ -16,153 +16,6 @@ namespace TOMS.WFServices {
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="WFServices.WFServicesSoap")]
     public interface WFServicesSoap {
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonGeneralData", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonGeneralData(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonGeneralData", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonGeneralDataAsync(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetGeneralDataList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.WFServices.GeneralData[] GetGeneralDataList(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetGeneralDataList", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.WFServices.GeneralData[]> GetGeneralDataListAsync(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveGeneralData", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.WFServices.ResultData SaveGeneralData(TOMS.WFServices.GeneralData objGeneralData);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveGeneralData", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.WFServices.ResultData> SaveGeneralDataAsync(TOMS.WFServices.GeneralData objGeneralData);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteGeneralData", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        bool DeleteGeneralData(TOMS.WFServices.GeneralData objGeneralData);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteGeneralData", ReplyAction="*")]
-        System.Threading.Tasks.Task<bool> DeleteGeneralDataAsync(TOMS.WFServices.GeneralData objGeneralData);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonShiftChange", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonShiftChange(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonShiftChange", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonShiftChangeAsync(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonCurrentShift", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonCurrentShift(string Id, System.DateTime FromDate, System.DateTime Todate);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonCurrentShift", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonCurrentShiftAsync(string Id, System.DateTime FromDate, System.DateTime Todate);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonShiftChange_History", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonShiftChange_History(string Pid, int month, int year);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonShiftChange_History", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonShiftChange_HistoryAsync(string Pid, int month, int year);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetShiftChangeList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.WFServices.ShiftChange[] GetShiftChangeList(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetShiftChangeList", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.WFServices.ShiftChange[]> GetShiftChangeListAsync(int Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveShiftChange", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        TOMS.WFServices.ResultData SaveShiftChange(TOMS.WFServices.ShiftChange objShiftChange);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveShiftChange", ReplyAction="*")]
-        System.Threading.Tasks.Task<TOMS.WFServices.ResultData> SaveShiftChangeAsync(TOMS.WFServices.ShiftChange objShiftChange);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteShiftChange", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        bool DeleteShiftChange(TOMS.WFServices.ShiftChange objShiftChange);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteShiftChange", ReplyAction="*")]
-        System.Threading.Tasks.Task<bool> DeleteShiftChangeAsync(TOMS.WFServices.ShiftChange objShiftChange);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonImport", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonImport(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonImport", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonImportAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetDTImport", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        System.Data.DataTable GetDTImport(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetDTImport", ReplyAction="*")]
-        System.Threading.Tasks.Task<System.Data.DataTable> GetDTImportAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonImport_FIH", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonImport_FIH(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonImport_FIH", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonImport_FIHAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetDTImport_FIH", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        System.Data.DataTable GetDTImport_FIH(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetDTImport_FIH", ReplyAction="*")]
-        System.Threading.Tasks.Task<System.Data.DataTable> GetDTImport_FIHAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetPImport_FIH", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        System.Data.DataTable GetPImport_FIH(string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetPImport_FIH", ReplyAction="*")]
-        System.Threading.Tasks.Task<System.Data.DataTable> GetPImport_FIHAsync(string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetApproverImport", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        System.Data.DataTable GetApproverImport(System.Data.DataTable dt, string SP_Name);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetApproverImport", ReplyAction="*")]
-        System.Threading.Tasks.Task<System.Data.DataTable> GetApproverImportAsync(System.Data.DataTable dt, string SP_Name);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetApproverdetails", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetApproverdetails(string Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetApproverdetails", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetApproverdetailsAsync(string Id);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetListofApporver", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetListofApporver(string Id, string Limitation, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetListofApporver", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetListofApporverAsync(string Id, string Limitation, string UserID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DynamicApporverList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string DynamicApporverList(string POType, string SiteName, string DocumentType);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DynamicApporverList", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> DynamicApporverListAsync(string POType, string SiteName, string DocumentType);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPIDList", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonPIDList(string[] pidList, string procedureName, string _Type, int _AppID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPIDList", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonPIDListAsync(string[] pidList, string procedureName, string _Type, int _AppID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPIDUpdate", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        string GetJsonPIDUpdate(string PID, string AppID, string GUID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPIDUpdate", ReplyAction="*")]
-        System.Threading.Tasks.Task<string> GetJsonPIDUpdateAsync(string PID, string AppID, string GUID);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetAppID", ReplyAction="*")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         string GetAppID(int Id);
@@ -365,6 +218,27 @@ namespace TOMS.WFServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/UpdateData", ReplyAction="*")]
         System.Threading.Tasks.Task UpdateDataAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPosh", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string[] GetJsonPosh(string SP_Name, string parameter);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPosh", ReplyAction="*")]
+        System.Threading.Tasks.Task<string[]> GetJsonPoshAsync(string SP_Name, string parameter);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetDTImport_PInfo", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        System.Data.DataTable GetDTImport_PInfo(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetDTImport_PInfo", ReplyAction="*")]
+        System.Threading.Tasks.Task<System.Data.DataTable> GetDTImport_PInfoAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonImport_PInfo", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonImport_PInfo(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonImport_PInfo", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonImport_PInfoAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPayRReportData", ReplyAction="*")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
@@ -729,432 +603,157 @@ namespace TOMS.WFServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveErrorLog", ReplyAction="*")]
         System.Threading.Tasks.Task<bool> SaveErrorLogAsync(TOMS.WFServices.LogError ex);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonGeneralData", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonGeneralData(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonGeneralData", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonGeneralDataAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetGeneralDataList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.WFServices.GeneralData[] GetGeneralDataList(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetGeneralDataList", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.WFServices.GeneralData[]> GetGeneralDataListAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveGeneralData", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.WFServices.ResultData SaveGeneralData(TOMS.WFServices.GeneralData objGeneralData);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveGeneralData", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.WFServices.ResultData> SaveGeneralDataAsync(TOMS.WFServices.GeneralData objGeneralData);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteGeneralData", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        bool DeleteGeneralData(TOMS.WFServices.GeneralData objGeneralData);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteGeneralData", ReplyAction="*")]
+        System.Threading.Tasks.Task<bool> DeleteGeneralDataAsync(TOMS.WFServices.GeneralData objGeneralData);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonShiftChange", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonShiftChange(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonShiftChange", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonShiftChangeAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonCurrentShift", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonCurrentShift(string Id, System.DateTime FromDate, System.DateTime Todate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonCurrentShift", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonCurrentShiftAsync(string Id, System.DateTime FromDate, System.DateTime Todate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonShiftChange_History", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonShiftChange_History(string Pid, int month, int year);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonShiftChange_History", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonShiftChange_HistoryAsync(string Pid, int month, int year);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetShiftChangeList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.WFServices.ShiftChange[] GetShiftChangeList(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetShiftChangeList", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.WFServices.ShiftChange[]> GetShiftChangeListAsync(int Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveShiftChange", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        TOMS.WFServices.ResultData SaveShiftChange(TOMS.WFServices.ShiftChange objShiftChange);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/SaveShiftChange", ReplyAction="*")]
+        System.Threading.Tasks.Task<TOMS.WFServices.ResultData> SaveShiftChangeAsync(TOMS.WFServices.ShiftChange objShiftChange);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteShiftChange", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        bool DeleteShiftChange(TOMS.WFServices.ShiftChange objShiftChange);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteShiftChange", ReplyAction="*")]
+        System.Threading.Tasks.Task<bool> DeleteShiftChangeAsync(TOMS.WFServices.ShiftChange objShiftChange);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonImport", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonImport(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonImport", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonImportAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetDTImport", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        System.Data.DataTable GetDTImport(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetDTImport", ReplyAction="*")]
+        System.Threading.Tasks.Task<System.Data.DataTable> GetDTImportAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonImport_FIH", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonImport_FIH(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonImport_FIH", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonImport_FIHAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetDTImport_FIH", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        System.Data.DataTable GetDTImport_FIH(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetDTImport_FIH", ReplyAction="*")]
+        System.Threading.Tasks.Task<System.Data.DataTable> GetDTImport_FIHAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetPImport_FIH", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        System.Data.DataTable GetPImport_FIH(string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetPImport_FIH", ReplyAction="*")]
+        System.Threading.Tasks.Task<System.Data.DataTable> GetPImport_FIHAsync(string SP_Name, string action, string strModifiedby, string TableQuery, string AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetApproverImport", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        System.Data.DataTable GetApproverImport(System.Data.DataTable dt, string SP_Name);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetApproverImport", ReplyAction="*")]
+        System.Threading.Tasks.Task<System.Data.DataTable> GetApproverImportAsync(System.Data.DataTable dt, string SP_Name);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetApproverdetails", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetApproverdetails(string Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetApproverdetails", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetApproverdetailsAsync(string Id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetListofApporver", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetListofApporver(string Id, string Limitation, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetListofApporver", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetListofApporverAsync(string Id, string Limitation, string UserID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DynamicApporverList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string DynamicApporverList(string POType, string SiteName, string DocumentType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DynamicApporverList", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> DynamicApporverListAsync(string POType, string SiteName, string DocumentType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPIDList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonPIDList(string[] pidList, string procedureName, string _Type, int _AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPIDList", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonPIDListAsync(string[] pidList, string procedureName, string _Type, int _AppID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPIDUpdate", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        string GetJsonPIDUpdate(string PID, string AppID, string GUID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetJsonPIDUpdate", ReplyAction="*")]
+        System.Threading.Tasks.Task<string> GetJsonPIDUpdateAsync(string PID, string AppID, string GUID);
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class GeneralData : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int idField;
-        
-        private string strGtypeField;
-        
-        private string strGNameField;
-        
-        private string strGValueField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int ID {
-            get {
-                return this.idField;
-            }
-            set {
-                this.idField = value;
-                this.RaisePropertyChanged("ID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string strGtype {
-            get {
-                return this.strGtypeField;
-            }
-            set {
-                this.strGtypeField = value;
-                this.RaisePropertyChanged("strGtype");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public string strGName {
-            get {
-                return this.strGNameField;
-            }
-            set {
-                this.strGNameField = value;
-                this.RaisePropertyChanged("strGName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public string strGValue {
-            get {
-                return this.strGValueField;
-            }
-            set {
-                this.strGValueField = value;
-                this.RaisePropertyChanged("strGValue");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class LogError : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string messageField;
-        
-        private string stackTraceField;
-        
-        private string sourceField;
-        
-        private string targetSiteField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string Message {
-            get {
-                return this.messageField;
-            }
-            set {
-                this.messageField = value;
-                this.RaisePropertyChanged("Message");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string StackTrace {
-            get {
-                return this.stackTraceField;
-            }
-            set {
-                this.stackTraceField = value;
-                this.RaisePropertyChanged("StackTrace");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public string Source {
-            get {
-                return this.sourceField;
-            }
-            set {
-                this.sourceField = value;
-                this.RaisePropertyChanged("Source");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public string TargetSite {
-            get {
-                return this.targetSiteField;
-            }
-            set {
-                this.targetSiteField = value;
-                this.RaisePropertyChanged("TargetSite");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class Workflow : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int idField;
-        
-        private int appIDField;
-        
-        private int pIDField;
-        
-        private int tIDField;
-        
-        private string taskNameField;
-        
-        private string applicantField;
-        
-        private int responsibleIDField;
-        
-        private string responsibleNameField;
-        
-        private string resultField;
-        
-        private string commentField;
-        
-        private System.DateTime approvedDateField;
-        
-        private string ipField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int ID {
-            get {
-                return this.idField;
-            }
-            set {
-                this.idField = value;
-                this.RaisePropertyChanged("ID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public int AppID {
-            get {
-                return this.appIDField;
-            }
-            set {
-                this.appIDField = value;
-                this.RaisePropertyChanged("AppID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public int PID {
-            get {
-                return this.pIDField;
-            }
-            set {
-                this.pIDField = value;
-                this.RaisePropertyChanged("PID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public int TID {
-            get {
-                return this.tIDField;
-            }
-            set {
-                this.tIDField = value;
-                this.RaisePropertyChanged("TID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public string TaskName {
-            get {
-                return this.taskNameField;
-            }
-            set {
-                this.taskNameField = value;
-                this.RaisePropertyChanged("TaskName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public string Applicant {
-            get {
-                return this.applicantField;
-            }
-            set {
-                this.applicantField = value;
-                this.RaisePropertyChanged("Applicant");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public int ResponsibleID {
-            get {
-                return this.responsibleIDField;
-            }
-            set {
-                this.responsibleIDField = value;
-                this.RaisePropertyChanged("ResponsibleID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public string ResponsibleName {
-            get {
-                return this.responsibleNameField;
-            }
-            set {
-                this.responsibleNameField = value;
-                this.RaisePropertyChanged("ResponsibleName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
-        public string Result {
-            get {
-                return this.resultField;
-            }
-            set {
-                this.resultField = value;
-                this.RaisePropertyChanged("Result");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
-        public string Comment {
-            get {
-                return this.commentField;
-            }
-            set {
-                this.commentField = value;
-                this.RaisePropertyChanged("Comment");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
-        public System.DateTime ApprovedDate {
-            get {
-                return this.approvedDateField;
-            }
-            set {
-                this.approvedDateField = value;
-                this.RaisePropertyChanged("ApprovedDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
-        public string IP {
-            get {
-                return this.ipField;
-            }
-            set {
-                this.ipField = value;
-                this.RaisePropertyChanged("IP");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class Approval : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private int dayCountField;
-        
-        private string nameField;
-        
-        private bool statusField;
-        
-        private string idField;
-        
-        private string deputyField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public int DayCount {
-            get {
-                return this.dayCountField;
-            }
-            set {
-                this.dayCountField = value;
-                this.RaisePropertyChanged("DayCount");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string Name {
-            get {
-                return this.nameField;
-            }
-            set {
-                this.nameField = value;
-                this.RaisePropertyChanged("Name");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public bool Status {
-            get {
-                return this.statusField;
-            }
-            set {
-                this.statusField = value;
-                this.RaisePropertyChanged("Status");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public string Id {
-            get {
-                return this.idField;
-            }
-            set {
-                this.idField = value;
-                this.RaisePropertyChanged("Id");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public string Deputy {
-            get {
-                return this.deputyField;
-            }
-            set {
-                this.deputyField = value;
-                this.RaisePropertyChanged("Deputy");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1312,7 +911,95 @@ namespace TOMS.WFServices {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class Approval : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int dayCountField;
+        
+        private string nameField;
+        
+        private bool statusField;
+        
+        private string idField;
+        
+        private string deputyField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int DayCount {
+            get {
+                return this.dayCountField;
+            }
+            set {
+                this.dayCountField = value;
+                this.RaisePropertyChanged("DayCount");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string Name {
+            get {
+                return this.nameField;
+            }
+            set {
+                this.nameField = value;
+                this.RaisePropertyChanged("Name");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public bool Status {
+            get {
+                return this.statusField;
+            }
+            set {
+                this.statusField = value;
+                this.RaisePropertyChanged("Status");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string Id {
+            get {
+                return this.idField;
+            }
+            set {
+                this.idField = value;
+                this.RaisePropertyChanged("Id");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string Deputy {
+            get {
+                return this.deputyField;
+            }
+            set {
+                this.deputyField = value;
+                this.RaisePropertyChanged("Deputy");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1526,7 +1213,341 @@ namespace TOMS.WFServices {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class GeneralData : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int idField;
+        
+        private string strGtypeField;
+        
+        private string strGNameField;
+        
+        private string strGValueField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int ID {
+            get {
+                return this.idField;
+            }
+            set {
+                this.idField = value;
+                this.RaisePropertyChanged("ID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string strGtype {
+            get {
+                return this.strGtypeField;
+            }
+            set {
+                this.strGtypeField = value;
+                this.RaisePropertyChanged("strGtype");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string strGName {
+            get {
+                return this.strGNameField;
+            }
+            set {
+                this.strGNameField = value;
+                this.RaisePropertyChanged("strGName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string strGValue {
+            get {
+                return this.strGValueField;
+            }
+            set {
+                this.strGValueField = value;
+                this.RaisePropertyChanged("strGValue");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class LogError : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string messageField;
+        
+        private string stackTraceField;
+        
+        private string sourceField;
+        
+        private string targetSiteField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string Message {
+            get {
+                return this.messageField;
+            }
+            set {
+                this.messageField = value;
+                this.RaisePropertyChanged("Message");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string StackTrace {
+            get {
+                return this.stackTraceField;
+            }
+            set {
+                this.stackTraceField = value;
+                this.RaisePropertyChanged("StackTrace");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string Source {
+            get {
+                return this.sourceField;
+            }
+            set {
+                this.sourceField = value;
+                this.RaisePropertyChanged("Source");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string TargetSite {
+            get {
+                return this.targetSiteField;
+            }
+            set {
+                this.targetSiteField = value;
+                this.RaisePropertyChanged("TargetSite");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class Workflow : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int idField;
+        
+        private int appIDField;
+        
+        private int pIDField;
+        
+        private int tIDField;
+        
+        private string taskNameField;
+        
+        private string applicantField;
+        
+        private int responsibleIDField;
+        
+        private string responsibleNameField;
+        
+        private string resultField;
+        
+        private string commentField;
+        
+        private System.DateTime approvedDateField;
+        
+        private string ipField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int ID {
+            get {
+                return this.idField;
+            }
+            set {
+                this.idField = value;
+                this.RaisePropertyChanged("ID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public int AppID {
+            get {
+                return this.appIDField;
+            }
+            set {
+                this.appIDField = value;
+                this.RaisePropertyChanged("AppID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public int PID {
+            get {
+                return this.pIDField;
+            }
+            set {
+                this.pIDField = value;
+                this.RaisePropertyChanged("PID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public int TID {
+            get {
+                return this.tIDField;
+            }
+            set {
+                this.tIDField = value;
+                this.RaisePropertyChanged("TID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string TaskName {
+            get {
+                return this.taskNameField;
+            }
+            set {
+                this.taskNameField = value;
+                this.RaisePropertyChanged("TaskName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string Applicant {
+            get {
+                return this.applicantField;
+            }
+            set {
+                this.applicantField = value;
+                this.RaisePropertyChanged("Applicant");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public int ResponsibleID {
+            get {
+                return this.responsibleIDField;
+            }
+            set {
+                this.responsibleIDField = value;
+                this.RaisePropertyChanged("ResponsibleID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public string ResponsibleName {
+            get {
+                return this.responsibleNameField;
+            }
+            set {
+                this.responsibleNameField = value;
+                this.RaisePropertyChanged("ResponsibleName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public string Result {
+            get {
+                return this.resultField;
+            }
+            set {
+                this.resultField = value;
+                this.RaisePropertyChanged("Result");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
+        public string Comment {
+            get {
+                return this.commentField;
+            }
+            set {
+                this.commentField = value;
+                this.RaisePropertyChanged("Comment");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
+        public System.DateTime ApprovedDate {
+            get {
+                return this.approvedDateField;
+            }
+            set {
+                this.approvedDateField = value;
+                this.RaisePropertyChanged("ApprovedDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
+        public string IP {
+            get {
+                return this.ipField;
+            }
+            set {
+                this.ipField = value;
+                this.RaisePropertyChanged("IP");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1596,174 +1617,6 @@ namespace TOMS.WFServices {
         
         public WFServicesSoapClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(binding, remoteAddress) {
-        }
-        
-        public string GetJsonGeneralData(int Id) {
-            return base.Channel.GetJsonGeneralData(Id);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonGeneralDataAsync(int Id) {
-            return base.Channel.GetJsonGeneralDataAsync(Id);
-        }
-        
-        public TOMS.WFServices.GeneralData[] GetGeneralDataList(int Id) {
-            return base.Channel.GetGeneralDataList(Id);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.WFServices.GeneralData[]> GetGeneralDataListAsync(int Id) {
-            return base.Channel.GetGeneralDataListAsync(Id);
-        }
-        
-        public TOMS.WFServices.ResultData SaveGeneralData(TOMS.WFServices.GeneralData objGeneralData) {
-            return base.Channel.SaveGeneralData(objGeneralData);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.WFServices.ResultData> SaveGeneralDataAsync(TOMS.WFServices.GeneralData objGeneralData) {
-            return base.Channel.SaveGeneralDataAsync(objGeneralData);
-        }
-        
-        public bool DeleteGeneralData(TOMS.WFServices.GeneralData objGeneralData) {
-            return base.Channel.DeleteGeneralData(objGeneralData);
-        }
-        
-        public System.Threading.Tasks.Task<bool> DeleteGeneralDataAsync(TOMS.WFServices.GeneralData objGeneralData) {
-            return base.Channel.DeleteGeneralDataAsync(objGeneralData);
-        }
-        
-        public string GetJsonShiftChange(int Id) {
-            return base.Channel.GetJsonShiftChange(Id);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonShiftChangeAsync(int Id) {
-            return base.Channel.GetJsonShiftChangeAsync(Id);
-        }
-        
-        public string GetJsonCurrentShift(string Id, System.DateTime FromDate, System.DateTime Todate) {
-            return base.Channel.GetJsonCurrentShift(Id, FromDate, Todate);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonCurrentShiftAsync(string Id, System.DateTime FromDate, System.DateTime Todate) {
-            return base.Channel.GetJsonCurrentShiftAsync(Id, FromDate, Todate);
-        }
-        
-        public string GetJsonShiftChange_History(string Pid, int month, int year) {
-            return base.Channel.GetJsonShiftChange_History(Pid, month, year);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonShiftChange_HistoryAsync(string Pid, int month, int year) {
-            return base.Channel.GetJsonShiftChange_HistoryAsync(Pid, month, year);
-        }
-        
-        public TOMS.WFServices.ShiftChange[] GetShiftChangeList(int Id) {
-            return base.Channel.GetShiftChangeList(Id);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.WFServices.ShiftChange[]> GetShiftChangeListAsync(int Id) {
-            return base.Channel.GetShiftChangeListAsync(Id);
-        }
-        
-        public TOMS.WFServices.ResultData SaveShiftChange(TOMS.WFServices.ShiftChange objShiftChange) {
-            return base.Channel.SaveShiftChange(objShiftChange);
-        }
-        
-        public System.Threading.Tasks.Task<TOMS.WFServices.ResultData> SaveShiftChangeAsync(TOMS.WFServices.ShiftChange objShiftChange) {
-            return base.Channel.SaveShiftChangeAsync(objShiftChange);
-        }
-        
-        public bool DeleteShiftChange(TOMS.WFServices.ShiftChange objShiftChange) {
-            return base.Channel.DeleteShiftChange(objShiftChange);
-        }
-        
-        public System.Threading.Tasks.Task<bool> DeleteShiftChangeAsync(TOMS.WFServices.ShiftChange objShiftChange) {
-            return base.Channel.DeleteShiftChangeAsync(objShiftChange);
-        }
-        
-        public string GetJsonImport(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby) {
-            return base.Channel.GetJsonImport(dt, SP_Name, action, strModifiedby);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonImportAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby) {
-            return base.Channel.GetJsonImportAsync(dt, SP_Name, action, strModifiedby);
-        }
-        
-        public System.Data.DataTable GetDTImport(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby) {
-            return base.Channel.GetDTImport(dt, SP_Name, action, strModifiedby);
-        }
-        
-        public System.Threading.Tasks.Task<System.Data.DataTable> GetDTImportAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby) {
-            return base.Channel.GetDTImportAsync(dt, SP_Name, action, strModifiedby);
-        }
-        
-        public string GetJsonImport_FIH(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
-            return base.Channel.GetJsonImport_FIH(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonImport_FIHAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
-            return base.Channel.GetJsonImport_FIHAsync(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
-        }
-        
-        public System.Data.DataTable GetDTImport_FIH(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
-            return base.Channel.GetDTImport_FIH(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
-        }
-        
-        public System.Threading.Tasks.Task<System.Data.DataTable> GetDTImport_FIHAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
-            return base.Channel.GetDTImport_FIHAsync(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
-        }
-        
-        public System.Data.DataTable GetPImport_FIH(string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
-            return base.Channel.GetPImport_FIH(SP_Name, action, strModifiedby, TableQuery, AppID);
-        }
-        
-        public System.Threading.Tasks.Task<System.Data.DataTable> GetPImport_FIHAsync(string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
-            return base.Channel.GetPImport_FIHAsync(SP_Name, action, strModifiedby, TableQuery, AppID);
-        }
-        
-        public System.Data.DataTable GetApproverImport(System.Data.DataTable dt, string SP_Name) {
-            return base.Channel.GetApproverImport(dt, SP_Name);
-        }
-        
-        public System.Threading.Tasks.Task<System.Data.DataTable> GetApproverImportAsync(System.Data.DataTable dt, string SP_Name) {
-            return base.Channel.GetApproverImportAsync(dt, SP_Name);
-        }
-        
-        public string GetApproverdetails(string Id) {
-            return base.Channel.GetApproverdetails(Id);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetApproverdetailsAsync(string Id) {
-            return base.Channel.GetApproverdetailsAsync(Id);
-        }
-        
-        public string GetListofApporver(string Id, string Limitation, string UserID) {
-            return base.Channel.GetListofApporver(Id, Limitation, UserID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetListofApporverAsync(string Id, string Limitation, string UserID) {
-            return base.Channel.GetListofApporverAsync(Id, Limitation, UserID);
-        }
-        
-        public string DynamicApporverList(string POType, string SiteName, string DocumentType) {
-            return base.Channel.DynamicApporverList(POType, SiteName, DocumentType);
-        }
-        
-        public System.Threading.Tasks.Task<string> DynamicApporverListAsync(string POType, string SiteName, string DocumentType) {
-            return base.Channel.DynamicApporverListAsync(POType, SiteName, DocumentType);
-        }
-        
-        public string GetJsonPIDList(string[] pidList, string procedureName, string _Type, int _AppID) {
-            return base.Channel.GetJsonPIDList(pidList, procedureName, _Type, _AppID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonPIDListAsync(string[] pidList, string procedureName, string _Type, int _AppID) {
-            return base.Channel.GetJsonPIDListAsync(pidList, procedureName, _Type, _AppID);
-        }
-        
-        public string GetJsonPIDUpdate(string PID, string AppID, string GUID) {
-            return base.Channel.GetJsonPIDUpdate(PID, AppID, GUID);
-        }
-        
-        public System.Threading.Tasks.Task<string> GetJsonPIDUpdateAsync(string PID, string AppID, string GUID) {
-            return base.Channel.GetJsonPIDUpdateAsync(PID, AppID, GUID);
         }
         
         public string GetAppID(int Id) {
@@ -1996,6 +1849,30 @@ namespace TOMS.WFServices {
         
         public System.Threading.Tasks.Task UpdateDataAsync() {
             return base.Channel.UpdateDataAsync();
+        }
+        
+        public string[] GetJsonPosh(string SP_Name, string parameter) {
+            return base.Channel.GetJsonPosh(SP_Name, parameter);
+        }
+        
+        public System.Threading.Tasks.Task<string[]> GetJsonPoshAsync(string SP_Name, string parameter) {
+            return base.Channel.GetJsonPoshAsync(SP_Name, parameter);
+        }
+        
+        public System.Data.DataTable GetDTImport_PInfo(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
+            return base.Channel.GetDTImport_PInfo(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
+        }
+        
+        public System.Threading.Tasks.Task<System.Data.DataTable> GetDTImport_PInfoAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
+            return base.Channel.GetDTImport_PInfoAsync(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
+        }
+        
+        public string GetJsonImport_PInfo(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
+            return base.Channel.GetJsonImport_PInfo(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonImport_PInfoAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
+            return base.Channel.GetJsonImport_PInfoAsync(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
         }
         
         public string GetJsonPayRReportData(string Filter, string ReportTypes, string UserID, string ReqType, string UserDeptName, string Status, string DocumentType, string BusinessUnit, string FromDate, string ToDate, string PaymentRequestNo, string PID, string VendorDetails) {
@@ -2412,6 +2289,174 @@ namespace TOMS.WFServices {
         
         public System.Threading.Tasks.Task<bool> SaveErrorLogAsync(TOMS.WFServices.LogError ex) {
             return base.Channel.SaveErrorLogAsync(ex);
+        }
+        
+        public string GetJsonGeneralData(int Id) {
+            return base.Channel.GetJsonGeneralData(Id);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonGeneralDataAsync(int Id) {
+            return base.Channel.GetJsonGeneralDataAsync(Id);
+        }
+        
+        public TOMS.WFServices.GeneralData[] GetGeneralDataList(int Id) {
+            return base.Channel.GetGeneralDataList(Id);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.WFServices.GeneralData[]> GetGeneralDataListAsync(int Id) {
+            return base.Channel.GetGeneralDataListAsync(Id);
+        }
+        
+        public TOMS.WFServices.ResultData SaveGeneralData(TOMS.WFServices.GeneralData objGeneralData) {
+            return base.Channel.SaveGeneralData(objGeneralData);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.WFServices.ResultData> SaveGeneralDataAsync(TOMS.WFServices.GeneralData objGeneralData) {
+            return base.Channel.SaveGeneralDataAsync(objGeneralData);
+        }
+        
+        public bool DeleteGeneralData(TOMS.WFServices.GeneralData objGeneralData) {
+            return base.Channel.DeleteGeneralData(objGeneralData);
+        }
+        
+        public System.Threading.Tasks.Task<bool> DeleteGeneralDataAsync(TOMS.WFServices.GeneralData objGeneralData) {
+            return base.Channel.DeleteGeneralDataAsync(objGeneralData);
+        }
+        
+        public string GetJsonShiftChange(int Id) {
+            return base.Channel.GetJsonShiftChange(Id);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonShiftChangeAsync(int Id) {
+            return base.Channel.GetJsonShiftChangeAsync(Id);
+        }
+        
+        public string GetJsonCurrentShift(string Id, System.DateTime FromDate, System.DateTime Todate) {
+            return base.Channel.GetJsonCurrentShift(Id, FromDate, Todate);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonCurrentShiftAsync(string Id, System.DateTime FromDate, System.DateTime Todate) {
+            return base.Channel.GetJsonCurrentShiftAsync(Id, FromDate, Todate);
+        }
+        
+        public string GetJsonShiftChange_History(string Pid, int month, int year) {
+            return base.Channel.GetJsonShiftChange_History(Pid, month, year);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonShiftChange_HistoryAsync(string Pid, int month, int year) {
+            return base.Channel.GetJsonShiftChange_HistoryAsync(Pid, month, year);
+        }
+        
+        public TOMS.WFServices.ShiftChange[] GetShiftChangeList(int Id) {
+            return base.Channel.GetShiftChangeList(Id);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.WFServices.ShiftChange[]> GetShiftChangeListAsync(int Id) {
+            return base.Channel.GetShiftChangeListAsync(Id);
+        }
+        
+        public TOMS.WFServices.ResultData SaveShiftChange(TOMS.WFServices.ShiftChange objShiftChange) {
+            return base.Channel.SaveShiftChange(objShiftChange);
+        }
+        
+        public System.Threading.Tasks.Task<TOMS.WFServices.ResultData> SaveShiftChangeAsync(TOMS.WFServices.ShiftChange objShiftChange) {
+            return base.Channel.SaveShiftChangeAsync(objShiftChange);
+        }
+        
+        public bool DeleteShiftChange(TOMS.WFServices.ShiftChange objShiftChange) {
+            return base.Channel.DeleteShiftChange(objShiftChange);
+        }
+        
+        public System.Threading.Tasks.Task<bool> DeleteShiftChangeAsync(TOMS.WFServices.ShiftChange objShiftChange) {
+            return base.Channel.DeleteShiftChangeAsync(objShiftChange);
+        }
+        
+        public string GetJsonImport(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby) {
+            return base.Channel.GetJsonImport(dt, SP_Name, action, strModifiedby);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonImportAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby) {
+            return base.Channel.GetJsonImportAsync(dt, SP_Name, action, strModifiedby);
+        }
+        
+        public System.Data.DataTable GetDTImport(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby) {
+            return base.Channel.GetDTImport(dt, SP_Name, action, strModifiedby);
+        }
+        
+        public System.Threading.Tasks.Task<System.Data.DataTable> GetDTImportAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby) {
+            return base.Channel.GetDTImportAsync(dt, SP_Name, action, strModifiedby);
+        }
+        
+        public string GetJsonImport_FIH(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
+            return base.Channel.GetJsonImport_FIH(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonImport_FIHAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
+            return base.Channel.GetJsonImport_FIHAsync(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
+        }
+        
+        public System.Data.DataTable GetDTImport_FIH(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
+            return base.Channel.GetDTImport_FIH(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
+        }
+        
+        public System.Threading.Tasks.Task<System.Data.DataTable> GetDTImport_FIHAsync(System.Data.DataTable dt, string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
+            return base.Channel.GetDTImport_FIHAsync(dt, SP_Name, action, strModifiedby, TableQuery, AppID);
+        }
+        
+        public System.Data.DataTable GetPImport_FIH(string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
+            return base.Channel.GetPImport_FIH(SP_Name, action, strModifiedby, TableQuery, AppID);
+        }
+        
+        public System.Threading.Tasks.Task<System.Data.DataTable> GetPImport_FIHAsync(string SP_Name, string action, string strModifiedby, string TableQuery, string AppID) {
+            return base.Channel.GetPImport_FIHAsync(SP_Name, action, strModifiedby, TableQuery, AppID);
+        }
+        
+        public System.Data.DataTable GetApproverImport(System.Data.DataTable dt, string SP_Name) {
+            return base.Channel.GetApproverImport(dt, SP_Name);
+        }
+        
+        public System.Threading.Tasks.Task<System.Data.DataTable> GetApproverImportAsync(System.Data.DataTable dt, string SP_Name) {
+            return base.Channel.GetApproverImportAsync(dt, SP_Name);
+        }
+        
+        public string GetApproverdetails(string Id) {
+            return base.Channel.GetApproverdetails(Id);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetApproverdetailsAsync(string Id) {
+            return base.Channel.GetApproverdetailsAsync(Id);
+        }
+        
+        public string GetListofApporver(string Id, string Limitation, string UserID) {
+            return base.Channel.GetListofApporver(Id, Limitation, UserID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetListofApporverAsync(string Id, string Limitation, string UserID) {
+            return base.Channel.GetListofApporverAsync(Id, Limitation, UserID);
+        }
+        
+        public string DynamicApporverList(string POType, string SiteName, string DocumentType) {
+            return base.Channel.DynamicApporverList(POType, SiteName, DocumentType);
+        }
+        
+        public System.Threading.Tasks.Task<string> DynamicApporverListAsync(string POType, string SiteName, string DocumentType) {
+            return base.Channel.DynamicApporverListAsync(POType, SiteName, DocumentType);
+        }
+        
+        public string GetJsonPIDList(string[] pidList, string procedureName, string _Type, int _AppID) {
+            return base.Channel.GetJsonPIDList(pidList, procedureName, _Type, _AppID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonPIDListAsync(string[] pidList, string procedureName, string _Type, int _AppID) {
+            return base.Channel.GetJsonPIDListAsync(pidList, procedureName, _Type, _AppID);
+        }
+        
+        public string GetJsonPIDUpdate(string PID, string AppID, string GUID) {
+            return base.Channel.GetJsonPIDUpdate(PID, AppID, GUID);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetJsonPIDUpdateAsync(string PID, string AppID, string GUID) {
+            return base.Channel.GetJsonPIDUpdateAsync(PID, AppID, GUID);
         }
     }
 }

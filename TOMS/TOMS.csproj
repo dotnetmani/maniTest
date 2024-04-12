@@ -74,8 +74,11 @@
       <HintPath>C:\Program Files (x86)\Microsoft Visual Studio 10.0\ReportViewer\Microsoft.ReportViewer.WebForms.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.5.0.8\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=7.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.7.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PayPalCoreSDK, Version=1.7.1.0, Culture=neutral, PublicKeyToken=5b4afc1ccaef40fb, processorArchitecture=MSIL">
+      <HintPath>..\packages\PayPalCoreSDK.1.7.1\lib\net45\PayPalCoreSDK.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -179,6 +182,9 @@
     </Compile>
     <Compile Include="Models\Approval.cs" />
     <Compile Include="Models\ApprovalLevel.cs" />
+    <Compile Include="Models\ApproverInfo.cs" />
+    <Compile Include="Models\CreateRequest.cs" />
+    <Compile Include="Models\CreateResponse.cs" />
     <Compile Include="Models\CustomAuth.cs" />
     <Compile Include="Models\ErrorLog.cs" />
     <Compile Include="Models\HelpDocument.cs" />
@@ -186,6 +192,7 @@
     <Compile Include="Models\Inbox.cs" />
     <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\MasterModel.cs" />
+    <Compile Include="Models\ProcessCreateOutput.cs" />
     <Compile Include="Models\ResponseStatus.cs" />
     <Compile Include="Models\UserSession.cs" />
     <Compile Include="Models\WorkFlow.cs" />
@@ -1988,7 +1995,17 @@
     <Content Include="Service References\TOS_Services\TOMS.TOS_Services.MemoDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\TOS_Services\TOSServices1.wsdl" />
+    <None Include="Service References\WFServices\configuration91.svcinfo" />
+    <None Include="Service References\WFServices\configuration.svcinfo" />
+    <None Include="Service References\WFServices\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <None Include="Service References\TOS_Services\TOSServices1.disco" />
+    <Content Include="Service References\WFServices\TOMS.WFServices.Application.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\WFServices\TOMS.WFServices.GeneralData.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -1998,16 +2015,9 @@
     <Content Include="Service References\WFServices\TOMS.WFServices.ShiftChange.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\WFServices\TOMS.WFServices.Application.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <None Include="Service References\TOS_Services\TOSServices1.wsdl" />
-    <None Include="Service References\WFServices\configuration91.svcinfo" />
-    <None Include="Service References\WFServices\configuration.svcinfo" />
-    <None Include="Service References\WFServices\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
+    <None Include="Service References\WFServices\WFServices1.wsdl" />
+    <None Include="Service References\WFServices\WorkFlowServices.disco" />
+    <None Include="Service References\WFServices\WorkFlowServices1.disco" />
     <None Include="Service References\WFServices\WFServices1.disco" />
     <Content Include="Views\Home\HRPPCount.cshtml" />
     <Content Include="Views\ePurchaseOrder\SupplierPO.cshtml" />
@@ -2027,7 +2037,12 @@
     <Content Include="Views\GS\EHS_iproudSurvey.cshtml" />
     <Content Include="Views\Master\MemoDetails.cshtml" />
     <Content Include="Views\Master\NewMemoTransfer.cshtml" />
-    <None Include="Service References\WFServices\WFServices1.wsdl" />
+    <None Include="Service References\WFServices\WorkFlowServices.wsdl" />
+    <None Include="Service References\WFServices\WorkFlowServices1.wsdl" />
+    <Content Include="Views\PurchaseInfo\PurchaseInfo.cshtml" />
+    <Content Include="Views\Master\Excelimport-RFC.cshtml" />
+    <Content Include="Views\Master\PurchaseInfo.cshtml" />
+    <Content Include="Views\Master\SupportingDocument.cshtml" />
     <None Include="Views\Report\AOD.xsd">
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>AOD.Designer.cs</LastGenOutput>
@@ -2068,6 +2083,7 @@
       <DependentUpon>P2P.xsd</DependentUpon>
     </Content>
     <Content Include="Views\Workflow\EPay_Approver_Master.cshtml" />
+    <Content Include="Views\Report\PurchaseInfoReport.cshtml" />
     <None Include="Web References\ESignWSE\ESignWSE.disco" />
     <Content Include="Web References\TeamplateFacade\BEmployee.datasource">
       <DependentUpon>Reference.map</DependentUpon>

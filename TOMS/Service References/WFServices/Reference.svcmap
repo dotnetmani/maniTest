@@ -19,11 +19,11 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://localhost:3359/" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.208.38.157:8023/WFServices.asmx" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="WFServices1.wsdl" MetadataType="Wsdl" ID="8fce7a24-7360-4d4d-913a-2b909c693c0b" SourceId="1" SourceUrl="http://localhost:3359/WFServices.asmx?wsdl" />
-    <MetadataFile FileName="WFServices1.disco" MetadataType="Disco" ID="d4d06106-31b9-4126-a2d5-a5951170c8ac" SourceId="1" SourceUrl="http://localhost:3359/WFServices.asmx?disco" />
+    <MetadataFile FileName="WFServices1.wsdl" MetadataType="Wsdl" ID="3fac048c-4ba3-4744-bb09-f95d550f9d92" SourceId="1" SourceUrl="http://10.208.38.157:8023/WFServices.asmx?wsdl" />
+    <MetadataFile FileName="WFServices1.disco" MetadataType="Disco" ID="bd643100-e1fc-472c-b480-da3fa925b857" SourceId="1" SourceUrl="http://10.208.38.157:8023/WFServices.asmx?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
